@@ -1,0 +1,429 @@
+{
+ "version": "6.15.0",
+ "regles": "Fait maison d’abord. Proposé seulement si on gagne au moins 15 min, si la technique est délicate, ou s’il manque un appareil. Jamais de nom de marque. Toujours « vérifie l’étiquette ».",
+ "produits": [
+  {
+   "id": "sauce_tomate",
+   "produit": "une sauce tomate cuisinée nature (en pot ou en brique)",
+   "titres": [
+    "Sauce tomate maison"
+   ],
+   "achat": [
+    "sauce tomate cuisinée",
+    800,
+    "g"
+   ],
+   "retire": [
+    [
+     "huile d’olive",
+     null
+    ],
+    [
+     "oignon",
+     null
+    ],
+    [
+     "ail",
+     null
+    ],
+    [
+     "tomates concassées",
+     null
+    ],
+    [
+     "sucre",
+     null
+    ],
+    [
+     "sel",
+     null
+    ],
+    [
+     "poivre",
+     null
+    ]
+   ],
+   "etapes": [
+    {
+     "text": "Verse la sauce tomate cuisinée dans une casserole et fais-la chauffer 5 min à feu doux en remuant.",
+     "timer": 5
+    },
+    {
+     "text": "Hors du feu, ajoute le basilic ciselé et goûte : poivre si besoin.",
+     "timer": 0
+    }
+   ],
+   "temps": 5,
+   "gain": 25,
+   "delicat": "",
+   "conseil": "Prends-la la plus simple possible : tomates, huile, sel, sans sucre ajouté en tête de liste."
+  },
+  {
+   "id": "bearnaise",
+   "produit": "une sauce béarnaise toute prête (en pot)",
+   "titres": [
+    "Sauce béarnaise"
+   ],
+   "achat": [
+    "sauce béarnaise toute prête",
+    250,
+    "g"
+   ],
+   "retire": [
+    [
+     "beurre",
+     null
+    ],
+    [
+     "jaune d’œuf",
+     null
+    ],
+    [
+     "échalote",
+     null
+    ],
+    [
+     "vinaigre de vin",
+     null
+    ],
+    [
+     "sel",
+     null
+    ],
+    [
+     "poivre",
+     null
+    ]
+   ],
+   "etapes": [
+    {
+     "text": "Fais tiédir la sauce béarnaise au bain-marie ou 20 secondes au micro-ondes, sans la faire bouillir.",
+     "timer": 0
+    },
+    {
+     "text": "Ajoute l’estragon ciselé et mélange.",
+     "timer": 0
+    }
+   ],
+   "temps": 3,
+   "gain": 22,
+   "delicat": "la béarnaise maison tranche facilement si le beurre est trop chaud",
+   "conseil": "Une fois ouverte, garde-la au frigo et regarde la date sur le pot."
+  },
+  {
+   "id": "mayonnaise",
+   "produit": "une mayonnaise en pot",
+   "titres": [
+    "Mayonnaise maison"
+   ],
+   "achat": [
+    "mayonnaise en pot",
+    200,
+    "g"
+   ],
+   "retire": [
+    [
+     "jaune d’œuf",
+     null
+    ],
+    [
+     "moutarde",
+     null
+    ],
+    [
+     "huile de tournesol",
+     null
+    ],
+    [
+     "vinaigre de vin",
+     null
+    ],
+    [
+     "sel",
+     null
+    ],
+    [
+     "poivre",
+     null
+    ]
+   ],
+   "etapes": [
+    {
+     "text": "Sers la mayonnaise bien froide. Une fois le pot ouvert, garde-le au frigo.",
+     "timer": 0
+    }
+   ],
+   "temps": 1,
+   "gain": 9,
+   "delicat": "la mayonnaise maison peut rater, et elle contient de l’œuf cru (déconseillé aux femmes enceintes et aux jeunes enfants)",
+   "conseil": "La mayonnaise en pot est pasteurisée."
+  },
+  {
+   "id": "bechamel",
+   "produit": "une béchamel toute prête (en brique)",
+   "titres": [
+    "Béchamel"
+   ],
+   "achat": [
+    "béchamel toute prête",
+    500,
+    "g"
+   ],
+   "retire": [
+    [
+     "beurre",
+     null
+    ],
+    [
+     "farine",
+     null
+    ],
+    [
+     "lait",
+     null
+    ],
+    [
+     "sel",
+     null
+    ]
+   ],
+   "etapes": [
+    {
+     "text": "Verse la béchamel dans une casserole et fais-la chauffer à feu doux en remuant.",
+     "timer": 5
+    },
+    {
+     "text": "Ajoute la muscade et le poivre, et goûte.",
+     "timer": 0
+    }
+   ],
+   "temps": 5,
+   "gain": 10,
+   "delicat": "la béchamel maison fait vite des grumeaux",
+   "conseil": ""
+  },
+  {
+   "id": "mornay",
+   "produit": "une béchamel toute prête (en brique), avec ton gruyère",
+   "titres": [
+    "Sauce Mornay (béchamel au fromage)"
+   ],
+   "achat": [
+    "béchamel toute prête",
+    500,
+    "g"
+   ],
+   "retire": [
+    [
+     "beurre",
+     null
+    ],
+    [
+     "farine",
+     null
+    ],
+    [
+     "lait",
+     null
+    ],
+    [
+     "sel",
+     null
+    ]
+   ],
+   "etapes": [
+    {
+     "text": "Verse la béchamel dans une casserole et fais-la chauffer à feu doux en remuant.",
+     "timer": 5
+    },
+    {
+     "text": "Hors du feu, ajoute le gruyère râpé, la muscade et le poivre, et mélange jusqu’à ce qu’il fonde.",
+     "timer": 0
+    }
+   ],
+   "temps": 5,
+   "gain": 10,
+   "delicat": "la béchamel maison fait vite des grumeaux",
+   "conseil": ""
+  },
+  {
+   "id": "champignons",
+   "produit": "une sauce aux champignons toute prête (en brique)",
+   "titres": [
+    "Sauce aux champignons"
+   ],
+   "achat": [
+    "sauce aux champignons toute prête",
+    500,
+    "g"
+   ],
+   "retire": [
+    [
+     "champignons de Paris",
+     null
+    ],
+    [
+     "échalote",
+     null
+    ],
+    [
+     "beurre",
+     null
+    ],
+    [
+     "crème liquide",
+     null
+    ],
+    [
+     "sel",
+     null
+    ],
+    [
+     "poivre",
+     null
+    ]
+   ],
+   "etapes": [
+    {
+     "text": "Fais chauffer la sauce aux champignons à feu doux en remuant.",
+     "timer": 5
+    },
+    {
+     "text": "Parsème de persil haché au moment de servir.",
+     "timer": 0
+    }
+   ],
+   "temps": 5,
+   "gain": 15,
+   "delicat": "",
+   "conseil": ""
+  },
+  {
+   "id": "pesto",
+   "produit": "un pesto au basilic en pot",
+   "titres": [
+    "Pesto au basilic"
+   ],
+   "sans_materiel": "robot / mixeur",
+   "achat": [
+    "pesto en pot",
+    190,
+    "g"
+   ],
+   "retire": [
+    [
+     "basilic",
+     null
+    ],
+    [
+     "pignons de pin",
+     null
+    ],
+    [
+     "parmesan",
+     null
+    ],
+    [
+     "ail",
+     null
+    ],
+    [
+     "huile d’olive",
+     null
+    ],
+    [
+     "sel",
+     null
+    ]
+   ],
+   "etapes": [
+    {
+     "text": "Ouvre le pot et mélange le pesto avec une cuillère. Ajoute-le hors du feu, sans le faire cuire.",
+     "timer": 0
+    }
+   ],
+   "temps": 1,
+   "gain": 9,
+   "delicat": "",
+   "conseil": "Je te le propose parce que tu n’as pas de mixeur."
+  },
+  {
+   "id": "pate_brisee_tarte",
+   "produit": "une pâte brisée prête à dérouler",
+   "titres": [
+    "Tarte aux pommes"
+   ],
+   "achat": [
+    "pâte brisée",
+    230,
+    "g"
+   ],
+   "retire": [
+    [
+     "farine",
+     null
+    ],
+    [
+     "beurre",
+     125
+    ],
+    [
+     "eau",
+     null
+    ],
+    [
+     "sel",
+     null
+    ]
+   ],
+   "remplace_etape": {
+    "cherche": "Prépare la pâte brisée",
+    "text": "Déroule la pâte brisée dans un moule, avec son papier de cuisson, et pique le fond à la fourchette.",
+    "timer": 0
+   },
+   "temps": 45,
+   "gain": 30,
+   "delicat": "",
+   "conseil": "Prends-la au beurre si tu as le choix."
+  },
+  {
+   "id": "pate_brisee_quiche",
+   "produit": "une pâte brisée prête à dérouler",
+   "titres": [
+    "Quiche lorraine"
+   ],
+   "achat": [
+    "pâte brisée",
+    230,
+    "g"
+   ],
+   "retire": [
+    [
+     "farine",
+     null
+    ],
+    [
+     "beurre",
+     null
+    ],
+    [
+     "eau",
+     null
+    ],
+    [
+     "sel",
+     null
+    ]
+   ],
+   "remplace_etape": {
+    "cherche": "Prépare la pâte brisée",
+    "text": "Déroule la pâte brisée dans un moule, avec son papier de cuisson, et pique le fond à la fourchette.",
+    "timer": 0
+   },
+   "temps": 50,
+   "gain": 30,
+   "delicat": "",
+   "conseil": "Prends-la au beurre si tu as le choix."
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+/* 6.4.0-beta.1 — module bêta moteur */
+.beta6{padding:12px 14px 90px}.beta6 h2 small{font-size:.6em;color:#888}.bwarn{background:#FFF4DF;border-left:4px solid #E5C94D;padding:8px 10px;border-radius:8px;font-size:.92em}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bres{background:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.blist{list-style:none;padding:0;margin:4px 0}.blist li{padding:7px 0;border-bottom:1px solid #eee}.bb{display:inline-block;font-size:.72em;padding:1px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;font-weight:600}
+.bb-ok{background:#DCE9D9;color:#2F7054}.bb-prop{background:#DCE9D9;color:#2F7054}.bb-prov{background:#FBF1C9;color:#7A6520}.bb-rev{background:#F6E3E8;color:#A92F55}.bb-unk{background:#ECECEC;color:#555}.bb-rej{background:#F6E3E8;color:#A92F55}
+.bfb{display:inline-flex;gap:4px;margin-left:6px}.bfb button{border:1px solid #ddd;background:#fafafa;border-radius:8px;padding:1px 6px;font-size:.9em}
+.bexport{width:100%;min-height:90px;font-size:.75em}.linkbtn{background:none;border:none;color:#888;text-decoration:underline;font-size:.95em}.chips .chip.on{background:#DCE9D9;color:#293A32;border-color:#2F7054}
+.bgain{display:block;margin-top:4px;color:#2F7054}
+.brec h3{margin:.2em 0}.brec .chips{margin:.4em 0}
+.tuto6 .bubble{font-size:1rem;line-height:1.45}.tuto-carte{margin:.6em 0}

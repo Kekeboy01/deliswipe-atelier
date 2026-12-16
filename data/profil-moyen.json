@@ -1,0 +1,570 @@
+{
+ "version": "2026-12-08",
+ "zone": "FR-BE",
+ "note": "Profil de départ estimé (pas encore mesuré) : goûts moyens franco-belges, sur 20 avis fictifs par trait pour qu'il s'efface vite devant les vrais swipes. À remplacer par le profil type du journal anonyme quand il aura assez de données.",
+ "traits": {
+  "p:poulet": [
+   16,
+   4
+  ],
+  "p:boeuf": [
+   15,
+   5
+  ],
+  "p:porc": [
+   13,
+   7
+  ],
+  "p:veau": [
+   12,
+   8
+  ],
+  "p:dinde": [
+   12,
+   8
+  ],
+  "p:agneau": [
+   9,
+   11
+  ],
+  "p:poisson": [
+   11,
+   9
+  ],
+  "p:mer": [
+   10,
+   10
+  ],
+  "p:oeuf": [
+   12,
+   8
+  ],
+  "p:vege": [
+   8,
+   12
+  ],
+  "f:frites": [
+   17,
+   3
+  ],
+  "f:pdt": [
+   15,
+   5
+  ],
+  "f:pates": [
+   16,
+   4
+  ],
+  "f:riz": [
+   13,
+   7
+  ],
+  "f:pain": [
+   15,
+   5
+  ],
+  "f:semoule": [
+   10,
+   10
+  ],
+  "f:nouilles": [
+   10,
+   10
+  ],
+  "t:four": [
+   14,
+   6
+  ],
+  "t:mijote": [
+   14,
+   6
+  ],
+  "t:pane": [
+   14,
+   6
+  ],
+  "t:grill": [
+   14,
+   6
+  ],
+  "t:wok": [
+   11,
+   9
+  ],
+  "t:cru": [
+   10,
+   10
+  ],
+  "t:soupe": [
+   10,
+   10
+  ],
+  "s:creme": [
+   14,
+   6
+  ],
+  "s:tomate": [
+   14,
+   6
+  ],
+  "s:epice": [
+   9,
+   11
+  ],
+  "s:asie": [
+   10,
+   10
+  ],
+  "s:sucre_sale": [
+   8,
+   12
+  ],
+  "c:belge": [
+   15,
+   5
+  ],
+  "c:italien": [
+   16,
+   4
+  ],
+  "c:oriental": [
+   11,
+   9
+  ],
+  "c:asiatique": [
+   11,
+   9
+  ],
+  "c:mexicain": [
+   11,
+   9
+  ],
+  "c:indien": [
+   9,
+   11
+  ]
+ },
+ "ingredients": {
+  "champignons": 0.6,
+  "champignons de paris": 0.6,
+  "poivrons": 0.6,
+  "aubergine": 0.55,
+  "courgettes": 0.7,
+  "brocoli": 0.6,
+  "chou-fleur": 0.55,
+  "choux de bruxelles": 0.4,
+  "chou rouge": 0.6,
+  "chou": 0.6,
+  "epinards": 0.55,
+  "endive": 0.6,
+  "chicons": 0.6,
+  "betterave": 0.5,
+  "celeri": 0.5,
+  "celeri-rave": 0.5,
+  "fenouil": 0.45,
+  "navet": 0.45,
+  "panais": 0.55,
+  "radis": 0.6,
+  "artichaut": 0.55,
+  "asperges": 0.65,
+  "olives": 0.5,
+  "olives noires": 0.5,
+  "olives vertes": 0.5,
+  "capres": 0.45,
+  "anchois": 0.35,
+  "coriandre": 0.5,
+  "cornichons": 0.65,
+  "oignon": 0.75,
+  "ail": 0.8,
+  "foie": 0.3,
+  "foie de volaille": 0.3,
+  "rognons": 0.25,
+  "boudin noir": 0.4,
+  "andouillette": 0.25,
+  "tripes": 0.2,
+  "langue": 0.3,
+  "moules": 0.65,
+  "crevettes": 0.7,
+  "calamars": 0.55,
+  "saumon": 0.75,
+  "thon": 0.7,
+  "thon en conserve": 0.7,
+  "sardines": 0.45,
+  "maquereau": 0.5,
+  "cabillaud": 0.7,
+  "tofu": 0.35,
+  "lentilles": 0.6,
+  "pois chiches": 0.6,
+  "haricots rouges": 0.6,
+  "quinoa": 0.55,
+  "boulgour": 0.55,
+  "semoule": 0.7,
+  "agneau": 0.55,
+  "canard": 0.65,
+  "lapin": 0.5,
+  "merguez": 0.65,
+  "chorizo": 0.7,
+  "roquefort": 0.45,
+  "chevre": 0.6,
+  "reblochon": 0.7,
+  "feta": 0.65,
+  "curry": 0.6,
+  "piment": 0.5,
+  "gingembre": 0.6,
+  "lait de coco": 0.6,
+  "cumin": 0.6,
+  "biere brune": 0.65,
+  "pain d'epices": 0.6,
+  "compote de pommes": 0.75,
+  "avocat": 0.65,
+  "pommes de terre": 0.93,
+  "frites": 0.95,
+  "poulet": 0.9,
+  "pates": 0.93,
+  "riz": 0.88,
+  "tomates": 0.85,
+  "carottes": 0.85,
+  "haricots verts": 0.8,
+  "fromage": 0.88,
+  "gruyere rape": 0.88,
+  "jambon blanc": 0.85,
+  "lardons": 0.82,
+  "boeuf hache": 0.88,
+  "steak de boeuf": 0.88,
+  "creme fraiche": 0.85
+ },
+ "reperes": [
+  {
+   "n": 5638,
+   "titre": "Carbonnade flamande et frites",
+   "famille": "belge_mijote",
+   "si_refus": [
+    "bière brune",
+    "bœuf à braiser",
+    "pain"
+   ],
+   "teste": "goût bière et sucré-salé, viande mijotée"
+  },
+  {
+   "n": 5624,
+   "titre": "Steak frites salade, sauce au poivre",
+   "famille": "brasserie",
+   "si_refus": [
+    "steak de bœuf"
+   ],
+   "teste": "viande rouge grillée, la base franco-belge"
+  },
+  {
+   "n": 5640,
+   "titre": "Poulet rôti, compote et frites",
+   "famille": "volaille",
+   "si_refus": [
+    "cuisses de poulet",
+    "compote de pommes"
+   ],
+   "teste": "volaille et sucré-salé (compote)"
+  },
+  {
+   "n": 5157,
+   "titre": "Spaghetti bolognaise",
+   "famille": "italien",
+   "si_refus": [
+    "bœuf haché",
+    "pâtes"
+   ],
+   "teste": "pâtes sauce tomate"
+  },
+  {
+   "n": 5508,
+   "titre": "Pizza margherita maison",
+   "famille": "pizza",
+   "si_refus": [
+    "mozzarella",
+    "pâte à pizza"
+   ],
+   "teste": "pizza, fromage fondu"
+  },
+  {
+   "n": 5642,
+   "titre": "Moules marinières et frites",
+   "famille": "mer",
+   "si_refus": [
+    "moules",
+    "vin blanc"
+   ],
+   "teste": "fruits de mer"
+  },
+  {
+   "n": 5177,
+   "titre": "Cabillaud au citron et pommes de terre",
+   "famille": "poisson",
+   "si_refus": [
+    "cabillaud"
+   ],
+   "teste": "poisson blanc simple"
+  },
+  {
+   "n": 5174,
+   "titre": "Couscous poulet et merguez",
+   "famille": "oriental",
+   "si_refus": [
+    "merguez",
+    "semoule",
+    "navet",
+    "pois chiches"
+   ],
+   "teste": "cuisine orientale, épices douces"
+  },
+  {
+   "n": 5161,
+   "titre": "Blanquette de veau",
+   "famille": "creme",
+   "si_refus": [
+    "blanquette de veau",
+    "champignons de Paris",
+    "crème fraîche"
+   ],
+   "teste": "sauce crème, veau"
+  },
+  {
+   "n": 5176,
+   "titre": "Tartiflette",
+   "famille": "fromage",
+   "si_refus": [
+    "reblochon",
+    "lardons"
+   ],
+   "teste": "fromage fort fondu, plat riche"
+  },
+  {
+   "n": 5215,
+   "titre": "Wok de poulet aux poivrons et au brocoli, sauce soja-miel, riz",
+   "famille": "asiatique",
+   "si_refus": [
+    "poivrons",
+    "brocoli",
+    "sauce soja"
+   ],
+   "teste": "saveurs asiatiques, légumes croquants"
+  },
+  {
+   "n": 5165,
+   "titre": "Poulet au curry et lait de coco, riz",
+   "famille": "indien",
+   "si_refus": [
+    "curry",
+    "lait de coco"
+   ],
+   "teste": "épices et coco"
+  },
+  {
+   "n": 5172,
+   "titre": "Chili con carne et riz",
+   "famille": "mexicain",
+   "si_refus": [
+    "haricots rouges en boîte",
+    "poivrons",
+    "cumin"
+   ],
+   "teste": "épicé, haricots rouges"
+  },
+  {
+   "n": 5180,
+   "titre": "Curry de pois chiches aux épinards, riz",
+   "famille": "vegetarien",
+   "si_refus": [
+    "pois chiches",
+    "épinards",
+    "lait de coco"
+   ],
+   "teste": "plat sans viande"
+  },
+  {
+   "n": 5168,
+   "titre": "Omelette au fromage et salade",
+   "famille": "oeuf",
+   "si_refus": [
+    "œufs"
+   ],
+   "teste": "œufs, repas léger"
+  },
+  {
+   "n": 5334,
+   "titre": "Chicons au gratin (endives au jambon)",
+   "famille": "belge_gratin",
+   "si_refus": [
+    "endive",
+    "jambon blanc"
+   ],
+   "teste": "amertume des chicons, gratin"
+  },
+  {
+   "n": 2,
+   "titre": "Steak de bœuf, pâtes et tomates à la moutarde",
+   "famille": "brasserie",
+   "si_refus": [
+    "steak de bœuf"
+   ],
+   "teste": "viande rouge, version rapide",
+   "alternative": true
+  },
+  {
+   "n": 5498,
+   "titre": "Nouilles aux crevettes, ail et citron vert",
+   "famille": "mer",
+   "si_refus": [
+    "crevettes"
+   ],
+   "teste": "fruits de mer, version rapide",
+   "alternative": true
+  },
+  {
+   "n": 91,
+   "titre": "Pavés de saumon, riz et haricots verts au citron",
+   "famille": "poisson",
+   "si_refus": [
+    "pavés de saumon"
+   ],
+   "teste": "poisson, version rapide",
+   "alternative": true
+  },
+  {
+   "n": 5262,
+   "titre": "Pâtes au poulet, champignons et crème",
+   "famille": "creme",
+   "si_refus": [
+    "champignons de Paris"
+   ],
+   "teste": "sauce crème, version rapide",
+   "alternative": true
+  },
+  {
+   "n": 5164,
+   "titre": "Croque-monsieur",
+   "famille": "fromage",
+   "si_refus": [
+    "gruyère râpé",
+    "jambon blanc"
+   ],
+   "teste": "fromage fondu, version rapide",
+   "alternative": true
+  },
+  {
+   "n": 5344,
+   "titre": "Fajitas au poulet et aux poivrons",
+   "famille": "mexicain",
+   "si_refus": [
+    "poivrons"
+   ],
+   "teste": "tex-mex, version rapide",
+   "alternative": true
+  },
+  {
+   "n": 32,
+   "titre": "Dinde hachée, pâtes et poivrons au curry",
+   "famille": "indien",
+   "si_refus": [
+    "curry"
+   ],
+   "teste": "épices curry, version rapide",
+   "alternative": true
+  },
+  {
+   "n": 5547,
+   "titre": "Salade de chicons, pommes, noix et poulet",
+   "famille": "belge_gratin",
+   "si_refus": [
+    "endive"
+   ],
+   "teste": "chicons, version rapide",
+   "alternative": true
+  }
+ ],
+ "regles": {
+  "decouverte_max": 12,
+  "bonus_repere": 4,
+  "refus_min_clivant": 4,
+  "refus_min_normal": 5,
+  "refus_min_apprecie": 6,
+  "seuil_clivant": 0.6,
+  "seuil_apprecie": 0.85,
+  "appliquer_communaute": false
+ },
+ "jeu": [
+  "champignons",
+  "poivrons",
+  "aubergine",
+  "courgettes",
+  "brocoli",
+  "chou-fleur",
+  "choux de Bruxelles",
+  "épinards",
+  "chicons",
+  "betterave",
+  "céleri",
+  "fenouil",
+  "navet",
+  "panais",
+  "radis",
+  "artichaut",
+  "asperges",
+  "haricots verts",
+  "carottes",
+  "tomates",
+  "petits pois",
+  "poireaux",
+  "oignon",
+  "ail",
+  "olives",
+  "câpres",
+  "cornichons",
+  "coriandre",
+  "persil",
+  "gingembre",
+  "piment",
+  "curry",
+  "cumin",
+  "lait de coco",
+  "avocat",
+  "pommes de terre",
+  "riz",
+  "pâtes",
+  "semoule",
+  "quinoa",
+  "lentilles",
+  "pois chiches",
+  "haricots rouges",
+  "tofu",
+  "œufs",
+  "poulet",
+  "dinde",
+  "bœuf haché",
+  "porc",
+  "lardons",
+  "jambon blanc",
+  "chorizo",
+  "merguez",
+  "agneau",
+  "canard",
+  "lapin",
+  "foie",
+  "boudin noir",
+  "saumon",
+  "thon",
+  "cabillaud",
+  "sardines",
+  "maquereau",
+  "moules",
+  "crevettes",
+  "calamars",
+  "anchois",
+  "fromage",
+  "chèvre",
+  "roquefort",
+  "feta",
+  "reblochon",
+  "crème fraîche",
+  "bière brune",
+  "compote de pommes"
+ ]
+}

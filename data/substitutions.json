@@ -1,0 +1,295 @@
+{
+  "version": "SUBSTITUTIONS_COMPOSANTS_0.3",
+  "note": "Table de substitution des composants. Chaque groupe liste des recettes (par titre exact) qui peuvent remplir la même place dans un plat type. La première option est le choix classique. equip = il faut au moins un de ces appareils. leger = option à préférer quand la personne veut manger plus léger. emoji = vignette sur la fiche (sinon celui de la recette).",
+  "groupes": {
+    "steak_boeuf": {
+      "label": "Viande",
+      "options": [
+        {
+          "titre": "Steak de bœuf à la poêle",
+          "nom": "Steak",
+          "article": "le steak",
+          "equip": [
+            "plaques"
+          ],
+          "emoji": "🥩"
+        },
+        {
+          "titre": "Steak de bœuf sans matière grasse",
+          "nom": "Steak",
+          "article": "le steak",
+          "equip": [
+            "plaques"
+          ],
+          "leger": true,
+          "emoji": "🥩"
+        }
+      ]
+    },
+    "frites": {
+      "label": "Accompagnement",
+      "options": [
+        {
+          "titre": "Frites maison",
+          "nom": "frites",
+          "article": "les frites",
+          "equip": [
+            "friteuse",
+            "plaques"
+          ]
+        },
+        {
+          "titre": "Potatoes maison au four",
+          "nom": "potatoes",
+          "article": "les potatoes",
+          "equip": [
+            "four"
+          ],
+          "leger": true,
+          "emoji": "🥔"
+        },
+        {
+          "titre": "Potatoes maison au air fryer",
+          "nom": "potatoes",
+          "article": "les potatoes",
+          "equip": [
+            "air fryer"
+          ],
+          "leger": true,
+          "emoji": "🥔"
+        },
+        {
+          "titre": "Frites au four",
+          "nom": "frites au four",
+          "article": "les frites",
+          "equip": [
+            "four"
+          ],
+          "leger": true
+        },
+        {
+          "titre": "Frites au air fryer",
+          "nom": "frites au air fryer",
+          "article": "les frites",
+          "equip": [
+            "air fryer"
+          ],
+          "leger": true
+        },
+        {
+          "titre": "Purée maison",
+          "nom": "purée",
+          "article": "la purée",
+          "equip": [
+            "plaques"
+          ],
+          "emoji": "🥣"
+        }
+      ]
+    },
+    "salade_verte": {
+      "label": "Légume",
+      "options": [
+        {
+          "titre": "Salade verte vinaigrette",
+          "nom": "salade",
+          "article": "la salade",
+          "equip": []
+        },
+        {
+          "titre": "Salade verte vinaigrette légère",
+          "nom": "salade",
+          "article": "la salade",
+          "equip": [],
+          "leger": true
+        }
+      ]
+    },
+    "sauce_poivre": {
+      "label": "Sauce",
+      "options": [
+        {
+          "titre": "Sauce au poivre",
+          "nom": "sauce au poivre",
+          "article": "la sauce au poivre",
+          "equip": [
+            "plaques"
+          ]
+        },
+        {
+          "titre": "Sauce au poivre allégée",
+          "nom": "sauce au poivre allégée",
+          "article": "la sauce au poivre allégée",
+          "equip": [
+            "plaques"
+          ],
+          "leger": true
+        }
+      ]
+    },
+    "burger_maison": {
+      "label": "Burger",
+      "options": [
+        {
+          "titre": "Burgers maison au bœuf",
+          "nom": "Burgers maison au bœuf",
+          "article": "les burgers",
+          "equip": [
+            "plaques"
+          ]
+        },
+        {
+          "titre": "Burgers maison au porc",
+          "nom": "Burgers maison au porc",
+          "article": "les burgers",
+          "equip": [
+            "plaques"
+          ]
+        },
+        {
+          "titre": "Burgers maison au poulet",
+          "nom": "Burgers maison au poulet",
+          "article": "les burgers",
+          "equip": [
+            "plaques"
+          ],
+          "leger": true
+        },
+        {
+          "titre": "Burgers maison à la dinde",
+          "nom": "Burgers maison à la dinde",
+          "article": "les burgers",
+          "equip": [
+            "plaques"
+          ],
+          "leger": true
+        }
+      ]
+    },
+    "burger_cheddar": {
+      "label": "Burger",
+      "options": [
+        {
+          "titre": "Burger classique au cheddar",
+          "nom": "Burger classique au cheddar",
+          "article": "les burgers",
+          "equip": [
+            "plaques"
+          ]
+        }
+      ]
+    },
+    "carbonnade": {
+      "label": "Plat",
+      "options": [
+        {
+          "titre": "Carbonnade flamande",
+          "nom": "Carbonnade flamande",
+          "article": "la carbonnade",
+          "equip": [
+            "plaques"
+          ]
+        }
+      ]
+    },
+    "vol_au_vent": {
+      "label": "Plat",
+      "options": [
+        {
+          "titre": "Vol-au-vent maison",
+          "nom": "Vol-au-vent maison",
+          "article": "le vol-au-vent",
+          "equip": [
+            "four"
+          ]
+        },
+        {
+          "titre": "Vol-au-vent maison, garniture seule",
+          "nom": "Vol-au-vent maison",
+          "article": "le vol-au-vent",
+          "equip": [
+            "plaques"
+          ]
+        }
+      ]
+    },
+    "poulet_compote": {
+      "label": "Plat",
+      "options": [
+        {
+          "titre": "Poulet rôti et compote",
+          "nom": "Poulet rôti, compote",
+          "article": "le poulet",
+          "equip": [
+            "four"
+          ]
+        },
+        {
+          "titre": "Poulet à la cocotte et compote",
+          "nom": "Poulet à la cocotte, compote",
+          "article": "le poulet",
+          "equip": [
+            "plaques"
+          ]
+        }
+      ]
+    },
+    "boulets_liegeoise": {
+      "label": "Plat",
+      "options": [
+        {
+          "titre": "Boulets sauce liégeoise maison",
+          "nom": "Boulets sauce liégeoise maison",
+          "article": "les boulets",
+          "equip": [
+            "plaques"
+          ]
+        }
+      ]
+    },
+    "moules": {
+      "label": "Plat",
+      "options": [
+        {
+          "titre": "Moules marinières",
+          "nom": "Moules marinières",
+          "article": "les moules",
+          "equip": [
+            "plaques"
+          ]
+        }
+      ]
+    },
+    "nuggets": {
+      "label": "Plat",
+      "options": [
+        {
+          "titre": "Nuggets de poulet maison au four",
+          "nom": "Nuggets de poulet maison",
+          "article": "les nuggets",
+          "equip": [
+            "four"
+          ],
+          "leger": true
+        },
+        {
+          "titre": "Nuggets de poulet maison au air fryer",
+          "nom": "Nuggets de poulet maison",
+          "article": "les nuggets",
+          "equip": [
+            "air fryer"
+          ],
+          "leger": true
+        },
+        {
+          "titre": "Nuggets de poulet maison à la poêle",
+          "nom": "Nuggets de poulet maison",
+          "article": "les nuggets",
+          "equip": [
+            "plaques"
+          ]
+        }
+      ]
+    }
+  }
+}

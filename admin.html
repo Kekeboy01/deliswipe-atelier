@@ -1,0 +1,256 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#FFF4DF">
+<title>DeliSwipe — Administration</title>
+<style>
+:root{--t:#A92F55;--f:#293A32;--g:#6b6b6b;--b:#eee;--ok:#2e6b3a;--ko:#a33}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--f);background:#FFF4DF}
+header{background:var(--t);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2}
+header h1{font-size:1.1rem;margin:0;flex:1}header small{opacity:.9}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--b);position:sticky;top:52px;z-index:1}
+nav button{border:1px solid var(--b);background:#fff;border-radius:999px;padding:8px 12px;white-space:nowrap;font-size:.95rem}
+nav button.on{background:var(--t);color:#fff;border-color:var(--t)}
+main{padding:12px;max-width:900px;margin:0 auto}
+.carte{background:#fff;border:1px solid var(--b);border-radius:14px;padding:14px;margin:0 0 12px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.chiffre{font-size:1.8rem;font-weight:700;color:var(--t)}.muted{color:var(--g)}small{font-size:.85rem}
+button.btn{background:var(--t);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:1rem;cursor:pointer}
+button.sec{background:#fff;color:var(--t);border:1px solid var(--t)}button.mini{padding:6px 10px;font-size:.85rem}
+button:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:10px;font-size:1rem;margin:4px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:8px 6px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.8rem;background:#eee}.tag.ok{background:#e3f2e5;color:var(--ok)}.tag.ko{background:#fbe4e4;color:var(--ko)}.tag.p{background:#fff1d6;color:#8a5a00}
+.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.msg{padding:10px;border-radius:10px;background:#e3f2e5;color:var(--ok);margin:8px 0}.err{background:#fbe4e4;color:var(--ko)}
+</style></head><body>
+<header><h1>🛠️ DeliSwipe — Administration</h1><small id="qui"></small></header>
+<nav id="onglets" hidden></nav>
+<main id="page"><div class="carte">Chargement…</div></main>
+<script src="./js/compte.js?v=6472"></script>
+<script>
+/* Page d'administration : tout passe par le serveur (Supabase), avec TON compte. Le serveur vérifie à chaque demande
+   que tu es administrateur : sans ce droit, rien n'est lisible ni modifiable, même si quelqu'un trouve cette page.
+   Aucune clé secrète ici. Le moteur reste sur le PC. */
+const A=window.SRAuth,$=s=>document.querySelector(s),page=$('#page');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const date=d=>d?new Date(d).toLocaleString('fr-BE',{dateStyle:'short',timeStyle:'short'}):'—';
+const FETES=[['auto','Automatique (selon la date)'],['aucune','Aucune fête'],['saint_nicolas','🎁 Saint-Nicolas'],['noel','🎄 Noël'],['nouvel_an','🥂 Nouvel An'],['epiphanie','👑 Épiphanie'],['chandeleur','🥞 Chandeleur'],['carnaval','🎭 Carnaval'],['paques','🐣 Pâques'],['halloween','🎃 Halloween'],['fete_nationale_fr','🇫🇷 Fête nationale française'],['fete_nationale_be','🇧🇪 Fête nationale belge']];
+const FONCTIONS=[
+ ['prep','🍱 Prep meal (préparer à l’avance)','Conseil : Premium'],
+ ['deuxsemaines','🗓️ Planifier 2 semaines','Conseil : Premium'],
+ ['partage_creer','👨‍👩‍👧 Interconnexion des comptes : CRÉER une famille','Celui qui crée la famille'],
+ ['partage_rejoindre','🔑 Interconnexion des comptes : REJOINDRE une famille','Conseil : laisser gratuit (fait venir du monde)'],
+ ['sante','🩺 Santé : maladies et tolérances (pas les allergies)','Les allergies restent toujours gratuites'],
+ ['reglages_caches','🙈 Réglages cachés du Profil (doublons, ancienne page)','⛔ Éteint = cachés pour tout le monde (par défaut) · ✅ = visibles'],
+ ['foyer','👥 Ma famille : les goûts de chacun',''],
+ ['kcal','🔥 Maximum de kcal par repas',''],
+ ['pantry','🥫 Garde-manger',''],
+ ['notes','📝 Notes dans la liste de courses',''],
+ ['devine','🔮 Daily devine (aide à choisir)','Limite par jour réglable plus bas'],
+ ['frigo','🧊 Ce que j’ai dans le frigo',''],
+ ['semaine_vue','📅 Vue complète de la semaine','⚠️ C’est l’onglet « Semaine » : le bloquer gêne beaucoup'],
+ ['assistant','💬 Discuter avec Daily',''],['adapt','⚖️ Adaptations (équilibré, allégé)',''],['remplacements','🔄 Remplacer un ingrédient',''],
+ ['cuisine','🍳 Mode cuisine pas à pas',''],['lire','🔊 Lecture de la recette à voix haute',''],['photo','📷 Mes photos de plats',''],
+ ['notifs','🔔 Rappels (notifications)',''],['liens','🔗 Partager par lien',''],['inviter','🎁 Inviter un proche',''],['favoris','❤️ Favoris',''],['tutoriel','📘 Tutoriel','']];
+let ROLE='admin';
+const EVT={visite:'Visites',recette_vue:'Recettes ouvertes',swipe:'Swipes',semaine_generee:'Semaines générées',courses_ouvertes:'Courses ouvertes',mode_cuisine:'Mode cuisine',remplacement_ouvert:'Remplacements ouverts',tuto_termine:'Tutos terminés',inscription:'Inscriptions'};
+let onglet='bord',msg='',E={};
+async function rest(chemin,o){o=o||{};const t=await A.jeton();const r=await A.api(chemin,Object.assign({},o,{headers:Object.assign({'Authorization':'Bearer '+t},o.headers||{})}));
+ if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(r.status+' '+m)}return r.status===204?null:r.json().catch(()=>null)}
+const rpc=(n,a)=>rest('/rest/v1/rpc/'+n,{method:'POST',body:JSON.stringify(a||{})});
+function connexion(){$('#onglets').hidden=true;$('#qui').textContent='';const err=A.erreur();
+ page.innerHTML=`<div class="carte"><h2>Connexion</h2><p class="muted">Connecte-toi avec ton compte administrateur.</p>${err?`<p class="msg err">${esc(err)}</p>`:''}
+ <button class="btn" id="g">Continuer avec Google</button><p class="muted">ou</p>
+ <input type="email" id="em" placeholder="ton@email.fr" autocomplete="email"><button class="btn sec" id="lm">📧 Recevoir le lien magique</button><p id="info"></p></div>`;
+ $('#g').onclick=()=>A.google();
+ $('#lm').onclick=async()=>{$('#info').textContent='Envoi…';const r=await A.lienMagique($('#em').value);$('#info').innerHTML=r.ok?'<span class="msg">📧 Envoyé : ouvre l’e-mail sur cet appareil et touche le lien.</span>':`<span class="msg err">${esc(r.erreur)}</span>`}}
+async function demarrer(){
+ if(!A.connecte())return connexion();
+ const u=await A.charger();if(!u)return connexion();
+ $('#qui').textContent=u.email;let admin=false;try{admin=await rpc('est_staff')}catch(e){}try{ROLE=(await rpc('mon_role'))||'admin'}catch(e){}
+ if(admin!==true){page.innerHTML=`<div class="carte"><h2>Accès refusé</h2><p>Le compte <b>${esc(u.email)}</b> n’est pas administrateur.</p><p class="muted"><small>Identifiant à donner à Claude pour t’ajouter : <code>${esc(u.id)}</code></small></p><button class="btn sec" id="out">Se déconnecter</button></div>`;$('#out').onclick=async()=>{await A.deconnecter();connexion()};return}
+ try{localStorage.setItem('deliswipe_admin_vu','1')}catch(e){}/* 7.21.0 : l'app montre alors « Photo non retenue » sur les fiches */
+ $('#onglets').hidden=false;$('#onglets').innerHTML=[['bord','📊 Tableau de bord'],['plait','📈 Ce qui plaît'],['subst','🔁 Substitutions'],['comptes','👤 Comptes'],['reglages','🎉 Réglages & fêtes'],['soucis','🐞 Soucis signalés'],['sugg','👥 Suggestions'],['predit','🔮 Daily Prédit'],['bilan','📏 Bilan Daily'],['retours','👍 Retours'],['valider','📥 À valider'],['recettes','📖 Recettes']].filter(([k])=>ROLE==='admin'||!['comptes','reglages'].includes(k)).map(([k,l])=>`<button data-o="${k}">${l}</button>`).join('')+(ROLE==='moderateur'?'<span class="tag">🛡️ Modérateur</span>':'')+'<button data-o="out">Se déconnecter</button>';
+ $('#onglets').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o==='out'){await A.deconnecter();return connexion()}onglet=b.dataset.o;msg='';afficher()};afficher()}
+async function afficher(){document.querySelectorAll('#onglets button').forEach(b=>b.classList.toggle('on',b.dataset.o===onglet));page.innerHTML='<div class="carte">Chargement…</div>';
+ try{await ({bord,comptes,reglages,soucis,retours,valider,recettes,plait,subst,sugg,predit,bilan})[onglet]()}catch(e){page.innerHTML=`<div class="carte msg err">Erreur : ${esc(e.message)}</div>`}}
+const bandeau=()=>msg?`<div class="msg${/^❌/.test(msg)?' err':''}">${esc(msg)}</div>`:'';
+async function bord(){const depuis=new Date(Date.now()-30*864e5).toISOString().slice(0,10),auj=new Date().toISOString().slice(0,10),sept=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
+ const [st,cp,rt]=await Promise.all([rest('/rest/v1/stats_jour?select=jour,evenement,nombre&jour=gte.'+depuis+'&order=jour.desc'),rpc('admin_comptes'),rest('/rest/v1/retours?select=avis&cree_le=gte.'+sept)]);
+ const som=(f)=>{const o={};(st||[]).filter(f).forEach(x=>o[x.evenement]=(o[x.evenement]||0)+Number(x.nombre));return o};const a=som(x=>x.jour===auj),s7=som(x=>x.jour>=sept),s30=som(()=>true);
+ const parJour={};(st||[]).filter(x=>x.evenement==='visite').forEach(x=>parJour[x.jour]=Number(x.nombre));const jours=[...Array(14)].map((_,i)=>new Date(Date.now()-(13-i)*864e5).toISOString().slice(0,10)),mx=Math.max(1,...jours.map(j=>parJour[j]||0));
+ page.innerHTML=`<div class="grille"><div class="carte"><div class="chiffre">${a.visite||0}</div>visites aujourd’hui</div><div class="carte"><div class="chiffre">${s7.visite||0}</div>visites sur 7 jours</div><div class="carte"><div class="chiffre">${(cp||[]).length}</div>comptes</div><div class="carte"><div class="chiffre">${(cp||[]).filter(c=>c.formule==='premium').length}</div>premium</div><div class="carte"><div class="chiffre">${(rt||[]).length}</div>retours (7 j)</div></div>
+ <div class="carte"><h3>Visites, 14 derniers jours</h3><div style="display:flex;align-items:flex-end;gap:4px;height:120px">${jours.map(j=>`<div title="${j} : ${parJour[j]||0}" style="flex:1;background:var(--t);opacity:.85;border-radius:4px 4px 0 0;height:${Math.round(100*(parJour[j]||0)/mx)}%;min-height:2px"></div>`).join('')}</div><small class="muted">${jours[0]} → ${jours[13]}</small></div>
+ <div class="carte"><h3>Utilisation</h3><table><tr><th>Action</th><th>Aujourd’hui</th><th>7 jours</th><th>30 jours</th></tr>${Object.keys(EVT).map(k=>`<tr><td>${EVT[k]}</td><td>${a[k]||0}</td><td>${s7[k]||0}</td><td>${s30[k]||0}</td></tr>`).join('')}</table><p class="muted"><small>Compteurs anonymes : aucun nom, aucun identifiant.</small></p></div>`+entonnoir(s7,s30)}
+function entonnoir(s7,s30){const E=[['f1_premier_swipe','1. Premier swipe'],['f2_plat_garde','2. Premier plat gardé'],['f3_semaine_creee','3. Semaine créée'],['f4_courses','4. Courses ouvertes'],['f5_plat_cuisine','5. Plat cuisiné'],['f6_retour_semaine','6. Revient la semaine suivante']];
+ const col=o=>{const b=Math.max(1,o[E[0][0]]||0);return E.map(([k])=>({n:o[k]||0,p:Math.round(100*(o[k]||0)/b)}))},a=col(s7),c=col(s30);
+ return `<div class="carte"><h3>Entonnoir testeurs</h3><p class="muted"><small>Chaque appareil compte une seule fois par étape. Le % est calculé par rapport à l’étape 1. La plus grosse chute montre où les gens décrochent.</small></p><table><tr><th>Étape</th><th>7 jours</th><th>30 jours</th></tr>${E.map(([k,l],i)=>`<tr><td>${l}</td><td>${a[i].n} <small class="muted">(${a[i].p} %)</small></td><td><div style="display:flex;align-items:center;gap:6px"><div style="height:10px;width:${Math.max(2,c[i].p)}px;max-width:100px;background:var(--t);border-radius:5px"></div>${c[i].n} <small class="muted">(${c[i].p} %)</small></div></td></tr>`).join('')}</table></div>`}
+async function comptes(){const [cp,rg,md]=await Promise.all([rpc('admin_comptes'),rest('/rest/v1/reglages?select=cle,valeur&cle=eq.premium_actif'),rpc('admin_moderateurs').catch(()=>[])]);const pa=rg&&rg[0]&&rg[0].valeur===true;
+ page.innerHTML=bandeau()+`<div class="carte"><h3>${(cp||[]).length} compte(s)</h3>${pa?'':'<p class="muted"><small>💎 Le premium est <b>éteint</b> dans l’app (Réglages) : tu peux déjà l’attribuer, il prendra effet quand tu l’allumeras.</small></p>'}
+ <input id="cherche" placeholder="Chercher un e-mail…">${(cp||[]).map(c=>`<div class="carte" style="margin:8px 0" data-mail="${esc((c.email||'').toLowerCase())}"><b>${esc(c.email)}</b> <span class="tag ${c.statut==='suspendu'?'ko':'ok'}">${esc(c.statut||'actif')}</span> <span class="tag ${c.formule==='premium'?'p':''}">${esc(c.formule)}</span>${c.fin?` <small class="muted">jusqu’au ${date(c.fin)}</small>`:''}
+ <br><small class="muted">inscrit ${date(c.inscrit_le)} · vu ${date(c.derniere_connexion)}</small>
+ <div class="ligne" style="margin-top:8px">${c.statut==='suspendu'?`<button class="btn sec mini" data-a="actif" data-u="${c.id}">Réactiver</button>`:`<button class="btn sec mini" data-a="suspendu" data-u="${c.id}">Suspendre</button>`}
+ <button class="btn mini" data-p="1" data-u="${c.id}">💎 +1 mois</button><button class="btn mini" data-p="12" data-u="${c.id}">💎 +1 an</button>${c.formule==='premium'?`<button class="btn sec mini" data-p="0" data-u="${c.id}">Retirer</button>`:''}</div></div>`).join('')}
+ <div class="carte" style="margin:8px 0"><h3>🛡️ Modérateurs</h3><p class="muted"><small>Un modérateur peut regarder le tableau de bord, les soucis, les retours et valider les recettes. Il ne voit pas les comptes et ne touche pas aux réglages ni au premium. La personne doit d’abord avoir un compte DeliSwipe.</small></p>${(md||[]).map(m=>`<div class="ligne"><b>${esc(m.email)}</b> <span class="tag">${m.role==='admin'?'admin':'modérateur'}</span>${m.role==='moderateur'?` <button class="btn sec mini" data-retmod="${m.id}">Retirer</button>`:''}</div>`).join('')}
+ <div class="ligne" style="margin-top:8px"><input id="modmail" placeholder="E-mail de son compte DeliSwipe"><button class="btn mini" id="modok">Nommer modérateur</button></div></div>
+ <p class="muted"><small>Supprimer un compte : pour l’instant depuis Supabase (Authentication → Users). Un bouton « supprimer mon compte » pour les utilisateurs viendra avant l’ouverture au public.</small></p></div>`;
+ $('#modok').onclick=async()=>{const r=await rpc('admin_nommer_moderateur',{email:$('#modmail').value});msg=r==='ok'?'✅ Modérateur nommé':r==='deja'?'ℹ️ Cette personne a déjà un rôle':'❌ Aucun compte avec cet e-mail';comptes()};
+ page.querySelectorAll('[data-retmod]').forEach(b=>b.onclick=async()=>{if(!confirm('Retirer ce modérateur ?'))return;await rpc('admin_retirer_moderateur',{uid:b.dataset.retmod});msg='✅ Modérateur retiré';comptes()});
+ $('#cherche').oninput=e=>{const q=e.target.value.toLowerCase();page.querySelectorAll('[data-mail]').forEach(d=>d.style.display=d.dataset.mail.includes(q)?'':'none')};
+ page.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{if(b.dataset.a==='suspendu'&&!confirm('Suspendre ce compte ?'))return;await rest('/rest/v1/profils?id=eq.'+b.dataset.u,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({statut:b.dataset.a})});msg='✅ Statut modifié';comptes()});
+ page.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const m=Number(b.dataset.p);const fin=m?new Date(Date.now()+m*30.44*864e5).toISOString():null;
+  await rest('/rest/v1/abonnements',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({user_id:b.dataset.u,formule:m?'premium':'gratuit',fin,origine:'manuel_admin',note:m?('premium manuel '+m+' mois'):'premium retiré'})});msg=m?'✅ Premium attribué':'✅ Premium retiré';comptes()})}
+async function reglages(){const L=await rest('/rest/v1/reglages?select=cle,valeur,maj_le');const R={};(L||[]).forEach(x=>R[x.cle]=x.valeur);const mb=R.modules_beta||{};
+ page.innerHTML=bandeau()+`<div class="carte"><h3>🎉 Fête</h3><p class="muted"><small>« Automatique » : l’app choisit selon la date (ex. Saint-Nicolas 10 jours avant le 6 décembre). Forcer une fête change Daily, les recettes mises en avant et la vitrine, pour tout le monde, au prochain démarrage de l’app.</small></p>
+ <select id="fete">${FETES.map(([k,l])=>`<option value="${k}" ${R.fete_forcee===k?'selected':''}>${l}</option>`).join('')}</select><button class="btn" data-s="fete_forcee">Enregistrer la fête</button></div>
+ <div class="carte"><h3>💬 Message d’accueil</h3><p class="muted"><small>Affiché une fois aux utilisateurs à l’ouverture de l’app (laisser vide pour rien afficher).</small></p><textarea id="msgacc" rows="2" maxlength="200">${esc(typeof R.message_accueil==='string'?R.message_accueil:'')}</textarea><button class="btn" data-s="message_accueil">Enregistrer le message</button></div>
+ <div class="carte"><h3>🎛️ Fonctions de l’app</h3><p class="muted"><small><b>Gratuit</b> : tout le monde l’a. <b>Gratuit avec pub</b> : une pub de 5 s avant (seulement si « Pubs actives » est allumé ; jamais pour les Premium). <b>💎 Premium</b> : réservé aux comptes Premium (seulement si « Premium actif » est allumé ; sinon gratuit pour tous). <b>Éteint</b> : le bouton disparaît. Effet au prochain démarrage de l’app.</small></p>
+ <table>${FONCTIONS.map(([k,l,c])=>{const v=k==='reglages_caches'&&mb[k]==null?'off':mb[k]===false?'off':(['premium','off','pub'].includes(mb[k])?mb[k]:'on');return `<tr><td>${l}${c?`<br><small class="muted">${c}</small>`:''}</td><td><select data-m="${k}" style="width:auto">${[['on','✅ Gratuit'],['pub','📺 Gratuit avec pub'],['premium','💎 Premium'],['off','⛔ Éteint']].map(([o,t])=>`<option value="${o}" ${v===o?'selected':''}>${t}</option>`).join('')}</select></td></tr>`}).join('')}</table>
+ <label class="ligne">🔮 Daily devine : essais gratuits par 24 h (0 = illimité) <input type="number" id="dvq" min="0" max="50" style="width:5rem" value="${Number(mb._devine_jour||0)}"></label><p class="muted"><small>Après la limite : une pub si « Pubs actives » est allumé, sinon « reviens demain ». Pas de limite pour les Premium, ni tant que « Premium actif » est éteint.</small></p>
+ <button class="btn" data-s="modules_beta">Enregistrer les fonctions</button></div>
+ <div class="carte"><h3>💎 Premium et pubs (prévus, éteints)</h3><p class="muted"><small>Tant que c’est éteint, tout est gratuit et sans pub. À n’allumer que quand le paiement et la page de confidentialité seront prêts.</small></p>
+ <label class="ligne"><input type="checkbox" style="width:auto" id="prem" ${R.premium_actif===true?'checked':''}> Premium actif</label><label class="ligne"><input type="checkbox" style="width:auto" id="pubs" ${R.pubs_actives===true?'checked':''}> Pubs actives</label><button class="btn sec" data-s="premium">Enregistrer</button></div>`;
+ const sauver=async(cle,valeur)=>{await rest('/rest/v1/reglages?cle=eq.'+cle,{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({valeur,maj_le:new Date().toISOString()})})};
+ page.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const s=b.dataset.s;
+  if(s==='fete_forcee')await sauver(s,$('#fete').value);
+  if(s==='message_accueil')await sauver(s,$('#msgacc').value.trim());
+  if(s==='modules_beta'){const o={};page.querySelectorAll('[data-m]').forEach(c=>o[c.dataset.m]=c.value);o._devine_jour=Math.max(0,Number($('#dvq').value)||0);await sauver(s,o)}
+  if(s==='premium'){if(($('#prem').checked||$('#pubs').checked)&&!confirm('Allumer le premium ou les pubs pour tous les utilisateurs ?'))return;await sauver('premium_actif',$('#prem').checked);await sauver('pubs_actives',$('#pubs').checked)}
+  msg='✅ Enregistré';reglages()})}
+/* ---------- 👥 SUGGESTIONS DE LA COMMUNAUTÉ (6.12.0) : « sanglier à la place du porc » proposé dans l'app ---------- */
+let SUGF='a_valider';
+async function sugg(){const [L,R]=await Promise.all([rpc('admin_suggestions',{filtre:SUGF}),rest('/rest/v1/reglages?cle=eq.suggestions_mode&select=valeur')]);const mode=(R&&R[0]&&R[0].valeur)||'validation';
+ const M={validation:'Seulement celles que j’accepte ici',auto3:'Toute seule dès 3 personnes (sauf refusée)',direct:'Tout de suite (sauf refusée)'};
+ page.innerHTML=`<div class="carte"><h3>👥 Suggestions de la communauté</h3><p class="muted"><small>Proposées dans l’app, fenêtre « Changer un ingrédient ». Une suggestion acceptée s’affiche chez tout le monde sous « Suggestions de la communauté ».</small></p>
+ <label class="ligne">Affichage : <select id="sgm" ${ROLE==='admin'?'':'disabled'}>${Object.entries(M).map(([k,l])=>`<option value="${k}" ${k===mode?'selected':''}>${l}</option>`).join('')}</select></label>
+ <div>${[['a_valider','À regarder'],['valide','Acceptées'],['refuse','Refusées'],['tout','Tout']].map(([k,l])=>`<button class="btn ${k===SUGF?'':'sec'}" data-sgf="${k}">${l}</button>`).join(' ')}</div></div>
+ <div class="carte"><table><tr><th>Recette</th><th>Au lieu de</th><th>Proposé</th><th>Personnes</th><th></th></tr>${(L||[]).map(x=>`<tr><td>${esc(x.recette)}<br><small class="muted">${date(x.cree_le)}</small></td><td>${esc(x.de)}</td><td><b>${esc(x.vers)}</b></td><td>${x.personnes}</td><td>${x.statut!=='valide'?`<button class="btn" data-sgd="${x.id}|valide">Accepter</button>`:''} ${x.statut!=='refuse'?`<button class="btn sec" data-sgd="${x.id}|refuse">Refuser</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Rien ici pour l’instant.</td></tr>'}</table></div>`;
+ page.querySelectorAll('[data-sgf]').forEach(b=>b.onclick=()=>{SUGF=b.dataset.sgf;sugg()});
+ page.querySelectorAll('[data-sgd]').forEach(b=>b.onclick=async()=>{const[id,d]=b.dataset.sgd.split('|');await rpc('admin_suggestion_decider',{sid:Number(id),decision:d});sugg()});
+ const sel=$('#sgm');if(sel)sel.onchange=async()=>{await rest('/rest/v1/reglages?cle=eq.suggestions_mode',{method:'PATCH',headers:{'Prefer':'return=minimal'},body:JSON.stringify({valeur:sel.value,maj_le:new Date().toISOString()})});sugg()}}
+/* ---------- 📏 BILAN DAILY (7.2.0) : Daily prévoit-il bien ? (journal anonyme, rpc admin_bilan_daily) ---------- */
+let BLJ=28;
+async function bilan(){let D=null;try{D=await rpc('admin_bilan_daily',{jours:BLJ})}catch(e){page.innerHTML=`<div class="carte"><h3>📏 Bilan Daily</h3><p class="msg err">Le calcul n'est pas encore installé sur le serveur (tools/supabase/admin_bilan_daily.sql).</p></div>`;return}
+ const L=(D&&D.lignes)||[],pct=(a,b)=>b?Math.round(100*a/b)+' %':'—',v=x=>x==null?'—':String(x).replace('.',',');
+ const qual=a=>a==null?'':a>=0.7?' 🟢':a>=0.6?' 🟠':' 🔴';
+ const tot=L.filter(x=>!x.semaine),sem=L.filter(x=>x.semaine);
+ const ligne=x=>`<tr><td>${esc(x.moteur||'?')}</td><td>${x.semaine?esc(x.semaine):'<b>Total</b>'}</td><td>${x.decisions}</td><td>${pct(x.gardes,x.decisions)}</td><td>${v(Math.round(100*(x.prevision_moyenne||0)))} %</td><td>${pct(x.bonnes,x.decisions)}</td><td>${v(x.auc)}${qual(x.auc)}</td><td>${v(x.brier)}</td><td>${x.decouvertes?pct(x.decouvertes_gardees,x.decouvertes)+' <small class="muted">('+x.decouvertes+')</small>':'—'}</td><td>${x.personnes}</td></tr>`;
+ page.innerHTML=`<div class="carte"><h3>📏 Bilan Daily</h3><p class="muted"><small>Avant chaque oui/non du swipe des repas, Daily note sa prévision (« 70 % de chances qu'il garde »). Ici on compare avec ce qui s'est vraiment passé, version par version du moteur (data/moteur.json).
+ <b>Classement</b> : Daily met-il les plats gardés au-dessus des refusés ? 0,5 = au hasard, 0,7 = bien 🟢, 1 = parfait. <b>Erreur</b> : plus c'est bas, mieux c'est (0,25 = pile ou face). <b>Découvertes</b> : plats jamais vus d'une famille peu connue, part gardée. Il faut au moins une centaine de décisions pour juger une version.</small></p>
+ <div class="ligne"><select id="blj" style="width:auto">${[[7,'7 jours'],[28,'28 jours'],[90,'90 jours']].map(([x,l])=>`<option value="${x}" ${x===BLJ?'selected':''}>${l}</option>`).join('')}</select></div>
+ <table><tr><th>Version</th><th>Semaine</th><th>Décisions</th><th>Gardés</th><th>Prévision moyenne</th><th>Bonnes prévisions</th><th>Classement</th><th>Erreur</th><th>Découvertes gardées</th><th>Personnes</th></tr>${tot.concat(sem).map(ligne).join('')||'<tr><td colspan="10" class="muted">Pas encore de prévision enregistrée : elles arrivent avec la version 7.2.0.</td></tr>'}</table>
+ <p class="muted"><small>${D&&D.sans_prevision?D.sans_prevision+' décision(s) d’anciennes versions, sans prévision, ne sont pas comptées.':''}</small></p></div>`;
+ const sel=$('#blj');if(sel)sel.onchange=()=>{BLJ=Number(sel.value);bilan()}}
+/* ---------- 🔮 DAILY PRÉDIT (6.12.8) : Daily devine-t-il juste ? (journal anonyme, rpc admin_predit) ---------- */
+let PRJ=28;
+async function predit(){const [D0,G0]=await Promise.all([rpc('admin_predit',{jours:PRJ}),rpc('gouts_ingredients').catch(()=>null)]);const D=D0||{},G=G0||{};const P=D.paris||[],RE=D.reponses||[],I=D.ingredients||[],V=D.vitesse||{};
+ const pct=(a,b)=>b?Math.round(100*a/b)+' %':'—',sec=ms=>ms==null?'—':(Math.round(ms/100)/10).toString().replace('.',',')+' s';
+ const pn=P.find(x=>x.sorte==='non')||{total:0,justes:0,personnes:0},pa=P.find(x=>x.sorte==='auto')||{total:0,justes:0,personnes:0};const pj=P.find(x=>x.sorte==='jeu')||{total:0,justes:0,personnes:0};const pp=P.find(x=>x.sorte==='jeu_plat')||{total:0,justes:0,personnes:0};
+ const nb=k=>((RE.find(x=>x.k===k)||{}).fois)||0;
+ page.innerHTML=`<div class="carte"><h3>🔮 Daily Prédit</h3><p class="muted"><small>Daily parie « refus » avant une carte qui contient un aliment qu'il soupçonne. Ensuite il vérifie : bande « C'est ça qui te gêne ? », question « Tu aimes ? », puis plats reconstruits sans l'aliment. Objectif : au moins 8 paris justes sur 10 avant de faire davantage confiance à Daily.</small></p>
+ <div class="ligne"><select id="prj" style="width:auto">${[[7,'7 jours'],[28,'28 jours'],[90,'90 jours']].map(([v,l])=>`<option value="${v}" ${v===PRJ?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="ligne" style="flex-wrap:wrap;gap:.6rem">
+  <div class="carte" style="flex:1;min-width:150px"><b>🎯 Paris justes</b><div style="font-size:1.6rem">${pct(pn.justes,pn.total)}</div><small class="muted">${pn.justes}/${pn.total} paris · ${pn.personnes} personne(s)</small></div>
+  <div class="carte" style="flex:1;min-width:150px"><b>🛠️ Plats reconstruits gardés</b><div style="font-size:1.6rem">${pct(pa.justes,pa.total)}</div><small class="muted">${pa.justes}/${pa.total} · ${pa.personnes} personne(s)</small></div>
+  <div class="carte" style="flex:1;min-width:150px"><b>🎮 Jeu « Entraîne Daily »</b><div style="font-size:1.6rem">${pct(pj.justes,pj.total)}</div><small class="muted">aliments : ${pj.justes}/${pj.total} · ${pj.personnes} joueur(s)</small><div>🍽️ plats : <b>${pct(pp.justes,pp.total)}</b> <small class="muted">${pp.justes}/${pp.total} · ${pp.personnes} joueur(s)</small></div></div>
+  <div class="carte" style="flex:1;min-width:150px"><b>💬 Réponses</b><div>✅ confirmé : ${nb('predit_confirme')}</div><div>🚫 « J'évite » : ${nb('predit_evite')}</div><div>❌ Daily s'est trompé : ${nb('predit_infirme')+nb('erreur_daily')}</div></div>
+  <div class="carte" style="flex:1;min-width:150px"><b>⏱️ Vitesse de swipe</b><div>oui : ${sec(V.ms_oui)} · non : ${sec(V.ms_non)}</div><small class="muted">${V.decisions||0} décisions · ${pct(V.eclair||0,V.decisions||0)} en moins de 1,5 s · ${pct(V.hesite||0,V.decisions||0)} au-delà de 8 s</small></div>
+ </div></div>
+ <div class="carte"><h3>Par aliment</h3><div style="overflow:auto"><table><tr><th>Aliment</th><th>👥</th><th>🎯 paris justes</th><th>🛠️ reconstruits gardés / refusés</th><th>✅ / ❌</th></tr>${I.map(x=>`<tr><td>${esc(x.i)}</td><td>${x.personnes}</td><td>${x.paris?x.justes+'/'+x.paris+' ('+pct(x.justes,x.paris)+')':'—'}</td><td>${x.auto_ok+x.auto_ko?x.auto_ok+' / '+x.auto_ko:'—'}</td><td>${x.confirme} / ${x.infirme}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Pas encore de données : Daily parie après quelques refus du même aliment (4 à 6 selon l’aliment).</td></tr>'}</table></div></div>`;
+ const GL=Object.entries(G).sort((a,b)=>b[1][2]-a[1][2]);page.insertAdjacentHTML('beforeend',`<div class="carte"><h3>🎮 Goûts mesurés par le jeu</h3><p class="muted"><small>Réponses du jeu « Entraîne Daily », par aliment répondu par au moins 5 personnes. Ces chiffres corrigent le profil moyen franco-belge estimé au départ.</small></p><div style="overflow:auto"><table><tr><th>Aliment</th><th>👍 aimé</th><th>👎 pas aimé</th><th>% aimé</th></tr>${GL.map(([i,v])=>`<tr><td>${esc(i)}</td><td>${v[0]}</td><td>${v[1]}</td><td>${pct(v[0],v[0]+v[1])}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Pas encore assez de joueurs (5 par aliment au moins).</td></tr>'}</table></div></div>`);
+ const sel=$('#prj');if(sel)sel.onchange=()=>{PRJ=Number(sel.value);predit()}}
+async function soucis(){const L=await rpc('admin_signalements')||[];const a=L.filter(x=>!x.traite);
+ page.innerHTML=`<div class="carte"><h3>🐞 ${a.length} souci(s) à regarder · ${L.length} au total</h3><p class="muted"><small>Dits à Daily dans l’app (« ça bug », « Signaler un problème », lien sous chaque recette). Coche quand c’est réglé.</small></p>
+ <p><button class="btn" id="souciFichier" ${a.length?'':'disabled'}>📄 Télécharger le fichier à traiter (${a.length})</button> <small class="muted">Un fichier texte avec les soucis pas encore réglés, à donner tel quel à Claude (« traite ce fichier »). Sans les e-mails.</small></p>
+ <table><tr><th>Quand</th><th>Message</th><th>Fait</th></tr>${L.map(x=>`<tr style="${x.traite?'opacity:.5':''}"><td><small>${date(x.cree_le)}<br>${esc(x.ecran||'')}<br>v${esc(x.version||'')}</small></td><td>${corpsSouci(x.texte)}<br><small class="muted">${esc(x.appareil||'')}${x.contact?' · ✉️ '+esc(x.contact):''}${x.user_id?' · compte':''}</small></td><td><input type="checkbox" data-st="${x.id}" ${x.traite?'checked':''}></td></tr>`).join('')}</table></div>`;
+ page.querySelectorAll('[data-photo-img]').forEach(i=>{i.src=i.dataset.photoImg});page.querySelectorAll('[data-photo-lien]').forEach(l=>{l.href=l.dataset.photoLien});/* miniatures des photos non retenues */
+ page.querySelectorAll('[data-st]').forEach(c=>c.onchange=async()=>{await rpc('admin_signalement_traite',{sid:Number(c.dataset.st),fait:c.checked});soucis()});
+ const bf=$('#souciFichier');if(bf)bf.onclick=()=>{const md=fichierSoucis(a);const u=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));const l=document.createElement('a');l.href=u;l.download='soucis-a-traiter-'+new Date().toISOString().slice(0,10)+'.md';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}}
+/* 7.21.0 : un souci « photo » montre la miniature, le nom et le motif */
+function corpsSouci(t){t=String(t||'');if(!/^\[photo\]/.test(t))return esc(t).replace(/\n/g,'<br>');
+ const g=k=>((t.match(new RegExp('^'+k+' ?: ?(.*)$','mi'))||[])[1]||'').trim(),u=g('photo'),titre=((t.match(/^\[photo\]\s*(n°\d+ · [^\n]*)/)||[])[1]||'');
+ return `<div style="display:flex;gap:10px;align-items:flex-start">${/^https?:/.test(u)?`<a data-photo-lien="${esc(u)}" target="_blank" rel="noopener"><img data-photo-img="${esc(u)}" alt="" width="96" height="72" style="object-fit:cover;border-radius:8px"></a>`:''}<div><b>📷 Photo non retenue</b><br>${esc(titre)}<br>${esc(g('motif'))}<br><small class="muted">${esc(g('fichier'))}</small></div></div>`}
+/* 7.11.0 : fichier des soucis à traiter, lisible par une personne comme par Claude (pas d’e-mail dedans) */
+function fichierSoucis(L){const cat=t=>((String(t||'').match(/^\[(bug|plainte|idee|plat|photo|autre)\]/)||[])[1]||'autre');const titre={bug:'🐞 Bugs',plat:'🍽️ Recettes et plats',photo:'📷 Photos non retenues',idee:'💡 Idées et recommandations',plainte:'😟 Plaintes',autre:'Autres'};
+ const G={bug:[],plainte:[],plat:[],photo:[],idee:[],autre:[]};L.forEach(x=>G[cat(x.texte)].push(x));
+ return `# Soucis DeliSwipe à traiter\n\nExporté le ${new Date().toLocaleString('fr-BE')} depuis l’admin · ${L.length} souci(s) pas encore réglé(s).\nPour Claude : chaque souci a un numéro (#id). Une fois réglé, Jérémy le coche dans l’admin (ou Claude le marque traité dans la table signalements, avec son accord).\n`+
+  Object.keys(G).filter(k=>G[k].length).map(k=>`\n## ${titre[k]} (${G[k].length})\n`+G[k].map(x=>`\n### #${x.id} · ${date(x.cree_le)}\n- Écran : ${x.ecran||'?'}\n- Version : ${x.version||'?'} · Appareil : ${x.appareil||'?'}\n- Veut une réponse : ${x.contact?'oui (e-mail dans l’admin)':'non'}${x.user_id?' · a un compte':''}\n\n> ${String(x.texte||'').replace(/^\[(bug|idee|plat|photo|autre)\]\s*/,'').replace(/\n/g,'\n> ')}\n`).join('')).join('')}
+async function retours(){const L=await rest('/rest/v1/retours?select=cree_le,avis,cas,cible,version&order=cree_le.desc&limit=300');const n={ok:0,ko:0,bof:0};(L||[]).forEach(x=>n[x.avis]++);let RS=null;try{RS=await rpc('admin_document',{nom_doc:'admin_resume_retours'})}catch(e){}
+ page.innerHTML=(RS&&RS.resume_ia?`<div class="carte"><h3>✨ Résumé de la semaine (IA locale, ${esc(RS.date)})</h3><p>${esc(RS.resume_ia)}</p></div>`:'')+`<div class="carte"><h3>${(L||[]).length} retour(s)</h3><p>👍 ${n.ok} · 👎 ${n.ko} · 🤔 ${n.bof}</p><table><tr><th>Quand</th><th>Avis</th><th>Cas</th><th>Proposition</th></tr>${(L||[]).map(x=>`<tr><td><small>${date(x.cree_le)}</small></td><td>${({ok:'👍',ko:'👎',bof:'🤔'})[x.avis]||''}</td><td><small>${esc(x.cas)}</small></td><td>${esc(x.cible)}<br><small class="muted">${esc(x.version)}</small></td></tr>`).join('')}</table>
+ <p class="muted"><small>Les 👎 sont les choses à apprendre au moteur.</small></p></div>`}
+/* ---------- 📈 CE QUI PLAÎT : goût collectif anonyme (gardé / refusé / ouvert / cuisiné / modifié / retour) ---------- */
+let CAT=null;
+async function catalogue(){if(CAT)return CAT;try{const L=await (await fetch('data/recettes.json?v=6472')).json();CAT={};(L||[]).forEach(r=>{if(Array.isArray(r)&&r[1]&&!(r[11]&&r[11].quarantaine))CAT[r[1]]=r})}catch(e){CAT={}}return CAT}
+const NOMT={p:'',f:'',t:'',s:'sauce ',c:'cuisine '};
+const nomTrait=k=>k.split('&').map(x=>{const[g,v]=x.split(':');return (NOMT[g]||'')+String(v||'').replace(/_/g,' ')}).join(' + ');
+async function plait(){const [G,C,JN,RQX,ORT]=await Promise.all([rpc('admin_gout'),catalogue(),rpc('admin_journal',{jours:28}).catch(()=>null),rpc('admin_recherches',{jours:28}).catch(()=>null),rpc('admin_orthographe',{jours:90}).catch(()=>null)]);const R=(G&&G.recettes)||[],T=(G&&G.traits)||[];
+ const taux=x=>(x.oui+1)/(x.oui+x.non+2),pc=v=>Math.round(100*v)+' %';
+ const pistes=x=>{const r=C[x.cle],m=(r&&r[11])||{},P=[],dec=x.oui+x.non,t=taux(x);
+  if(dec>=5&&t>=0.65){if(!m.allege&&Number(r&&r[7])>=600)P.push('🥗 plaît beaucoup : créer une version allégée');if(m.famille!=='salade'&&!/^salade/i.test(x.cle))P.push('🍱 à proposer en prep meal');}
+  if(x.vue>=5&&x.cuisine/x.vue<0.15)P.push(`👀 souvent ouverte, peu cuisinée${r&&Number(r[2])>45?' (longue : '+r[2]+' min)':''}`);
+  if(x.cuisine>=3&&x.modif/Math.max(1,x.cuisine)>0.5)P.push('✏️ souvent modifiée : revoir les ingrédients');
+  if(dec>=8&&t<=0.3)P.push('👎 très refusée : à retravailler ou retirer');
+  if(x.retour>=3)P.push('↩️ on revient souvent dessus : hésitation');return P};
+ const lignes=R.filter(x=>x.oui+x.non+x.vue+x.cuisine>=2).slice(0,150).map(x=>{const P=pistes(x);return `<tr><td><b>${esc(x.cle)}</b>${P.length?'<br><small>'+P.map(esc).join('<br>')+'</small>':''}</td><td>${x.oui} / ${x.non}<br><small class="muted">${x.oui+x.non?pc(taux(x)):'—'}</small></td><td>${x.vue}</td><td>${x.cuisine}</td><td>${x.modif}</td><td>${x.retour}</td></tr>`}).join('');
+ const Z={vert:[],orange:[],rouge:[]};T.filter(t=>!t.cle.includes('&')&&t.oui+t.non>=3).forEach(t=>{const v=taux(t);Z[v>=0.62?'vert':v<=0.38?'rouge':'orange'].push(t)});
+ const M={};T.forEach(t=>M[t.cle]=t);
+ const combos=T.filter(t=>t.cle.includes('&')&&t.oui+t.non>=3).map(t=>{const[a,b]=t.cle.split('&'),att=((M[a]?taux(M[a]):.5)+(M[b]?taux(M[b]):.5))/2,d=taux(t)-att;return [t,d]}).filter(x=>Math.abs(x[1])>=0.2).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,12);
+ const zone=(titre,L)=>`<div class="carte" style="flex:1;min-width:220px"><h3>${titre}</h3>${L.length?L.sort((a,b)=>(b.oui+b.non)-(a.oui+a.non)).slice(0,15).map(t=>`<div>${esc(nomTrait(t.cle))} <small class="muted">${t.oui} 👍 · ${t.non} 👎 (${pc(taux(t))})</small></div>`).join(''):'<small class="muted">Pas encore assez de données.</small>'}</div>`;
+ const RQ=RQX||[],PL=(JN&&JN.plats)||[],OR=ORT||[];
+ const journal=`<div class="carte"><h3>🧾 Journal des 28 derniers jours</h3><p><b>${JN?JN.appareils:0}</b> appareils · <b>${JN?JN.evenements:0}</b> événements <small class="muted">(personnes distinctes, pas des clics ; effacé après 90 jours)</small></p>
+ <h4>🔎 Ce que les gens cherchent, et ce que ça donne</h4><p class="muted"><small>En personnes distinctes. « Sans résultat » ⚠️ = le plat manque au catalogue. Des résultats mais rien d’ouvert = le plat existe mais ne donne pas envie (photo, titre, recette).</small></p>${RQ.length?`<div style="overflow:auto"><table><tr><th>Recherche</th><th>Personnes</th><th>Résultats</th><th>Sans résultat</th><th>Ouvert</th><th>Programmé</th><th>Cuisiné</th><th>❤️</th></tr>${RQ.slice(0,40).map(q=>`<tr><td>${esc(q.requete)}${q.corrige_en?`<br><small class="muted">corrigé en « ${esc(q.corrige_en)} »</small>`:''}</td><td><b>${q.personnes}</b></td><td>${q.resultats_moyens??'—'}</td><td>${q.sans_resultat?'<b>'+q.sans_resultat+'</b> ⚠️':'0'}</td><td>${q.ouverts}</td><td>${q.programmes}</td><td>${q.cuisines}</td><td>${q.favoris}</td></tr>`).join('')}</table></div>`:'<small class="muted">Pas encore de recherche enregistrée.</small>'}
+ <h4>✍️ Fautes de frappe repérées (90 jours)</h4><p class="muted"><small>« auto » = l’app a corrigé toute seule et trouvé des résultats. « à la main » = la personne n’a rien trouvé puis a retapé autrement dans la minute et demie. Utile pour ajouter des synonymes ou renommer un plat.</small></p>${OR.length?`<table><tr><th>Tapé</th><th>Voulu</th><th>Comment</th><th>Personnes</th><th>Fois</th></tr>${OR.slice(0,60).map(o=>`<tr><td>${esc(o.de)}</td><td><b>${esc(o.vers)}</b></td><td>${o.source==='auto'?'auto':'à la main'}</td><td>${o.personnes}</td><td>${o.fois}</td></tr>`).join('')}</table>`:'<small class="muted">Rien pour l’instant.</small>'}
+ <h4>🍽️ Entonnoir par plat (personnes distinctes)</h4>${PL.length?`<div style="overflow:auto"><table><tr><th>Plat</th><th>Montré</th><th>Gardé</th><th>Refusé</th><th>Ouvert</th><th>Programmé</th><th>Cuisiné</th><th>❤️</th></tr>${PL.slice(0,60).map(x=>`<tr><td>${esc(x.plat)}</td><td>${x.montres}</td><td>${x.gardes}</td><td>${x.refuses}</td><td>${x.vus}</td><td>${x.programmes}</td><td>${x.cuisines}</td><td>${x.favoris}</td></tr>`).join('')}</table></div>`:'<small class="muted">Pas encore de données.</small>'}</div>`;
+ page.innerHTML=`<div class="carte"><h3>📈 Profil type (tous les utilisateurs, anonyme)</h3><p class="muted"><small>Calculé sur les plats gardés, refusés et cuisinés. Il faut au moins 3 décisions sur un trait pour le classer. C’est ce profil que l’app utilise pour les nouveaux utilisateurs (leurs propres goûts prennent vite le dessus).</small></p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap">${zone('🟢 On aime',Z.vert)}${zone('🟠 Ça dépend',Z.orange)}${zone('🔴 On évite',Z.rouge)}</div>
+ <div class="carte"><h3>🔗 Combinaisons repérées</h3>${combos.length?combos.map(([t,d])=>`<div>${d<0?'🔴':'🟢'} ${esc(nomTrait(t.cle))} : <b>${d<0?'moins aimé que prévu':'plus aimé que prévu'}</b> <small class="muted">${t.oui} 👍 · ${t.non} 👎</small></div>`).join(''):'<small class="muted">Pas encore assez de données.</small>'}</div>
+ ${journal}<div class="carte"><h3>🍽️ Les plats (${R.length} suivis)</h3><p class="muted"><small>👍/👎 = gardé ou refusé au swipe · 👀 ouvert · 🍳 cuisiné · ✏️ modifié (ingrédient, sauce, adaptation) · ↩️ retour en arrière. Les pistes en dessous du nom disent quoi travailler.</small></p>
+ <div style="overflow:auto"><table><tr><th>Plat et pistes</th><th>👍 / 👎</th><th>👀</th><th>🍳</th><th>✏️</th><th>↩️</th></tr>${lignes||'<tr><td colspan="6" class="muted">Pas encore de données : elles arrivent dès que les gens swipent.</td></tr>'}</table></div></div>`}
+/* ---------- 🔁 SUBSTITUTIONS (tableur) + RAISONS + TEMPS DE DÉCISION ---------- */
+let SUBJ=90,SUBQ='';
+const QUOI={ingredient:'remplacé',naime_pas:'« je n’aime pas »',adore:'« j’adore »',sauce:'sauce changée',annule:'remis comme avant',adaptation:'adaptation'};
+function telecharger(nom,lignes){const csv=lignes.map(l=>l.map(v=>{const t=String(v==null?'':v);return /[;"\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}).join(';')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));a.download=nom;document.body.appendChild(a);a.click();a.remove()}
+async function subst(){const [D,RS]=await Promise.all([rpc('admin_substitutions',{jours:SUBJ}),rpc('admin_raisons',{jours:Math.min(SUBJ,90)}).catch(()=>null)]);
+ const P=(D&&D.parplat)||[],I=(D&&D.paringredient)||[],q=SUBQ.toLowerCase();
+ const filtre=x=>!q||[x.plat,x.de,x.vers].some(v=>String(v||'').toLowerCase().includes(q));
+ const etat=n=>n>=10?'<span class="tag ok">candidate variante officielle</span>':n>=3?'<span class="tag">à surveiller</span>':'';
+ const RA=(RS&&RS.raisons)||[],TP=(RS&&RS.temps)||[];
+ const nomR={deja:'Déjà mangé récemment',envie:'Pas envie aujourd’hui',ingredient:'Un ingrédient',long:'Trop long',photo:'La photo',cher:'Trop cher',pas_bon:'Pas bon',complique:'Trop compliqué',portions:'Portions',recette:'Recette pas claire'};
+ page.innerHTML=`<div class="carte"><h3>🔁 Substitutions</h3><p class="muted"><small>Chaque ligne = un ingrédient changé dans un plat (ou « je n’aime pas » / « j’adore »), compté en <b>personnes distinctes</b>. À partir de 10 personnes pour le même changement sur le même plat, c’est une candidate pour une variante officielle (le moteur PC peut la rédiger). Une seule personne qui change souvent = une préférence perso, pas une recette à modifier.</small></p>
+ <div class="ligne"><select id="subj" style="width:auto">${[[28,'28 jours'],[90,'90 jours']].map(([v,l])=>`<option value="${v}" ${SUBJ===v?'selected':''}>${l}</option>`).join('')}</select><input id="subq" placeholder="Filtrer (plat ou ingrédient)" value="${esc(SUBQ)}"><button class="btn mini" id="subcsv">⬇️ Exporter (Excel / CSV)</button></div></div>
+ <div class="carte"><h3>Par ingrédient (tous plats confondus)</h3>${I.filter(filtre).length?`<table><tr><th>Remplacé</th><th>Par</th><th>Personnes</th><th>Plats</th><th>Fois</th></tr>${I.filter(filtre).slice(0,100).map(x=>`<tr><td>${esc(x.de)}</td><td>${x.vers?esc(x.vers):'<small class="muted">retiré / pas aimé</small>'}</td><td><b>${x.personnes}</b></td><td>${x.plats}</td><td>${x.fois}</td></tr>`).join('')}</table>`:'<small class="muted">Pas encore de substitution enregistrée : elles arrivent quand quelqu’un change un ingrédient sur une fiche.</small>'}</div>
+ <div class="carte"><h3>Par plat</h3>${P.filter(filtre).length?`<div style="overflow:auto"><table><tr><th>Plat</th><th>Changement</th><th>Remplacé</th><th>Par</th><th>Personnes</th><th>Fois</th><th>Dernier</th><th></th></tr>${P.filter(filtre).slice(0,300).map(x=>`<tr><td>${esc(x.plat||'—')}</td><td>${esc(QUOI[x.quoi]||x.quoi)}</td><td>${esc(x.de||'')}</td><td>${esc(x.vers||'')}</td><td><b>${x.personnes}</b></td><td>${x.fois}</td><td>${date(x.dernier)}</td><td>${x.quoi==='ingredient'?etat(x.personnes):''}</td></tr>`).join('')}</table></div>`:'<small class="muted">Rien pour l’instant.</small>'}</div>
+ <div class="carte"><h3>❓ Les raisons données</h3><p class="muted"><small>Demandées rarement : après un 😕, et au plus 1 refus sur 20 (une fois par session). À lire comme une tendance, pas comme une vérité sur chaque plat.</small></p>${RA.length?`<table><tr><th>Après</th><th>Raison</th><th>Personnes</th><th>Fois</th></tr>${RA.map(r=>`<tr><td>${r.apres==='note'?'un 😕':'un refus'}</td><td>${esc(nomR[r.raison]||r.raison)}</td><td><b>${r.personnes}</b></td><td>${r.fois}</td></tr>`).join('')}</table>`:'<small class="muted">Pas encore de réponse.</small>'}</div>
+ <div class="carte"><h3>⏱️ Temps de décision (médiane par plat)</h3><p class="muted"><small>Au moins 5 décisions par plat ; cartes restées plus de 60 s exclues. Beaucoup de « refus éclair » (moins de 1,5 s) = souvent la photo ou le titre, pas le goût.</small></p>${TP.length?`<div style="overflow:auto"><table><tr><th>Plat</th><th>Décisions</th><th>Avant « je garde »</th><th>Avant « pas pour moi »</th><th>Refus éclair</th></tr>${TP.slice(0,100).map(t=>`<tr><td>${esc(t.plat)}</td><td>${t.decisions}</td><td>${t.ms_oui!=null?(t.ms_oui/1000).toFixed(1)+' s':'—'}</td><td>${t.ms_non!=null?(t.ms_non/1000).toFixed(1)+' s':'—'}</td><td>${t.refus?Math.round(100*t.refus_eclair/t.refus)+' %':'—'}</td></tr>`).join('')}</table></div>`:'<small class="muted">Pas encore assez de décisions.</small>'}</div>`;
+ $('#subj').onchange=e=>{SUBJ=Number(e.target.value);subst()};
+ $('#subq').onchange=e=>{SUBQ=e.target.value;subst()};
+ $('#subcsv').onclick=()=>telecharger('deliswipe-substitutions-'+new Date().toISOString().slice(0,10)+'.csv',[['Plat','Changement','Remplacé','Par','Personnes','Fois','Dernier']].concat(P.filter(filtre).map(x=>[x.plat,QUOI[x.quoi]||x.quoi,x.de,x.vers,x.personnes,x.fois,x.dernier])))}
+async function recettes(){let R=[];try{R=await (await fetch('./data/recettes.json')).json()}catch(e){}const prop=R.filter(r=>(r[11]||{}).statut==='propose');
+ page.innerHTML=`<div class="carte"><h3>📖 ${R.length} recettes dans l’app</h3><p>${prop.length} recette(s) au statut <span class="tag p">proposé</span> (à relire) :</p><ul>${prop.slice(0,80).map(r=>`<li>${esc(r[0])} ${esc(r[1])} <small class="muted">· ${r[2]} min · ${r[7]} kcal/portion</small></li>`).join('')}</ul>
+ <p class="muted"><small>Ajouter, modifier ou retirer des recettes depuis cette page : prochaine étape (les recettes passeront sur le serveur).</small></p></div>`}
+
+/* 📥 À VALIDER — recettes écrites par le moteur sur le PC (livres scannés → RECIPE_INGESTION → rédacteur local).
+   ✅ Valider : la recette arrive dans l'app de tout le monde (au prochain lancement). ❌ Refuser : elle n'apparaît jamais.
+   Le titre et les étapes peuvent être corrigés avant de valider. */
+let filtreV='a_valider';
+const ligneIng=x=>{const [n,q,u]=String(x).split(';');return `${q&&q!=='0'?q+' ':''}${u&&u!=='pce'?u+' ':''}${n}`};
+async function valider(){const L=await rpc('admin_propositions',{filtre:filtreV})||[];
+ const chips=[['a_valider','À valider'],['valide','Validées'],['refuse','Refusées']].map(([k,l])=>`<button class="btn mini ${filtreV===k?'':'sec'}" data-fv="${k}">${l}</button>`).join(' ');
+ page.innerHTML=bandeau()+`<div class="carte"><h3>📥 Recettes proposées par le moteur</h3><p class="muted"><small>Elles viennent des livres scannés : le moteur a réécrit chaque plat à la façon DeliSwipe. Corrige si besoin, puis valide : la recette arrive dans l’app au prochain lancement.</small></p><div class="ligne">${chips}</div></div>`+
+ (L.length?L.map(p=>{const r=p.recette,m=r[11]||{},z=p.resume||{},pp=z.plus_proche||{};const st=(m.steps||[]).map(x=>x.text).join('\n');
+  return `<div class="carte" data-pid="${esc(p.id)}"><div class="ligne"><span style="font-size:1.6rem">${esc(r[0])}</span><input data-vt value="${esc(r[1])}" style="flex:1;margin:0"></div>
+  <p class="muted"><small>${r[2]} min · ${r[7]} kcal · ${r[8]} g prot. par portion (4 pers.) · ${esc(z.livre||'')} p.${esc((z.pages||[]).join(','))}${z.lecture_ocr?` · lecture ${Math.round(z.lecture_ocr*100)} %`:''}</small></p>
+  ${z.ia_locale?`<p><small>✨ Titre et étapes relus par ton IA locale (${esc(z.ia_locale)}) — vérifie quand même.</small></p>`:''}${pp.recette?`<p><small>Plat le plus proche déjà dans l’app : « ${esc(pp.recette)} » (ressemblance ${Math.round((pp.score||0)*100)} %)</small></p>`:''}
+  ${(z.poids_estimes||[]).length?`<p class="msg err"><small>⚖️ Poids estimés (pièce → grammes) : ${esc(z.poids_estimes.join(', '))} — vérifie que les quantités sont réalistes.</small></p>`:''}
+  ${Object.keys(z.ingredients_ajoutes||{}).length?`<p><small>🆕 Nouveaux ingrédients (valeurs Ciqual) : ${esc(Object.keys(z.ingredients_ajoutes).join(', '))}</small></p>`:''}
+  <b>Ingrédients</b><ul>${String(r[4]).split('|').map(x=>`<li>${esc(ligneIng(x))}</li>`).join('')}</ul>
+  <b>Étapes</b> <small class="muted">(une par ligne)</small><textarea data-vs rows="${Math.min(14,(m.steps||[]).length+2)}">${esc(st)}</textarea>
+  <div class="ligne">${p.statut!=='valide'?'<button class="btn" data-vd="valide">✅ Valider → app</button>':''}${p.statut!=='refuse'?'<button class="btn sec" data-vd="refuse">❌ Refuser</button>':''}${p.statut!=='a_valider'?'<button class="btn sec mini" data-vd="a_valider">↩️ Remettre à valider</button>':''}</div></div>`}).join(''):'<div class="carte">Rien ici pour le moment. Lance SCANNER_LIVRES.bat sur le PC après avoir scanné des pages.</div>');
+ page.onclick=async e=>{const f=e.target.closest('[data-fv]');if(f){filtreV=f.dataset.fv;msg='';return valider()}
+  const b=e.target.closest('[data-vd]');if(!b)return;const c=b.closest('[data-pid]'),p=L.find(x=>x.id===c.dataset.pid);if(!p)return;
+  const r=JSON.parse(JSON.stringify(p.recette)),m=r[11]=r[11]||{},old=m.steps||[];
+  const lignes=c.querySelector('[data-vs]').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  m.steps=lignes.map((t,i)=>{const o=old.find(x=>x.text===t);const mn=t.match(/(\d+)\s*min/);return {text:t,timer:o?o.timer:(mn?+mn[1]:0)}});
+  r[1]=c.querySelector('[data-vt]').value.trim()||r[1];r[5]=lignes.join(' ');if(b.dataset.vd==='valide')m.statut='valide';
+  b.disabled=true;try{await rpc('admin_decider',{pid:p.id,decision:b.dataset.vd,recette_modif:r});msg=b.dataset.vd==='valide'?'✅ « '+r[1]+' » validée : elle arrive dans l’app au prochain lancement.':b.dataset.vd==='refuse'?'Recette refusée.':'Remise à valider.'}catch(err){msg='❌ '+err.message}
+  valider()}}
+demarrer();
+</script></body></html>
