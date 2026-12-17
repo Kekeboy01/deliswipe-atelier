@@ -45,7 +45,7 @@ def branches():
     for ligne in refs:
         ref, date, sujet = ligne.split("|", 2)
         nom = ref[len("origin/"):]
-        if not nom or nom in ("HEAD", "origin") or nom.startswith("gh-pages"):
+        if not nom or nom in ("HEAD", "origin") or nom.startswith(("gh-pages", "claude/")):
             continue
         if nom != "main" and subprocess.call(["git", "merge-base", "--is-ancestor", ref, "origin/main"]) == 0:
             continue  # déjà dans main
