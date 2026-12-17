@@ -1,0 +1,60 @@
+/* DeliSwipe — fiche recette 8 (maquette Muse validée par Jérémy, 17/12/2026) */
+.sheet6.fiche8{position:relative;padding:0 18px 20px;overflow:hidden}
+.fiche8 .back8{position:absolute;left:14px;top:14px;right:auto;z-index:3;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0002;font-size:1.3rem;display:grid;place-items:center}
+.fiche8 .hero8{position:relative;margin:0 -18px 12px}
+.fiche8 .hero8 .hero{display:block;width:100%;height:260px;object-fit:cover;border-radius:22px 22px 0 0}
+.fav8{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;min-height:auto}
+.fav8 .fav8-c{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#8E2347;border:3px solid #8E2347;box-shadow:0 4px 12px #0003;transition:transform .15s}
+.fav8.on .fav8-c{background:#8E2347;color:#fff}
+.fav8:active .fav8-c{transform:scale(.92)}
+.fav8 small{background:#fff;color:#8E2347;font-weight:700;font-size:.85rem;padding:2px 10px;border-radius:10px;box-shadow:0 1px 4px #0002}
+.fiche8 h1{margin:.2rem 0 .1rem;color:#1F5A3F}
+.desc8{margin:0 0 .5rem;color:#2F7054}
+.fiche8 .meta6{display:flex;flex-wrap:wrap;gap:8px;margin:.4rem 0 .7rem}
+.al8{display:flex;gap:10px;align-items:flex-start;background:#FBEBE4;border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.al8-i{font-size:1.25rem;line-height:1.2}
+.al8 p{margin:0;font-size:.95rem;color:#3a2a24}
+.al8 b{color:#8E2347}
+.port8{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 8px}
+.port8 button{width:40px;height:40px;min-height:40px;border-radius:50%;border:2px solid #2F7054;background:#fff;color:#2F7054;font-size:1.3rem;font-weight:700;padding:0;line-height:1}
+.port8 button:disabled{opacity:.35}
+.port8 b{min-width:110px;text-align:center}
+.aide8{text-align:right;color:#2F7054;font-size:.85rem;margin:.4rem 0 .2rem}
+.ings8{display:block}
+.ing8{display:grid;grid-template-columns:30px 1fr auto 40px;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid #EFE4D2;border-radius:10px}
+.ing8.on{background:#DDEBD6}
+.ing8.ok .ing8-n,.ing8.ok .ing8-q{text-decoration:line-through;opacity:.55}
+.ing8-c{width:24px;height:24px;min-height:24px;padding:0;border-radius:7px;border:2px solid #9DB8A6;background:#fff;display:grid;place-items:center}
+.ing8.ok .ing8-c{background:#2F7054;border-color:#2F7054}
+.ing8.ok .ing8-c::after{content:'✓';color:#fff;font-weight:800;font-size:.9rem}
+.ing8-c0{border-color:transparent}
+.ing8-q{color:#1F5A3F;text-align:right;white-space:nowrap}
+.ing8-s{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:1.5px solid #9DB8A6;background:#fff;color:#2F7054;font-size:1.05rem;font-weight:700}
+.ing8.on .ing8-s{background:#2F7054;color:#fff;border-color:#2F7054}
+.mod8{margin:10px 0;padding:10px 12px;border-radius:12px;background:#F3F7EF}
+.mod8 p{margin:.2rem 0}
+.bar6.bar8{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:14px 0 10px}
+.bar6.bar8 button{display:flex;align-items:center;justify-content:center;gap:8px;flex-direction:row;border:1.5px solid #D9CDB8;border-radius:14px;background:#fff;color:#1F5A3F;font-weight:700;font-size:1rem;padding:10px;min-height:48px;min-width:0}
+.btn.cook8{background:#8E2347;color:#fff;font-size:1.15rem;min-height:56px;border-radius:16px;display:flex;justify-content:center;gap:10px}
+.btn.rouge8{background:#FBE3E1;color:#8E2347;border:1.5px solid #E9B2AC}
+/* feuille « Remplacer le … ? » */
+.voile8{position:fixed;inset:0;background:#0003;z-index:40}
+.sub8{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));z-index:41;background:#FFFBF4;border-radius:20px;box-shadow:0 10px 30px #0004;padding:14px 14px 10px;max-height:calc(100vh - 150px);overflow:auto}
+.sub8 h2{margin:.1rem 40px .6rem 0;font-size:1.15rem;color:#1F5A3F}
+.sub8-x{position:absolute;right:10px;top:10px;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:#EEE7DA;border:0}
+.alt8{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.alt8 .chip{border-color:#9DB8A6;color:#1F5A3F;background:#F3F7EF}
+.warn8{display:flex;gap:10px;align-items:center;background:#FFF1D6;border-radius:12px;padding:8px 10px;margin-bottom:10px}
+.warn8 .daily-fig{width:48px;height:auto;flex:none}
+.warn8 p{margin:0}
+.sub8-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sub8 .chips{margin-top:8px}
+/* Daily ne recouvre jamais la fiche : plus petit, au coin, et une zone libre en bas de la fiche */
+.safe8{height:16px}
+/* la fiche s'arrête au-dessus d'une bande où Daily se tient, juste au-dessus de la barre du bas : il ne recouvre rien */
+body.fiche8-on .modal{bottom:calc(104px + env(safe-area-inset-bottom));padding-bottom:0}
+body.fiche8-on .dl-fab.dv7{transform:scale(.6);transform-origin:100% 100%;right:2px}
+body.fiche8-on .dl-fab.dv7 .dv7-bulle{display:none}
+/* bouton central : la toque du logo */
+.toque8.toque8-logo img{width:34px;height:34px;display:block;margin:auto}
+body.fiche8-on nav.nav8{box-shadow:0 calc(-33px - 0px) 0 #FFF4DF}
