@@ -1,0 +1,33 @@
+name: Vérifier les recettes
+
+on:
+  pull_request:
+    paths: ["data/**", "tools/verifier_catalogue.py"]
+  push:
+    branches: [main]
+    paths: ["data/**", "tools/verifier_catalogue.py"]
+
+concurrency:
+  group: verifier-recettes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Catalogue (numéros, ingrédients, nutrition, doublons)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python tools/verifier_catalogue.py --git "origin/${{ github.base_ref }}" --rapport rapport.md
+          else
+            python tools/verifier_catalogue.py --rapport rapport.md
+          fi
+      - name: Résumé
+        if: always()
+        run: '[ -f rapport.md ] && cat rapport.md >> "$GITHUB_STEP_SUMMARY" || true'
