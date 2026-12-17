@@ -12,8 +12,13 @@
         "gluten"
       ],
       "al_possibles": [
+        "oeufs",
+        "arachides",
+        "soja",
         "lait",
-        "soja"
+        "fruits_a_coque",
+        "sesame",
+        "lupin"
       ],
       "al_inconnu": false,
       "al_a_verifier": true,
@@ -97,11 +102,16 @@
       "allergenes_certains": [],
       "al": [],
       "al_possibles": [
-        "celeri",
         "gluten",
+        "oeufs",
+        "arachides",
         "soja",
         "lait",
-        "moutarde"
+        "fruits_a_coque",
+        "celeri",
+        "moutarde",
+        "sesame",
+        "sulfites"
       ],
       "al_inconnu": false,
       "al_a_verifier": true,
@@ -144,9 +154,11 @@
       "occurrences_echantillon_30": 7,
       "allergenes_certains": [],
       "al": [],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         352.0,
         7.04,
@@ -169,11 +181,12 @@
         "gluten"
       ],
       "al_possibles": [
-        "lait",
         "oeufs",
+        "arachides",
         "soja",
-        "sesame",
+        "lait",
         "fruits_a_coque",
+        "sesame",
         "lupin"
       ],
       "al_inconnu": false,
@@ -237,9 +250,12 @@
       "occurrences_echantillon_30": 5,
       "allergenes_certains": [],
       "al": [],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "lupin"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         108.0,
         8.31,
@@ -261,9 +277,12 @@
       "al": [
         "poissons"
       ],
-      "al_possibles": [],
+      "al_possibles": [
+        "crustaces",
+        "mollusques"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         194.0,
         20.5,
@@ -403,9 +422,12 @@
       "al": [
         "soja"
       ],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "sesame"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         148.0,
         13.4,
@@ -425,9 +447,16 @@
       "occurrences_echantillon_30": 2,
       "allergenes_certains": [],
       "al": [],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "soja",
+        "lait",
+        "celeri",
+        "moutarde",
+        "sulfites"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         209.0,
         20.2,
@@ -478,9 +507,12 @@
       "al": [
         "soja"
       ],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "lupin"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         30.0,
         3.0,
@@ -502,9 +534,13 @@
       "al": [
         "fruits_a_coque"
       ],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "sesame"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         695.0,
         13.7,
@@ -523,9 +559,13 @@
       "allergenes_certains": [],
       "al": [],
       "al_possibles": [
+        "gluten",
+        "arachides",
         "soja",
+        "lait",
         "fruits_a_coque",
-        "gluten"
+        "sesame",
+        "lupin"
       ],
       "al_inconnu": true,
       "al_a_verifier": true,
@@ -552,9 +592,18 @@
         "gluten",
         "soja"
       ],
-      "al_possibles": [],
+      "al_possibles": [
+        "oeufs",
+        "arachides",
+        "lait",
+        "fruits_a_coque",
+        "celeri",
+        "moutarde",
+        "sesame",
+        "sulfites"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         45.5,
         7.08,
@@ -636,9 +685,19 @@
       "al": [
         "lait"
       ],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "oeufs",
+        "arachides",
+        "soja",
+        "fruits_a_coque",
+        "celeri",
+        "moutarde",
+        "sesame",
+        "sulfites"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         95.4,
         2.7,
@@ -696,9 +755,15 @@
       "occurrences_echantillon_30": 1,
       "allergenes_certains": [],
       "al": [],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "celeri",
+        "moutarde",
+        "sesame"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         283.0,
         11.5,
@@ -736,9 +801,15 @@
       "occurrences_echantillon_30": 10,
       "allergenes_certains": [],
       "al": [],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "celeri",
+        "moutarde",
+        "sesame"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         330.0,
         13.3,
@@ -756,9 +827,12 @@
       "occurrences_echantillon_30": 1,
       "allergenes_certains": [],
       "al": [],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "lupin"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         122.0,
         6.74,
@@ -776,9 +850,15 @@
       "occurrences_echantillon_30": 1,
       "allergenes_certains": [],
       "al": [],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "celeri",
+        "moutarde",
+        "sesame"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         427.0,
         17.8,
@@ -836,9 +916,15 @@
       "occurrences_echantillon_30": 1,
       "allergenes_certains": [],
       "al": [],
-      "al_possibles": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "celeri",
+        "moutarde",
+        "sesame"
+      ],
       "al_inconnu": false,
-      "al_a_verifier": false,
+      "al_a_verifier": true,
       "nutrition_100g": [
         319.0,
         14.1,
@@ -861,9 +947,15 @@
         "moutarde"
       ],
       "al_possibles": [
-        "sulfites",
         "gluten",
-        "celeri"
+        "oeufs",
+        "arachides",
+        "soja",
+        "lait",
+        "fruits_a_coque",
+        "celeri",
+        "sesame",
+        "sulfites"
       ],
       "al_inconnu": false,
       "al_a_verifier": true,
@@ -1039,5 +1131,6 @@
       "substitutions_a_refiltrer": [],
       "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
     }
-  }
+  },
+  "audit_allergenes_2026_12_17": "al_possibles alignés audit approfondi, aucun retrait"
 }
