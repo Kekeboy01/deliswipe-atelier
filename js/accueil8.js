@@ -69,7 +69,7 @@ root.home=function(){let extra='';let base='';try{base=home7prev.apply(this,argu
 /* ---------- menu du bas : toque au centre ---------- */
 root.nav=function(){const v=S.view,cur=['home','search','shopping','profile'].includes(v)?v:(v==='swipe'||v==='weekSetup'||v==='prep6'||v==='planning'?'':v==='now'||v==='devine'?'home':v==='health'||v==='pantry'?'profile':'');
  const b=(k,l)=>`<button data-go="${k}" class="${cur===k?'on':''}" aria-label="${l}">${sv(NAV[k])}<span>${l}</span></button>`;
- return `<nav class="nav6 nav7 nav8">${b('home','Accueil')}${b('search','Recettes')}<button class="toque8" data-a8toque aria-label="Cuisiner">${sv(TOQUE,28)}</button>${b('shopping','Courses')}${b('profile','Profil')}</nav>`};
+ return `<nav class="nav6 nav7 nav8">${b('home','Accueil')}${b('search','Recettes')}<button class="toque8 toque8-logo" data-a8toque aria-label="Cuisiner"><img src="./assets/icons/toque-logo.png?v=7820" alt="" width="34" height="34"></button>${b('shopping','Courses')}${b('profile','Profil')}</nav>`};
 function menuToque(){return `<div class="shb8" data-a8close2></div><div class="sh8 mn8" role="dialog" aria-label="Cuisiner"><button class="x8" data-a8close2 aria-label="Fermer">✕</button><h2>On cuisine quoi ?</h2>
  <button class="mi8 prim" data-go6="preparer"><b>Je prépare ma semaine</b><small>Swipe, planning et courses</small></button>
  <button class="mi8" data-go="now"><b>Avec ce que j’ai au frigo</b><small>Je cuisine maintenant</small></button>

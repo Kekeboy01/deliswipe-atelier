@@ -290,6 +290,86 @@
           ]
         }
       ]
+    },
+    "auto_fec": {
+      "label": "Féculent",
+      "options": [
+        {
+          "titre": "Pâtes nature",
+          "nom": "pâtes",
+          "article": "les pâtes"
+        },
+        {
+          "titre": "Riz nature",
+          "nom": "riz",
+          "article": "le riz"
+        },
+        {
+          "titre": "Semoule nature",
+          "nom": "semoule",
+          "article": "la semoule"
+        },
+        {
+          "titre": "Quinoa nature",
+          "nom": "quinoa",
+          "article": "le quinoa"
+        },
+        {
+          "titre": "Pommes de terre à l’eau",
+          "nom": "pommes de terre",
+          "article": "les pommes de terre"
+        }
+      ]
+    },
+    "auto_leg": {
+      "label": "Légume",
+      "options": [
+        {
+          "titre": "Haricots verts vapeur",
+          "nom": "haricots verts",
+          "article": "les haricots verts"
+        },
+        {
+          "titre": "Brocoli vapeur",
+          "nom": "brocoli",
+          "article": "le brocoli"
+        },
+        {
+          "titre": "Courgettes poêlées",
+          "nom": "courgettes",
+          "article": "les courgettes"
+        },
+        {
+          "titre": "Carottes vapeur",
+          "nom": "carottes",
+          "article": "les carottes"
+        },
+        {
+          "titre": "Poivrons poêlés",
+          "nom": "poivrons",
+          "article": "les poivrons"
+        },
+        {
+          "titre": "Épinards poêlés",
+          "nom": "épinards",
+          "article": "les épinards"
+        },
+        {
+          "titre": "Tomates en salade",
+          "nom": "tomates",
+          "article": "les tomates"
+        },
+        {
+          "titre": "Champignons de Paris poêlés",
+          "nom": "champignons",
+          "article": "les champignons"
+        },
+        {
+          "titre": "Poireaux poêlés",
+          "nom": "poireaux",
+          "article": "les poireaux"
+        }
+      ]
     }
   }
 }
