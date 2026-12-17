@@ -58,3 +58,6 @@ body.fiche8-on .dl-fab.dv7 .dv7-bulle{display:none}
 /* bouton central : la toque du logo */
 .toque8.toque8-logo img{width:34px;height:34px;display:block;margin:auto}
 body.fiche8-on nav.nav8{box-shadow:0 calc(-33px - 0px) 0 #FFF4DF}
+/* la photo reste en haut, même si une question de Daily s'insère juste après le bouton retour */
+.sheet6.fiche8{display:flex;flex-direction:column}
+.fiche8 .hero8{order:-1}
