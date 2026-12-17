@@ -15,7 +15,7 @@ const dsrc=p=>`./assets/daily/${DPOSE[p]||'master/daily-master'}.png`;
 /* 7.22.0 : Daily prend la tenue de la fête en cours (date, ?fete= ou fête forcée dans l'admin) */
 const TENUES=['saint-nicolas','noel','nouvel-an','chandeleur','carnaval','paques','belgique','halloween'];
 window.dailyTenue=function(){try{const f=typeof currentFete==='function'?currentFete():null;return f&&TENUES.indexOf(f.tenue)>=0?f.tenue:null}catch(e){return null}};
-window.dailyTenueSrc=function(tete){const t=window.dailyTenue();return t?`./assets/daily/tenues/${t}${tete?'-tete':''}.webp?v=7530`:null};
+window.dailyTenueSrc=function(tete){const t=window.dailyTenue();if(t==='noel')return `./assets/daily/tenues/noel${tete?'-tete':''}-detoure.svg?v=20261217`;return t?`./assets/daily/tenues/${t}${tete?'-tete':''}.webp?v=7530`:null};
 window.dailyFig=function(pose){const t=window.dailyTenueSrc(true);return `<img class="daily-fig${t?' daily-fig-fete':''}" src="${t||dsrc(pose)}" alt="Daily">`};
 window.feteBox0=window.feteBox;window.feteBox=function(){return ''};            /* fêtes : affichées seulement quand l'admin en force une (Réglages & fêtes) */
 const dailySay0=window.dailySay;window.dailySay0=dailySay0;
