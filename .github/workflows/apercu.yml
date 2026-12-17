@@ -1,0 +1,50 @@
+name: Aperçu de l'atelier
+
+# Publie un aperçu de main (à la racine) et de chaque autre branche (dans branche/<nom>/)
+# sur GitHub Pages. Aucune écriture vers le serveur depuis l'aperçu.
+# Réglage à faire une fois : Settings → Pages → Source = « GitHub Actions ».
+
+on:
+  push:
+  delete:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: apercu
+  cancel-in-progress: true
+
+jobs:
+  relancer:
+    # Les branches de Muse ne peuvent pas publier elles-mêmes : on relance depuis main.
+    if: github.ref != 'refs/heads/main' || github.event_name == 'delete'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run apercu.yml --ref main -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  publier:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'delete'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Toutes les branches
+        run: git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+      - name: Préparer l'aperçu
+        run: python3 -I .github/apercu/preparer.py _apercu
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _apercu
+      - id: deploiement
+        uses: actions/deploy-pages@v4
