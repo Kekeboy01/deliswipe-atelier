@@ -1,0 +1,289 @@
+[
+  {
+    "titre": "Wrap poulet César",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [
+      "gluten",
+      "lait"
+    ],
+    "allergenes_possibles": [
+      "soja"
+    ],
+    "composition_a_verifier": [
+      "tortillas"
+    ],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 339.9,
+      "proteines_g": 40.1,
+      "glucides_g": 22.9,
+      "lipides_g": 8.4
+    },
+    "prix_par_portion_eur": 3.08,
+    "prix_minimum_partiel_eur": 3.08,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#diabete",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "sans-gluten": "gluten certain",
+      "coeliaque": "gluten certain",
+      "sans-lactose": "lait certain",
+      "grossesse": "cuisson à cœur non explicite pour: ['filets de poulet']",
+      "vegetarien": "chair animale: ['filets de poulet']",
+      "vegan": "produit animal: ['filets de poulet', 'sauce yaourt']",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Burrito haricots rouges",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [
+      "gluten"
+    ],
+    "allergenes_possibles": [
+      "lait",
+      "soja"
+    ],
+    "composition_a_verifier": [
+      "tortillas"
+    ],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 482.5,
+      "proteines_g": 19.7,
+      "glucides_g": 81.6,
+      "lipides_g": 5.2
+    },
+    "prix_par_portion_eur": 0.96,
+    "prix_minimum_partiel_eur": 0.96,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#grossesse",
+      "#vegetarien",
+      "#vegan",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "sans-gluten": "gluten certain",
+      "coeliaque": "gluten certain",
+      "sans-lactose": "lait possible (étiquette à vérifier)",
+      "diabete": "glucides 81.6 g/portion > seuil 60 g",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Ratatouille, riz et pois chiches",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [],
+    "allergenes_possibles": [],
+    "composition_a_verifier": [],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 666.0,
+      "proteines_g": 19.7,
+      "glucides_g": 90.6,
+      "lipides_g": 20.6
+    },
+    "prix_par_portion_eur": 2.62,
+    "prix_minimum_partiel_eur": 2.62,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#sans-gluten",
+      "#coeliaque",
+      "#sans-lactose",
+      "#grossesse",
+      "#vegetarien",
+      "#vegan"
+    ],
+    "hashtags_refuses": {
+      "diabete": "glucides 90.6 g/portion > seuil 60 g",
+      "leger": "666.0 kcal/portion > 550",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Velouté de carottes au cumin et saumon",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [
+      "gluten",
+      "poissons"
+    ],
+    "allergenes_possibles": [
+      "celeri",
+      "fruits_a_coque",
+      "lait",
+      "lupin",
+      "moutarde",
+      "oeufs",
+      "sesame",
+      "soja"
+    ],
+    "composition_a_verifier": [
+      "bouillon de légumes",
+      "pain"
+    ],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 660.4,
+      "proteines_g": 41.6,
+      "glucides_g": 59.8,
+      "lipides_g": 25.5
+    },
+    "prix_par_portion_eur": 5.32,
+    "prix_minimum_partiel_eur": 5.32,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#diabete"
+    ],
+    "hashtags_refuses": {
+      "sans-gluten": "gluten certain",
+      "coeliaque": "gluten certain",
+      "sans-lactose": "lait possible (étiquette à vérifier)",
+      "grossesse": "cuisson à cœur non explicite pour: ['paves de saumon']",
+      "vegetarien": "chair animale: ['paves de saumon']",
+      "vegan": "produit animal: ['paves de saumon']",
+      "leger": "660.4 kcal/portion > 550",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Velouté de courgettes à la menthe et œufs durs",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [
+      "gluten",
+      "lait",
+      "oeufs"
+    ],
+    "allergenes_possibles": [
+      "celeri",
+      "fruits_a_coque",
+      "lupin",
+      "moutarde",
+      "sesame",
+      "soja"
+    ],
+    "composition_a_verifier": [
+      "bouillon de légumes",
+      "pain"
+    ],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 483.6,
+      "proteines_g": 23.4,
+      "glucides_g": 49.9,
+      "lipides_g": 19.4
+    },
+    "prix_par_portion_eur": 2.34,
+    "prix_minimum_partiel_eur": 2.34,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#diabete",
+      "#vegetarien",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "sans-gluten": "gluten certain",
+      "coeliaque": "gluten certain",
+      "sans-lactose": "lait certain",
+      "grossesse": "cuisson à cœur non explicite pour: ['œufs']",
+      "vegan": "produit animal: ['creme legere', 'œufs']",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Stroganoff de champignons, riz et tofu poêlé",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [
+      "gluten",
+      "lait",
+      "moutarde",
+      "soja"
+    ],
+    "allergenes_possibles": [
+      "celeri",
+      "sulfites"
+    ],
+    "composition_a_verifier": [
+      "moutarde"
+    ],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 648.7,
+      "proteines_g": 31.4,
+      "glucides_g": 67.3,
+      "lipides_g": 25.9
+    },
+    "prix_par_portion_eur": 3.35,
+    "prix_minimum_partiel_eur": 3.35,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#grossesse",
+      "#vegetarien"
+    ],
+    "hashtags_refuses": {
+      "sans-gluten": "gluten certain",
+      "coeliaque": "gluten certain",
+      "sans-lactose": "lait certain",
+      "diabete": "glucides 67.3 g/portion > seuil 60 g",
+      "vegan": "produit animal: ['creme legere']",
+      "leger": "648.7 kcal/portion > 550",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  }
+]

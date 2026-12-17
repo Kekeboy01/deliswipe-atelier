@@ -1,0 +1,422 @@
+[
+  {
+    "titre": "Germes soja",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [
+      "soja"
+    ],
+    "allergenes_possibles": [],
+    "composition_a_verifier": [],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 35.1,
+      "proteines_g": 1.8,
+      "glucides_g": 6.3,
+      "lipides_g": 0.2
+    },
+    "prix_par_portion_eur": 0.35,
+    "prix_minimum_partiel_eur": 0.35,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#sans-gluten",
+      "#coeliaque",
+      "#sans-lactose",
+      "#diabete",
+      "#grossesse",
+      "#vegetarien",
+      "#vegan",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Pignons",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [
+      "fruits_a_coque"
+    ],
+    "allergenes_possibles": [],
+    "composition_a_verifier": [],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 86.0,
+      "proteines_g": 2.6,
+      "glucides_g": 2.4,
+      "lipides_g": 6.8
+    },
+    "prix_par_portion_eur": 0.91,
+    "prix_minimum_partiel_eur": 0.91,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#sans-gluten",
+      "#coeliaque",
+      "#sans-lactose",
+      "#diabete",
+      "#grossesse",
+      "#vegetarien",
+      "#vegan",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Lait végétal générique",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [],
+    "allergenes_possibles": [
+      "fruits_a_coque",
+      "gluten",
+      "soja"
+    ],
+    "composition_a_verifier": [
+      "lait végétal"
+    ],
+    "composition_inconnue": [
+      "lait végétal"
+    ],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 216.0,
+      "proteines_g": 4.5,
+      "glucides_g": 42.0,
+      "lipides_g": 2.5
+    },
+    "prix_par_portion_eur": 0.3,
+    "prix_minimum_partiel_eur": 0.3,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "sans-gluten": "gluten possible (étiquette à vérifier)",
+      "coeliaque": "gluten possible (étiquette à vérifier)",
+      "sans-lactose": "composition non qualifiée: ['lait végétal']",
+      "diabete": "ingrédient inconnu: []",
+      "grossesse": "ingrédient inconnu: []",
+      "vegetarien": "ingrédient inconnu: []",
+      "vegan": "ingrédient inconnu: []",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Bouillon",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [],
+    "allergenes_possibles": [
+      "celeri",
+      "gluten",
+      "lait",
+      "moutarde",
+      "soja"
+    ],
+    "composition_a_verifier": [
+      "bouillon de légumes"
+    ],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 53.7,
+      "proteines_g": 1.5,
+      "glucides_g": 9.2,
+      "lipides_g": 0.4
+    },
+    "prix_par_portion_eur": 0.32,
+    "prix_minimum_partiel_eur": 0.32,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#diabete",
+      "#grossesse",
+      "#vegetarien",
+      "#vegan",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "sans-gluten": "gluten possible (étiquette à vérifier)",
+      "coeliaque": "gluten possible (étiquette à vérifier)",
+      "sans-lactose": "lait possible (étiquette à vérifier)",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Poulet grossesse sans cuisson explicite",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [],
+    "allergenes_possibles": [],
+    "composition_a_verifier": [],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 341.0,
+      "proteines_g": 38.6,
+      "glucides_g": 39.0,
+      "lipides_g": 2.7
+    },
+    "prix_par_portion_eur": 2.55,
+    "prix_minimum_partiel_eur": 2.55,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#sans-gluten",
+      "#coeliaque",
+      "#sans-lactose",
+      "#diabete",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "grossesse": "cuisson à cœur non explicite pour: ['filets de poulet']",
+      "vegetarien": "chair animale: ['filets de poulet']",
+      "vegan": "produit animal: ['filets de poulet']",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Poulet grossesse cuisson à cœur",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [],
+    "allergenes_possibles": [],
+    "composition_a_verifier": [],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 341.0,
+      "proteines_g": 38.6,
+      "glucides_g": 39.0,
+      "lipides_g": 2.7
+    },
+    "prix_par_portion_eur": 2.55,
+    "prix_minimum_partiel_eur": 2.55,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#sans-gluten",
+      "#coeliaque",
+      "#sans-lactose",
+      "#diabete",
+      "#grossesse",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "vegetarien": "chair animale: ['filets de poulet']",
+      "vegan": "produit animal: ['filets de poulet']",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Diabète sucre",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [],
+    "allergenes_possibles": [],
+    "composition_a_verifier": [],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 215.9,
+      "proteines_g": 3.5,
+      "glucides_g": 49.0,
+      "lipides_g": 0.5
+    },
+    "prix_par_portion_eur": 0.16,
+    "prix_minimum_partiel_eur": 0.16,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#sans-gluten",
+      "#coeliaque",
+      "#sans-lactose",
+      "#grossesse",
+      "#vegetarien",
+      "#vegan",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "diabete": "produit sucrant: ['sucre']",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Diabète riz énorme",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [],
+    "allergenes_possibles": [],
+    "composition_a_verifier": [],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 528.0,
+      "proteines_g": 10.6,
+      "glucides_g": 117.0,
+      "lipides_g": 1.4
+    },
+    "prix_par_portion_eur": 0.38,
+    "prix_minimum_partiel_eur": 0.38,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#sans-gluten",
+      "#coeliaque",
+      "#sans-lactose",
+      "#grossesse",
+      "#vegetarien",
+      "#vegan",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "diabete": "glucides 117.0 g/portion > seuil 60 g",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Multi-maladies tofu légumes",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [
+      "soja"
+    ],
+    "allergenes_possibles": [],
+    "composition_a_verifier": [],
+    "composition_inconnue": [],
+    "ingredients_inconnus": [],
+    "nutrition_par_portion": {
+      "kcal": 216.1,
+      "proteines_g": 14.9,
+      "glucides_g": 8.5,
+      "lipides_g": 12.3
+    },
+    "prix_par_portion_eur": 1.52,
+    "prix_minimum_partiel_eur": 1.52,
+    "prix_inconnus": [],
+    "hashtags": [
+      "#sans-gluten",
+      "#coeliaque",
+      "#sans-lactose",
+      "#diabete",
+      "#grossesse",
+      "#vegetarien",
+      "#vegan",
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  },
+  {
+    "titre": "Ingrédient inconnu",
+    "type": "plat",
+    "portions": 4,
+    "allergenes_certains": [],
+    "allergenes_possibles": [],
+    "composition_a_verifier": [
+      "aliment mystère"
+    ],
+    "composition_inconnue": [
+      "aliment mystère"
+    ],
+    "ingredients_inconnus": [
+      "aliment mystère"
+    ],
+    "nutrition_par_portion": {
+      "kcal": 176.0,
+      "proteines_g": 3.5,
+      "glucides_g": 39.0,
+      "lipides_g": 0.5
+    },
+    "prix_par_portion_eur": null,
+    "prix_minimum_partiel_eur": 0.12,
+    "prix_inconnus": [
+      "aliment mystère"
+    ],
+    "hashtags": [
+      "#leger"
+    ],
+    "hashtags_refuses": {
+      "sans-gluten": "composition non qualifiée: ['aliment mystère']",
+      "coeliaque": "composition non entièrement qualifiée: ['aliment mystère']",
+      "sans-lactose": "composition non qualifiée: ['aliment mystère']",
+      "diabete": "ingrédient inconnu: ['aliment mystère']",
+      "grossesse": "ingrédient inconnu: ['aliment mystère']",
+      "vegetarien": "ingrédient inconnu: ['aliment mystère']",
+      "vegan": "ingrédient inconnu: ['aliment mystère']",
+      "hta": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "cholesterol": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "reflux": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "crohn": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "rch": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "sii": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable",
+      "endometriose": "données insuffisantes dans la table (sel/saturés/fibres/preuve) : pas de hashtag sans critère vérifiable"
+    },
+    "avertissement": "Allergènes calculés par union des ingrédients connus ; vérifie toujours les étiquettes, l'application n'est pas infaillible."
+  }
+]
