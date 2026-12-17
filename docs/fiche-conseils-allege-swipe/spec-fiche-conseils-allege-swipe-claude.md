@@ -34,3 +34,16 @@ Demandé par Jérémy le 17 décembre 2026 : « la partie conseil on la dégage,
 6. Allergènes niveaux visibles, avertissement étiquettes jamais affaibli, aucune promesse médicale.
 
 Rien en production, rien sur `main` : branche `muse/...` + Pull Request, relecture et reprise Claude, feu vert Jérémy.
+
+## Ajout fêtes — six recettes tournantes (17 décembre 2026)
+
+Demandé par Jérémy : toujours six recettes, deux propositions entrée, deux plat, deux dessert, tenant compte du profil type de la personne, effet tournant à chaque recherche ou ouverture de l'application, deux différentes, clic retenir pour les fêtes, petit onglet repas de fête.
+
+- **Accueil fête** : bloc « Pour tes fêtes », six cartes seulement, groupées Entrées / Plats / Desserts, deux par service. Chaque carte : photo, titre, temps, prix par personne, bouton « Retenir ». Pas de catalogue, pas de choix en plus.
+- **Profil type** : sélection filtrée par profil du foyer, allergies et maladies fail-closed, régime et version allégée choisie au swipe/profil, budget, temps disponible, nombre de personnes, équipements, goûts appris. Allergènes certains exclus, possiblement signalés, traces possibles en pictogramme, inconnu exclu profil strict. Grossesse : cru, alcool, lait cru, charcuterie crue exclus, cuisson à cœur avertie. Avertissement étiquettes jamais affaibli, aucune promesse médicale.
+- **Rotation** : à chaque ouverture de l'application ou nouvelle recherche fête, deux propositions différentes par service, sans répétition immédiate des six précédentes tant que le stock compatible le permet. Recettes retenues, refusées et déjà cuisinées récemment dépriorisées. Bouton « Voir d'autres idées » relance une rotation. Si stock compatible insuffisant, Daily le dit honnêtement et propose d'élargir un critère, jamais de recette incompatible en silence.
+- **Retenir** : un clic « Retenir » met la recette dans l'onglet repas de fête, état visible, annulation possible. Retenir une deuxième entrée, plat ou dessert demande remplacer ou garder les deux, sans casser le menu.
+- **Petit onglet « Fête » / repas de fête** : menu en composition Entrée / Plat / Dessert, cases « À choisir » quand il manque un service, Daily propose deux idées du service manquant selon profil. Actions Programmer, Partager, « Courses du menu » liste par rayon recalculée selon personnes, remplacements ⇄ et allergènes. Daily en bas à droite sans recouvrir.
+- **Saison** : onglet mis en avant en période de fêtes, discret le reste de l'année, anniversaires et repas d'invités peuvent réutiliser le même menu sans changer les règles.
+
+Tests fêtes : toujours 2+2+2 compatibles profil, rotation sans répétition immédiate sur ouvertures successives, retenir/annuler/remplacer, menu incomplet guidé par Daily, courses du menu recalculées, mobile étroit sans recouvrement.
