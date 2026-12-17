@@ -185,3 +185,13 @@ Règles d'affichage :
 En attendant la décision : garder le fail-closed actuel, ajouter le
 wording « possiblement » et les textes conditions/FAQ prêts, ne rien
 publier en production sans feu vert.
+
+## Mise à jour 2026-12-17 — niveaux et prix
+
+Décision Jérémy : certain = exclusion ; possible présence =
+avertissement fort + exclusion profil strict ou choix éclairé ;
+traces risque minime = pictogramme « possible présence », sans
+exclusion automatique sauf traces strictes. Reclassement et prix
+selon profil générique (bio séparé, non mélangé) :
+`niveaux-allergenes-prix-profil.md`, script
+`tools/classer_allergenes_niveaux.py`.

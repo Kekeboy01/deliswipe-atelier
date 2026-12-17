@@ -137,3 +137,15 @@ dans le produit précis que tu tiens en main : l'étiquette prime.
 « garanti sans », « 100 % sûr », « bio donc sans allergène »,
 « aucun risque », « adapté à ton allergie » sans la phrase étiquette.
 Remplacer par les micro-textes ci-dessus.
+
+## Ajout 2026-12-17 — trois niveaux et prix selon profil
+
+Allergènes, trois niveaux : « contient » (certain, plat écarté pour ton
+allergie), « possiblement présent » (selon marque ou recette :
+avertissement fort, plat écarté en profil strict sauf étiquette de ton
+produit précis confirmée), « possible présence (traces) »
+(contamination croisée possible : pictogramme, plat non écarté sauf
+traces strictes activées). Base et prix : produit générique de
+supermarché Belgique/France, pas bio certifié ; prix bio séparés quand
+connus, jamais mélangés ; prix inconnu affiché, jamais 0 €.
+Détail : `niveaux-allergenes-prix-profil.md`.
