@@ -409,8 +409,14 @@ def verifier_substitutions(cat, subs, rap):
             continue
         roles = {p.get("role") for p in places}
         for p in places:
+            if "fixe" in p:  # 7.36.0 : composant unique (plats types automatiques)
+                if p.get("fixe") not in actives:
+                    rap.erreur("substitutions", f"place « {p.get('role')} » : composant « {p.get('fixe')} » introuvable parmi les recettes actives", i, ligne[1])
+                continue
             if p.get("groupe") not in groupes:
                 rap.erreur("substitutions", f"place « {p.get('role')} » : groupe « {p.get('groupe')} » absent de substitutions.json", i, ligne[1])
+            elif "classique" in p and p["classique"] not in {o.get("titre") for o in groupes[p["groupe"]].get("options") or []}:
+                rap.erreur("substitutions", f"place « {p.get('role')} » : « {p['classique']} » absent du groupe « {p['groupe']} »", i, ligne[1])
         for champ in ("titre", "service"):
             for r in re.findall(r"\{(\w+)\}", str(pt.get(champ, ""))):
                 if r not in roles:

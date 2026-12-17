@@ -15,7 +15,7 @@ const dsrc=p=>`./assets/daily/${DPOSE[p]||'master/daily-master'}.png`;
 /* 7.22.0 : Daily prend la tenue de la fête en cours (date, ?fete= ou fête forcée dans l'admin) */
 const TENUES=['saint-nicolas','noel','nouvel-an','chandeleur','carnaval','paques','belgique','halloween'];
 window.dailyTenue=function(){try{const f=typeof currentFete==='function'?currentFete():null;return f&&TENUES.indexOf(f.tenue)>=0?f.tenue:null}catch(e){return null}};
-window.dailyTenueSrc=function(tete){const t=window.dailyTenue();return t?`./assets/daily/tenues/${t}${tete?'-tete':''}.webp?v=7530`:null};
+window.dailyTenueSrc=function(tete){const t=window.dailyTenue();return t?`./assets/daily/tenues/${t}${tete?'-tete':''}.webp?v=7810`:null};
 window.dailyFig=function(pose){const t=window.dailyTenueSrc(true);return `<img class="daily-fig${t?' daily-fig-fete':''}" src="${t||dsrc(pose)}" alt="Daily">`};
 window.feteBox0=window.feteBox;window.feteBox=function(){return ''};            /* fêtes : affichées seulement quand l'admin en force une (Réglages & fêtes) */
 const dailySay0=window.dailySay;window.dailySay0=dailySay0;
@@ -190,27 +190,120 @@ window.planning=function(){profil6();const d=state.dayIdx??Math.max(0,Math.min(6
  <div class="actions plan6-actions"><button class="btn secondary" data-autoplan>✨ Générer</button><button class="btn secondary" data-go="prep">🍱 Préparer à l’avance</button>${vide?'':'<button class="btn" data-validateplanning>✅ Valider et faire les courses</button>'}</div>${typeof videBox==='function'?videBox(d,vide):''}
  <details class="sec6"><summary>Vue complète de la semaine</summary><div>${planning0()}</div></details></div>`};
 
-/* ---------- Fiche recette : photo, nom, temps, difficulté, mode, puis lignes d'ingrédients ---------- */
+/* ---------- Fiche recette 8 (maquette Muse validée par Jérémy le 17/12/2026) ----------
+   Photo + un seul gros Favori, titre, badges (temps, difficulté, kcal, sans prix), allergènes + « Vérifie toujours les étiquettes »,
+   portions − / +, onglets, ⇄ par ingrédient (remplacer ou retirer), Programmer / Partager, « Cuisiner maintenant ».
+   Pas de bascule Normal / Allégé sur la fiche (réglage du profil). Aucun prix affiché. */
+const AL_NOM={gluten:'gluten',lait:'lait',oeufs:'œufs',arachides:'arachides',fruits_a_coque:'fruits à coque',poissons:'poisson',crustaces:'crustacés',mollusques:'mollusques',soja:'soja',sesame:'sésame',celeri:'céleri',moutarde:'moutarde',lupin:'lupin',sulfites:'sulfites'};
+/* allergènes d'après les données ingrédients (ING[x].al) ; « inconnu » = ingrédient sans donnée allergène */
+function allergenes8(r){const noms=String(r[4]||'').split('|').map(x=>x.split(';')[0]).filter(Boolean);const sc=state.sauceChoix&&state.sauceChoix[r[1]];
+ if(sc){const s=state.recipes.find(x=>x&&x[1]===sc);if(s)noms.push(...String(s[4]||'').split('|').map(x=>x.split(';')[0]).filter(Boolean))}
+ const codes=new Set();let inconnu=0;for(const n of noms){const e=ING[n];if(!e||!Array.isArray(e.al)){inconnu++;continue}e.al.forEach(a=>codes.add(a))}
+ return {noms:[...codes].map(c=>AL_NOM[c]||c),inconnu}}
+function allergBox8(r){const a=allergenes8(r);let t;
+ if(a.noms.length)t=`<b>Allergènes : ${esc(a.noms.join(', '))}.</b>${a.inconnu?' <small>(données incomplètes pour certains ingrédients)</small>':''}`;
+ else if(a.inconnu)t='<b>Allergènes : pas de donnée pour certains ingrédients.</b>';
+ else t='<b>Aucun des 14 allergènes majeurs repéré dans nos données.</b>';
+ return `<div class="al8" role="note"><span class="al8-i" aria-hidden="true">⚠️</span><p>${t}<br>Vérifie toujours les étiquettes.</p></div>`}
+/* ingrédient central : la protéine du plat, ou l'ingrédient qui ouvre le titre (sans lui, ce n'est plus le même plat) */
+function central8(r,name){const e=ING[name];if(e&&e.c==='p'&&!/lardons|chorizo|anchois|bacon|jambon/.test(norm(name)))return true;
+ const t=norm(r[1]),m=mots8(name);return m.some(w=>w.length>2&&t.startsWith(w))}
+/* mots qui désignent l'ingrédient dans les étapes : « filets de poulet » → poulet, « huile de tournesol » → huile */
+function mots8(name){const n=norm(name),out=[n];const m=n.match(/^(filets?|blancs?|escalopes?|cuisses?|graines?|gousses?|feuilles?|brins?|morceaux|tranches?|des|pave|paves|dos|steaks?|emince|huile|jus|zeste) (de |d'|d’|du )(.+)$/);
+ if(m)out.push(/^huile|^jus|^zeste/.test(m[1])?m[1]:m[3]);if(/s$/.test(n)&&n.length>4)out.push(n.slice(0,-1));return [...new Set(out)]}
+const ART8="(?:le |la |les |l’|l'|du |de la |de l’|des |d’|un |une |ton |ta |tes )?";
+const escR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* retire un ingrédient d'une phrase : d'abord dans une énumération (« A, B et C »), sinon la phrase part */
+function phraseSans8(ph,mots){const nf=ph.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const w=mots.find(m=>new RegExp(`(^|[^\\p{L}])${escR(m)}(?![\\p{L}])`,'u').test(nf));if(!w)return ph;
+ /* travail sur le texte d'origine : on cherche le mot sans accents à la même position */
+ const bare=ph.normalize('NFD'),map=[];let plain='';for(let k=0;k<bare.length;k++){if(/[\u0300-\u036f]/.test(bare[k]))continue;map.push(k);plain+=bare[k].toLowerCase()}
+ const T=`${ART8}${escR(w)}(?:s)?(?: (?:râpée?s?|rapee?s?|hachée?s?|hachee?s?|émincée?s?|emincee?s?|frais|fraîche|fraiche))?`;
+ const ARTX='(?:le |la |les |l’|l\'|du |des |de la |de l’|un |une )';
+ /* énumérations seulement : « …, T, … », « …, T et … », « … et T » en fin de liste, « T et le … » ; jamais « T et essore-les » */
+ const tries=[[new RegExp(`,\\s*${T}(?=\\s*(?:,|et\\s|[.;:)!?]|$))`,'u'),''],[new RegExp(`(?<![\\p{L}])${T}\\s*,\\s*(?=${ARTX})`,'u'),''],[new RegExp(`(?<!(?:^|[^\\p{L}])(?:le|la|les|du|des|un|une|ton|ta|tes) )(?<![\\p{L}’'])${escR(w)}s?\\s*,\\s*(?=[^.:;]*\\set\\s)`,'u'),''],[new RegExp(`\\s+et\\s+${T}(?=\\s*(?:[.,;:)!?]|$)|\\s(?:avec|dans|à|au|aux|en|sur|pour|sans)\\s)`,'u'),'ET'],[new RegExp(`(?<![\\p{L}])${T}\\s+et\\s+(?=${ARTX})`,'u'),'']];
+ for(const[re,mode]of tries){const m=re.exec(plain);if(!m)continue;
+  const a=map[m.index],b=m.index+m[0].length<map.length?map[m.index+m[0].length]:bare.length;
+  let out=(bare.slice(0,a)+bare.slice(b)).normalize('NFC');
+  if(mode==='ET'){const pos=(bare.slice(0,a)).normalize('NFC').length,avant=out.slice(0,pos);const k=avant.lastIndexOf(', ');const seg=avant.slice(k+2).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(new RegExp('^'+ARTX.normalize('NFD').replace(/[\u0300-\u036f]/g,''),'u'),'');if(k>=0&&!/[.:;]/.test(avant.slice(k))&&autres8.some(o=>seg.startsWith(o)))out=avant.slice(0,k)+' et '+avant.slice(k+2)+out.slice(pos)}
+  return out.replace(/\s{2,}/g,' ').replace(/^\s*([a-zà-ÿ])/,(x,c)=>x.replace(c,c.toUpperCase()))}
+ {const mv=new RegExp(`(?<![\\p{L}])${T}\\s+(?:avec|et)\\s+(?=${ARTX})`,'u').exec(plain);if(mv){const a=map[mv.index],b=map[mv.index+mv[0].length];return (bare.slice(0,a)+bare.slice(b)).normalize('NFC').replace(/\s{2,}/g,' ')}}
+ /* une proposition entière (« coupe le concombre en dés », « et parsème de persil ») part, le reste de la phrase reste */
+ {const SEP=/\s*;\s*|,\s+puis\s+|,\s+|\s+puis\s+|\s+et\s+(?=[a-z’']+(?:-[a-z]+)?\s)/gu;const segs=[];let last=0,m;while((m=SEP.exec(plain))){segs.push([last,m.index,m.index,m.index+m[0].length]);last=m.index+m[0].length}segs.push([last,plain.length,plain.length,plain.length]);
+  if(segs.length>1){const re=new RegExp(`(^|[^\\p{L}])${escR(w)}(?![\\p{L}])`,'u');const k=segs.findIndex(([a,b])=>re.test(plain.slice(a,b)));
+   if(k>=0){const txt=plain.slice(segs[k][0],segs[k][1]).trim();const premier=txt.split(/\s/)[0];
+    if(!new RegExp('^'+ARTX,'u').test(txt+' ')&&!/^\d/.test(premier)&&!autres8.some(o=>txt.startsWith(o))&&!autres8.some(o=>new RegExp(`(^|[^\\p{L}])${escR(o)}(?![\\p{L}])`,'u').test(txt))){
+     const P2=i=>i<map.length?map[i]:bare.length;let a,b;if(k<segs.length-1){a=P2(segs[k][0]);b=P2(segs[k+1][0])}else{a=P2(segs[k-1][2]);let e=segs[k][1];while(e>segs[k][0]&&/[.!?\s]/.test(plain[e-1]))e--;b=P2(e)}
+     let out=(bare.slice(0,a)+bare.slice(b)).normalize('NFC').replace(/\s{2,}/g,' ').replace(/^\s*([a-zà-ÿ])/,(x,c)=>x.replace(c,c.toUpperCase()));if(out.replace(/[\s.,;:!?]/g,'').length>3&&/^[A-ZÀ-Ýa-zà-ÿ]/.test(out.trim()))return out}}}}
+ /* « dans l’huile », « avec le miel » : on enlève le complément, la phrase reste */
+ const mp=new RegExp(`\\s(?:dans|avec|à|au|aux|en|sur|et)\\s+${T}(?![\\p{L}])`,'u').exec(plain);
+ if(mp&&autres8.some(o=>new RegExp(`(^|[^\\p{L}])${escR(o)}(?![\\p{L}])`,'u').test(plain))){const a=map[mp.index],b=mp.index+mp[0].length<map.length?map[mp.index+mp[0].length]:bare.length;return (bare.slice(0,a)+bare.slice(b)).normalize('NFC').replace(/\s{2,}/g,' ')}
+ /* la phrase parle surtout d'un autre ingrédient : on la garde telle quelle plutôt que de perdre une étape */
+ if(autres8.some(o=>new RegExp(`(^|[^\\p{L}])${escR(o)}(?![\\p{L}])`,'u').test(plain.replace(new RegExp(escR(w),'g'),''))))return ph;
+ return ''}
+function etapeSans8(txt,mots){const ph=String(txt).split(/(?<=[.!?])\s+(?=[A-ZÀ-ÝÉ])/);let parti=false;const out=ph.map(p=>{if(parti&&/^Signe que/i.test(p)){return ''}let q=p;for(let n=0;n<3;n++){const q2=phraseSans8(q,mots);if(q2===q)break;q=q2;if(!q)break}parti=!q;return q}).filter(x=>x&&x.trim()&&!/^[\s.,;:]+$/.test(x));return out.join(' ').trim()}
+let autres8=[];
+function retirer8(r,L){if(!r||!L||!L.length)return r;const noms=new Set(L.map(norm));autres8=String(r[4]).split('|').map(x=>x.split(';')[0]).filter(x=>x&&!noms.has(norm(x))&&!(ING[x]&&ING[x].a&&ING[x].a[0]==='placard')).flatMap(mots8).filter(x=>x.length>2);
+ const ingL=String(r[4]).split('|').filter(x=>!noms.has(norm(x.split(';')[0])));
+ const mots=L.flatMap(mots8);
+ const st=(meta(r).steps||[]).map(s=>{const t=etapeSans8(s.text,mots);if(t===s.text)return s;const mm=t.match(/(\d+)(?: à (\d+))? min/);return {...s,text:t,timer:s.timer&&mm?Math.round(((+mm[1])+(+(mm[2]||mm[1])))/2):0}}).filter(s=>s.text);
+ const m=r.slice();m[4]=ingL.join('|');m[5]=st.map(x=>x.text).join(' ');m[11]={...meta(r),steps:st,retires:L.slice()};return m}
+state.retraits=load('retraits',{});
+const applySwaps0=window.applySwaps;window.applySwaps0=applySwaps0;
+/* après un remplacement : le nom court de l'ingrédient d'origine (« le poulet » pour « filets de poulet ») suit aussi, et « l’haricots verts » devient « les haricots verts » */
+function apresEchange8(r){const ech=meta(r).echanges||[];if(!ech.length)return r;let ch=false;
+ const st=(meta(r).steps||[]).map(s=>{let t=s.text;for(const[a,b]of ech){const A=typeof art==='function'?art(b):'';
+  for(const w of mots8(a).slice(1)){if(norm(b).includes(w))continue;const re=new RegExp(`(^|[^\\p{L}])(?:le |la |les |l’|l')?${escR(w)}(?![\\p{L}])`,'giu');t=t.replace(re,(m,p)=>p+A+b)}
+  const w0=b.split(' ')[0];if(typeof plur==='function'&&plur(b))t=t.replace(new RegExp(`(^|[^\\p{L}])([lL])[’'](?=${escR(w0)}(?![\\p{L}]))`,'gu'),(m,p,l)=>p+(l==='L'?'Les ':'les '))}
+  if(t!==s.text){ch=true;return {...s,text:t}}return s});
+ if(!ch)return r;const m=r.slice();m[11]={...meta(r),steps:st};m[5]=st.map(x=>x.text).join(' ');return m}
+window.applySwaps=function(e,t){let r=applySwaps0.apply(this,arguments);try{if(r!==e)r=apresEchange8(r);const L=(state.retraits||{})[t];return L&&L.length?retirer8(r,L):r}catch(x){return r}};
+window.SRFiche8={retirer8,etapeSans8,allergenes8,central8};
+const titreOrig8=i=>{try{return ((typeof ORIG!=='undefined'&&ORIG)||state.recipes)[i][1]}catch(e){return state.recipes[i]&&state.recipes[i][1]}};
+/* prix par portion en badge (spec de la fiche : temps, difficulté, prix, kcal) ; rien si on ne sait pas */
+function prix8(r){try{const v=typeof prixPortion==='function'?prixPortion(r):null;if(v==null)return '';const c=typeof prixClasse==='function'?prixClasse(r):'';return `<span>💶 ≈ ${v.toFixed(2).replace('.',',')} €${c?` · ${c}`:''}</span>`}catch(e){return ''}}
+const COEUR8='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+
 const modal0=window.modal;window.modal0=modal0;
-window.modal=function(i){const r=state.recipes[i];if(!r)return '';const p=state.week.evePeople||P().people||2,tab=state.tab6||'ing';
- if(state.sub6)return sheetSub(r,i);if(state.cons6!=null)return sheetCons(state.recipes[state.cons6]);
- const L=ings(r,p),ms=(meta(r).sauces||[]),sc=state.sauceChoix[r[1]];
- const lignes=L.map(x=>`<button class="ing6" data-sub6="${esc(x.name)}"><span>${esc(x.name)}</span><b>${fmt(x.qty)} ${x.unit}</b><i>›</i></button>`).join('')+(ms.length?`<button class="ing6" data-sub6="__sauce"><span>Sauce${sc?' : '+esc(sc.toLowerCase()):''}</span><b>${sc?'Changer':'Ajouter'}</b><i>›</i></button>`:'');
+window.modal=function(i){const r=state.recipes[i];if(!r)return '';const p0=state.week.evePeople||P().people||2,tab=state.tab6||'ing';
+ if(state.sub6==='__sauce')return sheetSub(r,i);if(state.cons6!=null)return sheetCons(state.recipes[state.cons6]);
+ if(state.port8&&state.port8.i!==i)state.port8=null;const p=state.port8?state.port8.n:p0;
+ const L=ings(r,p),ms=(meta(r).sauces||[]),sc=state.sauceChoix[r[1]],chk=state.chk8||(state.chk8={});
+ const lignes=L.map(x=>{const k=i+'|'+x.name,ok=!!chk[k],on=state.sub6===x.name;return `<div class="ing8${ok?' ok':''}${on?' on':''}"><button class="ing8-c" data-chk8="${escA(k)}" role="checkbox" aria-checked="${ok}" aria-label="${escA(x.name)} : j’ai"></button><span class="ing8-n">${esc(x.name)}</span><b class="ing8-q">${fmt(x.qty)} ${x.unit}</b><button class="ing8-s" data-sub6="${escA(x.name)}" aria-label="Remplacer ou retirer ${escA(x.name)}">⇄</button></div>`}).join('')
+  +(ms.length?`<div class="ing8"><span class="ing8-c ing8-c0"></span><span class="ing8-n">Sauce${sc?' : '+esc(sc.toLowerCase()):''}</span><b class="ing8-q">${sc?'':'Facultative'}</b><button class="ing8-s" data-sub6="__sauce" aria-label="${sc?'Changer la sauce':'Ajouter une sauce'}">⇄</button></div>`:'');
+ const ret=(state.retraits||{})[titreOrig8(i)]||[],ech=meta(r).echanges||[];
+ const modifs=(ret.length||ech.length)?`<div class="mod8">${ech.length?`<p>🔄 ${ech.map(([a,b])=>esc(a)+' → <b>'+esc(b)+'</b>').join(', ')}</p>`:''}${ret.length?`<p>➖ Retiré : ${ret.map(n=>`<button class="chip" data-remet8="${escA(n)}" aria-label="Remettre ${escA(n)}">${esc(n)} ↩️</button>`).join(' ')}</p>`:''}<button class="chip" data-orig8="${i}">↩️ Revenir à la recette d’origine</button><p class="muted small">Ingrédients, étapes, courses et nutrition suivent.</p></div>`:'';
  const st=(()=>{const seen=new Set(),seenA=new Set();return steps(r).map((x,n)=>`<div class="step"><span>${n+1}</span><div><p>${stepHTML(x.text,seen)}</p>${astuceFor(x.text,seenA)}${x.timer?`<button class="chip" data-timer="${x.timer}" data-tnext="${escA((steps(r)[n+1]||{}).text||'C’est prêt, régale-toi !')}" data-tname="${escA(r[1])}">⏱️ ${x.timer} min</button>`:''}</div></div>`).join('')})();
- const nu=nutri(r,p);const nut=nu?`<div class="nut6"><div><b>${nu.kcal}</b><small>kcal</small></div><div><b>${nu.prot} g</b><small>protéines</small></div><div><b>${nu.gluc} g</b><small>glucides</small></div><div><b>${nu.lip} g</b><small>lipides</small></div></div><p class="muted small">Par portion · Ciqual 2020 (Anses).</p>${typeof prixLigne==='function'?prixLigne(r):''}`:'<p class="muted">Valeurs nutritionnelles indisponibles pour cette recette (on n’invente pas).</p>';
- const tipTxt=(()=>{const s0=steps(r).map(x=>x.text).join(' ');if(meta(r).sauces&&!sc)return 'Une petite sauce irait bien avec ce plat : touche « Sauce ».';if(needVeg(r))return 'Ce plat n’a pas de légume : une salade verte l’accompagne bien.';if(/70 °C/.test(s0))return 'Pour la viande, fie-toi au signe de cuisson : 70 °C au centre.';return ''})();
- const extra=[accBox(r),briqueNote(r),soupeBox(r),prepBox(r),rapideBox(r),briquesBox(r),variantesBox(r,i),dailyAlt(r),safetyBox(r),adapteNote(r),lightBox(r,i)].join('');
- return `<div class="modal"><article class="sheet sheet6"><button class="close6" data-close aria-label="Fermer">✕</button><button class="fav6top" data-fav6="${i}" aria-label="${window.SRFavoris&&SRFavoris.est(r)?'Retirer des favoris':'Ajouter aux favoris'}">${window.SRFavoris&&SRFavoris.est(r)?'❤️':'<span style="color:#A92F55;font-size:1.45rem;line-height:1">♡</span>'}</button><img class="hero" src="${img(r)}" alt="">${window.SRPhoto?SRPhoto.bouton(r,i):''}
- <h1>${esc(r[1])}</h1><p class="meta6"><span>⏱️ ${r[2]} min</span><span>🔪 ${difficulte(r)}</span>${typeof prixPortion==='function'&&prixPortion(r)!=null?`<span>💶 ≈ ${prixPortion(r).toFixed(2).replace('.',',')} €${prixClasse(r)?' · '+prixClasse(r):''}</span>`:''}<span>🎯 ${modeNom()}</span>${flocon(r)}</p>
+ const nu=nutri(r,p0);const nut=nu?`<div class="nut6"><div><b>${nu.kcal}</b><small>kcal</small></div><div><b>${nu.prot} g</b><small>protéines</small></div><div><b>${nu.gluc} g</b><small>glucides</small></div><div><b>${nu.lip} g</b><small>lipides</small></div></div><p class="muted small">Par portion · Ciqual 2020 (Anses).</p>${typeof prixLigne==='function'?prixLigne(r):''}`:'<p class="muted">Valeurs nutritionnelles indisponibles pour cette recette (on n’invente pas).</p>';
+ const tipTxt=(()=>{const s0=steps(r).map(x=>x.text).join(' ');if(meta(r).sauces&&!sc)return 'Une petite sauce irait bien avec ce plat : touche ⇄ sur « Sauce ».';if(needVeg(r))return 'Ce plat n’a pas de légume : une salade verte l’accompagne bien.';if(/70 °C/.test(s0))return 'Pour la viande, fie-toi au signe de cuisson : 70 °C au centre.';return ''})();
+ const extra=[accBox(r),briqueNote(r),soupeBox(r),prepBox(r),rapideBox(r),briquesBox(r),variantesBox(r,i),dailyAlt(r),safetyBox(r),adapteNote(r)].join('');
+ const fav=!!(window.SRFavoris&&SRFavoris.est(r)),desc=meta(r).accroche||meta(r).desc||accomp(r);
+ return `<div class="modal"><article class="sheet sheet6 fiche8"><button class="close6 back8" data-close aria-label="Retour">←</button><div class="hero8"><img class="hero" src="${img(r)}" alt=""><button class="fav8${fav?' on':''}" data-fav6="${i}" aria-pressed="${fav}" aria-label="${fav?'Retirer des favoris':'Ajouter aux favoris'}"><span class="fav8-c">${COEUR8}</span><small>Favori</small></button></div>
+ <h1>${esc(r[1])}</h1>${desc?`<p class="desc8">${esc(desc)}</p>`:''}<p class="meta6"><span>⏱️ ${r[2]} min</span><span>🔪 ${difficulte(r)}</span>${nu?`<span>🔥 ${nu.kcal} kcal</span>`:''}${prix8(r)}${flocon(r)}</p>
+ ${allergBox8(r)}
  ${meta(r).attention?`<p class="muted">⚠️ ${meta(r).attention}</p>`:''}
+ <div class="port8"><button data-port8="-1" aria-label="Une personne de moins" ${p<=1?'disabled':''}>−</button><b>${p} personne${p>1?'s':''}</b><button data-port8="1" aria-label="Une personne de plus" ${p>=12?'disabled':''}>+</button></div>
  <div class="tabs6"><button class="${tab==='ing'?'on':''}" data-tab6="ing">Ingrédients</button><button class="${tab==='steps'?'on':''}" data-tab6="steps">Étapes</button><button class="${tab==='nut'?'on':''}" data-tab6="nut">Nutrition</button></div>
- ${tab==='ing'?`<p class="muted small">Pour ${p} personne(s)${P().proteine&&searchType(r)==='meal'?' · plus protéiné (+25 % de protéine)':''} · touche un ingrédient pour le changer.</p><div class="ings6">${lignes}</div>${window.SRAdapt?SRAdapt.boxFiche(r,i):''}`:tab==='steps'?st:nut}
+ ${tab==='ing'?`<p class="aide8">Touche <span aria-hidden="true">⇄</span> pour remplacer ou retirer un ingrédient</p>${P().proteine&&searchType(r)==='meal'?'<p class="muted small">Plus protéiné : +25 % de protéine.</p>':''}<div class="ings6 ings8">${lignes}</div>${modifs}${window.SRAdapt?SRAdapt.boxFiche(r,i):''}`:tab==='steps'?st+modifs:nut}
  ${typeof toutFaitBox==='function'?toutFaitBox(r,i):''}
  ${tipTxt?tip(tipTxt):''}
- <div class="bar6"><button data-fav6="${i}">${window.SRFavoris&&SRFavoris.est(r)?'❤️':'🤍'}<small>Favori</small></button><button data-cons6="${i}">❄️<small>Conservation</small></button><button data-share6="r${i}">📤<small>Partager</small></button><button data-add6r="${i}">📅<small>Programmer</small></button></div>
- <button class="btn wide" data-cook="${i}">Commencer à cuisiner</button>
+ <div class="bar6 bar8"><button data-add6r="${i}"><span aria-hidden="true">📅</span> Programmer</button><button data-share6="r${i}"><span aria-hidden="true">📤</span> Partager</button></div>
+ <button class="btn wide cook8" data-cook="${i}">Cuisiner maintenant <span aria-hidden="true">›</span></button>
  ${extra?`<details class="sec6"><summary>Conseils et infos</summary><div>${extra}</div></details>`:''}
- <details class="sec6"><summary>Plus d’actions</summary><div class="actions"><button class="btn secondary" data-read="${i}">🔊 Lire</button><button class="btn secondary" data-cooked="${i}">✅ Je l’ai cuisiné</button><button class="btn secondary" data-copyrecipe="${i}">📋 Copier</button><button class="btn secondary" data-recipelink="${i}">🔗 Lien</button></div></details><div data-shortbox></div></article></div>`};
+ <details class="sec6"><summary>Plus d’actions</summary><div class="actions"><button class="btn secondary" data-read="${i}">🔊 Lire</button><button class="btn secondary" data-cooked="${i}">✅ Je l’ai cuisiné</button><button class="btn secondary" data-copyrecipe="${i}">📋 Copier</button><button class="btn secondary" data-recipelink="${i}">🔗 Lien</button></div>${window.SRPhoto?SRPhoto.bouton(r,i):''}</details><div data-shortbox></div><div class="safe8" aria-hidden="true"></div>
+ ${state.sub6?panneau8(r,i):''}</article></div>`};
+/* Feuille Daily « Remplacer le … ? » : alternatives, « Retirer de la recette », garde-fou pour l'ingrédient central.
+   Reste en bas de la fiche ; garde un <div class="chips"> à la fin (communaute.js glisse ses suggestions juste avant). */
+function panneau8(r,i){const name=state.sub6;const c=(swapCands(name,r)||[]).slice(0,6);const conf=state.ret8===name;const lab=(typeof art==='function'?art(name):'')+name;
+ const dis=(P().disliked||[]).some(d=>window.degoutTouche?degoutTouche(name,d):norm(name).includes(norm(d)));
+ const alts=c.length?`<div class="alt8">${c.map(x=>`<button class="chip" data-ingswap="${i}|${escA(name)}|${escA(x)}">${esc(x)}</button>`).join('')}</div>`:'<p class="muted small">Je n’ai pas de remplacement sûr pour celui-là.</p>';
+ return `<div class="voile8" data-sub6back></div><section class="sub8" role="dialog" aria-label="Remplacer ${escA(name)}"><button class="sub8-x" data-sub6back aria-label="Fermer">✕</button>
+ <h2><span aria-hidden="true">⇄</span> Remplacer ${esc(lab)} ?</h2>
+ ${conf?`<div class="warn8">${window.dailyFig?dailyFig('reflechir'):''}<p><b>Sans ${esc(lab)}, ce n’est plus le même plat.</b><br>Je te propose plutôt de le remplacer :</p></div>${alts}<div class="sub8-act"><button class="btn secondary" data-ret8no>Garder ${esc(lab)}</button><button class="btn rouge8" data-retireok8="${escA(name)}">Retirer quand même</button></div>`
+ :`${alts}<button class="btn rouge8 wide" data-retire8="${escA(name)}">🗑️ Retirer de la recette</button><p class="muted small">Daily retire l’ingrédient des ingrédients, des étapes, des courses et de la nutrition. Tu peux annuler ensuite.</p>`}
+ <div class="chips"><button class="chip ${dis?'on':''}" data-ingpref="${i}|${escA(name)}|disliked">👎 Je n’aime pas</button><button class="chip" data-ingpref="${i}|${escA(name)}|loved">❤️ J’adore</button></div></section>`}
+function retraitFait8(name){const i=state.modal,t=titreOrig8(i);const L=state.retraits[t]||(state.retraits[t]=[]);if(!L.includes(name))L.push(name);saveKey('retraits',state.retraits);
+ state.sub6=null;state.ret8=null;adaptAll(true);toast(`${name} retiré : étapes, courses et nutrition suivent`);render()}
 /* Substitutions triées selon le contexte de la recette (ordre du moteur ; le calcul reste interne) */
 function sheetSub(r,i){const name=state.sub6;
  if(name==='__sauce'){const ms=(meta(r).sauces||[]).map(sauceIdx).filter(k=>k>=0&&!allergyHit(state.recipes[k]));const sc=state.sauceChoix[r[1]];
@@ -233,14 +326,14 @@ function sheetCons(r){if(!r)return '';let j=0;try{j=consJours(r,true)}catch(e){}
 const swipe0=window.swipe;window.swipe0=swipe0;
 window.swipe=function(){let h=swipe0();const r=state.deck[state.deckIndex];if(!r)return h;const i=state.recipes.indexOf(r);
  try{const si=swipeIngs(r);if(si)h=h.replace(si,'')}catch(e){}
- h=h.replace(`<h2>${r[1]}</h2>`,`<h2>${r[1]}</h2><p class="acc6">${esc(accomp(r))}</p><p class="meta6"><span>⏱️ ${r[2]} min</span><span>🔪 ${difficulte(r)}</span>${typeof prixClasse==='function'&&prixClasse(r)?`<span>💶 ${prixClasse(r)}</span>`:''}<span>🎯 ${modeNom()}</span></p>`);
+ h=h.replace(`<h2>${r[1]}</h2>`,`<h2>${r[1]}</h2><p class="acc6">${esc(accomp(r))}</p><p class="meta6"><span>⏱️ ${r[2]} min</span><span>🔪 ${difficulte(r)}</span><span>🎯 ${modeNom()}</span></p>`);
  h=h.replace(/<p class="muted">⏱️[\s\S]*?<\/p>/,'');/* la fiche technique (kcal, macros) reste dans « Voir la recette » */
  h=h.replace('<div class="swipe-extra">',`<div class="swipe-extra"><button class="chip" data-recipe="${i}">📖 Voir la recette</button><button class="chip" data-fav6="${i}" aria-label="Favori">${window.SRFavoris&&SRFavoris.est(r)?'❤️ Favori':'🤍 Favori'}</button>`);
  return h};
 
 /* ---------- Routeur : nouvelle vue prep6 ---------- */
 const render0=window.render;window.render0=render0;
-window.render=function(){try{if(state.view==='prep6'&&state.cook==null){if(state.recipes&&state.recipes.length)adaptAll();app.innerHTML=topBar()+prep6()+nav()+(state.modal!=null?modal(state.modal):'');return}return render0.apply(this,arguments)}finally{garde2()}};
+window.render=function(){try{if(state.view==='prep6'&&state.cook==null){if(state.recipes&&state.recipes.length)adaptAll();app.innerHTML=topBar()+prep6()+nav()+(state.modal!=null?modal(state.modal):'');return}return render0.apply(this,arguments)}finally{garde2();try{document.body.classList.toggle('fiche8-on',state.modal!=null&&!!document.querySelector('.fiche8'))}catch(e){}}};
 
 /* ---------- Clics de la nouvelle interface (avant ceux d'app.js) ---------- */
 app.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!b)return;const D=b.dataset,stop=()=>{e.stopPropagation();e.preventDefault()};
@@ -259,17 +352,25 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,summary');if(!
  if(D.move6){stop();const k=D.move6,s=k.split('-')[1],raw=prompt('Déplacer vers quel jour ? (lundi, mardi…)');if(!raw)return;const di=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'].findIndex(x=>norm(raw).includes(x));if(di<0)return toast('Jour non reconnu');const k2=di+'-'+s,a=state.planner[k],b2=state.planner[k2];state.planner[k2]=a;if(b2!=null)state.planner[k]=b2;else delete state.planner[k];save();state.dayIdx=di;state.rowOpen=k2;toast(b2!=null?'Repas échangés':'Repas déplacé');render();return}
  if(D.cons6!==undefined){stop();if(state.modal==null)state.modal=Number(D.cons6);state.cons6=Number(D.cons6);render();return}
  if(D.cons6close!==undefined){stop();state.cons6=null;if(state.view==='planning'&&state.consFromPlan)state.modal=null;render();return}
+ if(D.port8){stop();const i=state.modal,p0=state.week.evePeople||P().people||2,cur=state.port8&&state.port8.i===i?state.port8.n:p0;state.port8={i,n:Math.max(1,Math.min(12,cur+Number(D.port8)))};render();return}
+ if(D.chk8){stop();const c=state.chk8||(state.chk8={});c[D.chk8]=!c[D.chk8];render();return}
+ if(D.retire8){stop();const r=state.recipes[state.modal];if(r&&central8(r,D.retire8)&&state.ret8!==D.retire8){state.ret8=D.retire8;render();return}retraitFait8(D.retire8);return}
+ if(D.retireok8){stop();retraitFait8(D.retireok8);return}
+ if(D.ret8no!==undefined){stop();state.ret8=null;state.sub6=null;render();return}
+ if(D.remet8){stop();const t=titreOrig8(state.modal),L=(state.retraits[t]||[]).filter(n=>n!==D.remet8);if(L.length)state.retraits[t]=L;else delete state.retraits[t];saveKey('retraits',state.retraits);adaptAll(true);toast(D.remet8+' est de retour dans la recette');render();return}
+ if(D.orig8!==undefined){stop();const t=titreOrig8(Number(D.orig8));delete state.retraits[t];saveKey('retraits',state.retraits);if(state.swaps&&state.swaps[t]){delete state.swaps[t];localStorage.setItem(K+'swaps',JSON.stringify(state.swaps))}adaptAll(true);toast('Recette d’origine rétablie');render();return}
  if(D.tab6){stop();state.tab6=D.tab6;render();return}
  if(D.sub6){stop();state.sub6=D.sub6;render();return}
- if(D.sub6back!==undefined){stop();state.sub6=null;render();return}
- if(D.ingswap||D.sauce){state.sub6=null}
- if(D.recipe!==undefined){state.tab6='ing';state.sub6=null;state.cons6=null}
+ if(D.sub6back!==undefined){stop();state.sub6=null;state.ret8=null;render();return}
+ if(D.ingswap||D.sauce){state.sub6=null;state.ret8=null}
+ if(D.recipe!==undefined){state.tab6='ing';state.sub6=null;state.cons6=null;state.ret8=null;state.port8=null}
  if(D.add6r!==undefined){stop();program(Number(D.add6r));return}
  // 6.9.7 : partage = lien seul. Si js/partages.js est chargé, on le laisse faire (lien court), sinon titre + lien, jamais le texte complet
  if(D.share6){if(window.SRPartages)return;stop();if(D.share6==='semaine')return partager('Ma semaine','📅 Ma semaine de repas sur DeliSwipe :',location.origin+'/');const i=Number(D.share6.slice(1));return partager(state.recipes[i][1],'🍽️ '+state.recipes[i][1]+' :',recipeLink(i))}
  if(D.pnum){stop();const[k,dv]=D.pnum.split('|'),lim={people:[1,12]}[k]||[0,7];P()[k]=Math.max(lim[0],Math.min(lim[1],(Number(P()[k])||0)+Number(dv)));if(k==='people')syncPeople&&syncPeople();save();render();return}
  if(D.popt){stop();const[k,v]=D.popt.split('|');P()[k]=v==='true'?true:v==='false'?false:isNaN(v)?v:Number(v);if(k==='prepMeal'){P().mealprep=P().prepMeal?'oui':'non';P()._mp=P().mealprep}if(k==='mode'){P().goal=v==='allege'?'leger':v==='equilibre'?'equilibre':P().proteine?'muscle':'plaisir';P()._goal=P().goal}if(k==='proteine'&&P().mode==='normal'){P().goal=P().proteine?'muscle':'plaisir';P()._goal=P().goal}if(k==='mode'||k==='proteine'){const g=[P().mode==='allege'?'leger':P().mode==='equilibre'?'equilibre':null,P().proteine?'muscle':null].filter(Boolean);P().goals=g.length?g:['plaisir']}if(k==='cookTime')state.week.time=Math.max(20,Number(v));save();render();return}
 },true);
+
 
 /* ---------- Démarrage ---------- */
 try{profil6();document.querySelector('meta[name=theme-color]')?.setAttribute('content','#FFF4DF')}catch(e){}
