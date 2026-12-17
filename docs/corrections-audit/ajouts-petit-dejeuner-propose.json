@@ -1,0 +1,1246 @@
+[
+ [
+  "🥣",
+  "Bol de chia au lait d’amande, mangue et pistaches",
+  35,
+  "petit_dejeuner,vegetarien,maison,sante_coeliaque,sante_sans_lactose,sante_grossesse",
+  "graines de chia;160;g;E|lait d’amande;800;ml;E|mangue;400;g;E|pistaches;40;g;E|miel;40;g;E",
+  "Mélange les graines de chia, le lait d’amande et le miel dans un saladier. Laisse gonfler 30 minutes au frais en remuant une fois. Lave et coupe la mangue en dés, concasse les pistaches. Répartis le pudding dans 4 bols, ajoute mangue et pistaches.",
+  "",
+  388,
+  11,
+  32,
+  19,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Mélange les graines de chia, le lait d’amande et le miel dans un saladier.",
+     "timer": 0
+    },
+    {
+     "text": "Laisse gonfler 30 minutes au frais en remuant une fois.",
+     "timer": 0
+    },
+    {
+     "text": "Lave et coupe la mangue en dés, concasse les pistaches.",
+     "timer": 0
+    },
+    {
+     "text": "Répartis le pudding dans 4 bols, ajoute mangue et pistaches.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_diabete": "produit sucrant/jus: miel"
+   }
+  }
+ ],
+ [
+  "🍳",
+  "Menemen aux tomates, poivrons et œufs, pain complet",
+  25,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "œufs;8;pce;E|tomates;600;g;E|poivrons;400;g;E|oignon;1;pce;E|huile d’olive;2;c. à soupe;E|pain complet;4;tranche;E|sel;1;pincée;E|poivre;1;pincée;E",
+  "Lave et coupe tomates et poivrons, émince l’oignon. Fais revenir oignon et poivrons 8 minutes dans l’huile. Ajoute les tomates et laisse compoter 8 minutes. Verse les œufs battus, remue jusqu’à ce qu’ils soient bien cuits et pris. Sers avec le pain complet grillé.",
+  "",
+  363,
+  19,
+  26,
+  18,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et coupe tomates et poivrons, émince l’oignon.",
+     "timer": 0
+    },
+    {
+     "text": "Fais revenir oignon et poivrons 8 minutes dans l’huile.",
+     "timer": 0
+    },
+    {
+     "text": "Ajoute les tomates et laisse compoter 8 minutes.",
+     "timer": 0
+    },
+    {
+     "text": "Verse les œufs battus, remue jusqu’à ce qu’ils soient bien cuits et pris. Sers avec le pain complet grillé.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "transformé à composition non prouvée: pain complet",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: pain complet"
+   }
+  }
+ ],
+ [
+  "🍳",
+  "Shakshuka verte aux épinards, petits pois et feta",
+  30,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "œufs;8;pce;E|épinards;500;g;E|petits pois;300;g;E|feta;120;g;E|oignon;1;pce;E|ail;2;gousse;E|huile d’olive;2;c. à soupe;E|pain complet;4;tranche;E",
+  "Lave les épinards, émince oignon et ail. Fais revenir oignon et ail, ajoute petits pois et épinards jusqu’à ce qu’ils tombent. Creuse 8 puits, casse les œufs, couvre et cuis jusqu’à ce que les blancs et jaunes soient bien cuits. Parsème de feta émiettée, sers avec le pain complet.",
+  "",
+  472,
+  29,
+  25,
+  26,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave les épinards, émince oignon et ail.",
+     "timer": 0
+    },
+    {
+     "text": "Fais revenir oignon et ail, ajoute petits pois et épinards jusqu’à ce qu’ils tombent.",
+     "timer": 0
+    },
+    {
+     "text": "Creuse 8 puits, casse les œufs, couvre et cuis jusqu’à ce que les blancs et jaunes soient bien cuits.",
+     "timer": 0
+    },
+    {
+     "text": "Parsème de feta émiettée, sers avec le pain complet.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: pain complet"
+   }
+  }
+ ],
+ [
+  "🍳",
+  "Œufs cocotte aux épinards, crème légère et ciboulette, pain complet",
+  30,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "œufs;8;pce;E|épinards;400;g;E|crème légère;200;ml;E|ciboulette;10;g;E|pain complet;4;tranche;E",
+  "Lave les épinards, fais-les tomber 3 minutes à la poêle et égoutte-les. Répartis épinards et crème légère dans 4 ramequins, casse 2 œufs dans chacun. Enfourne au bain-marie 15 minutes à 180 °C, jusqu’à ce que blancs et jaunes soient bien cuits. Parsème de ciboulette, sers avec le pain complet grillé.",
+  "",
+  339,
+  20,
+  18,
+  19,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave les épinards, fais-les tomber 3 minutes à la poêle et égoutte-les.",
+     "timer": 0
+    },
+    {
+     "text": "Répartis épinards et crème légère dans 4 ramequins, casse 2 œufs dans chacun.",
+     "timer": 0
+    },
+    {
+     "text": "Enfourne au bain-marie 15 minutes à 180 °C, jusqu’à ce que blancs et jaunes soient bien cuits.",
+     "timer": 0
+    },
+    {
+     "text": "Parsème de ciboulette, sers avec le pain complet grillé.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: pain complet"
+   }
+  }
+ ],
+ [
+  "🥪",
+  "Tartines au houmous, concombre, radis et graines de courge",
+  15,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "pain complet;8;tranche;E|houmous;240;g;E|concombre;300;g;E|radis;200;g;E|graines de courge;40;g;E",
+  "Lave concombre et radis, coupe-les en fines rondelles. Grille les tranches de pain complet. Tartine de houmous, dispose concombre et radis. Parsème de graines de courge et sers aussitôt.",
+  "",
+  421,
+  16,
+  36,
+  22,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave concombre et radis, coupe-les en fines rondelles.",
+     "timer": 0
+    },
+    {
+     "text": "Grille les tranches de pain complet.",
+     "timer": 0
+    },
+    {
+     "text": "Tartine de houmous, dispose concombre et radis.",
+     "timer": 0
+    },
+    {
+     "text": "Parsème de graines de courge et sers aussitôt.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "transformé à composition non prouvée: pain complet, houmous",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: pain complet"
+   }
+  }
+ ],
+ [
+  "🥣",
+  "Avoine cuite au four aux myrtilles, citron et amandes",
+  40,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "avoine;240;g;E|lait;600;ml;E|œufs;2;pce;E|myrtilles;300;g;E|amandes;60;g;E|miel;40;g;E|citron;1;pce;E",
+  "Préchauffe le four à 180 °C. Lave les myrtilles. Mélange avoine, lait, œufs battus, miel et zeste de citron. Incorpore myrtilles et amandes concassées, verse dans un plat. Enfourne 30 minutes, jusqu’à ce que le centre soit pris et bien cuit.",
+  "",
+  526,
+  20,
+  62,
+  20,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Préchauffe le four à 180 °C. Lave les myrtilles.",
+     "timer": 0
+    },
+    {
+     "text": "Mélange avoine, lait, œufs battus, miel et zeste de citron.",
+     "timer": 0
+    },
+    {
+     "text": "Incorpore myrtilles et amandes concassées, verse dans un plat.",
+     "timer": 0
+    },
+    {
+     "text": "Enfourne 30 minutes, jusqu’à ce que le centre soit pris et bien cuit.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "produit sucrant/jus: miel"
+   }
+  }
+ ],
+ [
+  "🍄",
+  "Polenta crémeuse au lait, champignons et parmesan",
+  25,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "polenta;200;g;E|lait;800;ml;E|champignons de Paris;400;g;E|parmesan;60;g;E|huile d’olive;1;c. à soupe;E|persil;10;g;E",
+  "Essuie et émince les champignons, fais-les dorer dans l’huile. Porte le lait à frémissement, verse la polenta en pluie en remuant. Cuis 8 minutes à feu doux jusqu’à texture crémeuse. Ajoute parmesan et champignons, parsème de persil.",
+  "",
+  427,
+  18,
+  51,
+  17,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Essuie et émince les champignons, fais-les dorer dans l’huile.",
+     "timer": 0
+    },
+    {
+     "text": "Porte le lait à frémissement, verse la polenta en pluie en remuant.",
+     "timer": 0
+    },
+    {
+     "text": "Cuis 8 minutes à feu doux jusqu’à texture crémeuse.",
+     "timer": 0
+    },
+    {
+     "text": "Ajoute parmesan et champignons, parsème de persil.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "al manquant: champignons de Paris",
+    "sante_sans_lactose": "al manquant: champignons de Paris",
+    "sante_diabete": "glucides 51 g/portion > 45 g (petit_dejeuner)"
+   }
+  }
+ ],
+ [
+  "🥣",
+  "Riz rond au lait de coco, cardamome et mangue",
+  35,
+  "petit_dejeuner,vegetarien,maison,sante_coeliaque,sante_sans_lactose,sante_grossesse",
+  "riz rond;160;g;E|lait de coco;400;ml;E|lait d’amande;400;ml;E|mangue;400;g;E|cardamome;1;c. à café;E",
+  "Rince le riz rond, mets-le dans une casserole avec lait de coco, lait d’amande et cardamome. Cuis 25 minutes à feu doux en remuant souvent. Lave et coupe la mangue en dés. Sers le riz au lait tiède avec la mangue.",
+  "",
+  416,
+  6,
+  52,
+  20,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Rince le riz rond, mets-le dans une casserole avec lait de coco, lait d’amande et cardamome.",
+     "timer": 0
+    },
+    {
+     "text": "Cuis 25 minutes à feu doux en remuant souvent.",
+     "timer": 0
+    },
+    {
+     "text": "Lave et coupe la mangue en dés.",
+     "timer": 0
+    },
+    {
+     "text": "Sers le riz au lait tiède avec la mangue.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_diabete": "glucides 52 g/portion > 45 g (petit_dejeuner)"
+   }
+  }
+ ],
+ [
+  "🧆",
+  "Galettes de lentilles corail, carottes et cumin, yaourt grec",
+  35,
+  "petit_dejeuner,vegetarien,maison,sante_diabete,sante_grossesse",
+  "lentilles corail;240;g;E|carottes;300;g;E|œufs;2;pce;E|cumin;2;c. à café;E|yaourt grec;200;g;E|huile d’olive;2;c. à soupe;E",
+  "Cuis les lentilles corail 15 minutes, égoutte et écrase grossièrement. Lave et râpe les carottes, mélange avec lentilles, œufs et cumin. Forme 8 galettes, dore-les 4 minutes par face dans l’huile, bien cuites à cœur. Sers avec le yaourt grec.",
+  "",
+  386,
+  22,
+  35,
+  15,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Cuis les lentilles corail 15 minutes, égoutte et écrase grossièrement.",
+     "timer": 0
+    },
+    {
+     "text": "Lave et râpe les carottes, mélange avec lentilles, œufs et cumin.",
+     "timer": 0
+    },
+    {
+     "text": "Forme 8 galettes, dore-les 4 minutes par face dans l’huile, bien cuites à cœur.",
+     "timer": 0
+    },
+    {
+     "text": "Sers avec le yaourt grec.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "al manquant: lentilles corail",
+    "sante_sans_lactose": "al manquant: lentilles corail"
+   }
+  }
+ ],
+ [
+  "🥞",
+  "Crêpes de farine de pois chiches aux épinards et feta",
+  30,
+  "petit_dejeuner,vegetarien,maison,sante_coeliaque,sante_diabete,sante_grossesse",
+  "farine de pois chiches;240;g;E|lait;400;ml;E|œufs;2;pce;E|épinards;300;g;E|feta;100;g;E|huile d’olive;1;c. à soupe;E",
+  "Mélange farine de pois chiches, lait et œufs, laisse reposer 10 minutes. Lave les épinards, fais-les tomber 3 minutes à la poêle. Cuis 8 petites crêpes bien cuites des deux côtés dans l’huile. Garnis d’épinards et de feta émiettée, plie en deux.",
+  "",
+  457,
+  25,
+  42,
+  20,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Mélange farine de pois chiches, lait et œufs, laisse reposer 10 minutes.",
+     "timer": 0
+    },
+    {
+     "text": "Lave les épinards, fais-les tomber 3 minutes à la poêle.",
+     "timer": 0
+    },
+    {
+     "text": "Cuis 8 petites crêpes bien cuites des deux côtés dans l’huile.",
+     "timer": 0
+    },
+    {
+     "text": "Garnis d’épinards et de feta émiettée, plie en deux.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_sans_lactose": "lait déclaré"
+   }
+  }
+ ],
+ [
+  "🥤",
+  "Smoothie épais au tofu soyeux, fraises, avoine et citron",
+  10,
+  "petit_dejeuner,vegetarien,maison,sante_sans_lactose,sante_grossesse",
+  "tofu soyeux;400;g;E|fraises;400;g;E|avoine;80;g;E|lait d’amande;400;ml;E|citron;1;pce;E|miel;40;g;E",
+  "Lave et équeute les fraises. Mixe tofu soyeux, fraises, avoine, lait d’amande, jus de citron et miel jusqu’à texture lisse. Répartis dans 4 grands verres et sers aussitôt.",
+  "",
+  225,
+  9,
+  30,
+  5,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et équeute les fraises.",
+     "timer": 0
+    },
+    {
+     "text": "Mixe tofu soyeux, fraises, avoine, lait d’amande, jus de citron et miel jusqu’à texture lisse.",
+     "timer": 0
+    },
+    {
+     "text": "Répartis dans 4 grands verres et sers aussitôt.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_diabete": "produit sucrant/jus: miel"
+   }
+  }
+ ],
+ [
+  "🥣",
+  "Bol de quinoa au lait d’avoine, pommes, cannelle et noix",
+  25,
+  "petit_dejeuner,vegetarien,maison,sante_sans_lactose,sante_grossesse",
+  "quinoa;200;g;E|lait d’avoine;600;ml;E|pommes;400;g;E|noix;60;g;E|cannelle;1;c. à café;E",
+  "Rince le quinoa, cuis-le 15 minutes dans le lait d’avoine avec la cannelle. Lave les pommes, coupe-les en dés, concasse les noix. Répartis le quinoa chaud dans 4 bols, ajoute pommes et noix.",
+  "",
+  408,
+  9,
+  52,
+  16,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Rince le quinoa, cuis-le 15 minutes dans le lait d’avoine avec la cannelle.",
+     "timer": 0
+    },
+    {
+     "text": "Lave les pommes, coupe-les en dés, concasse les noix.",
+     "timer": 0
+    },
+    {
+     "text": "Répartis le quinoa chaud dans 4 bols, ajoute pommes et noix.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_diabete": "glucides 52 g/portion > 45 g (petit_dejeuner)"
+   }
+  }
+ ],
+ [
+  "🍳",
+  "Œufs au plat sur patates douces rôties, avocat et graines de courge",
+  35,
+  "petit_dejeuner,vegetarien,maison,sante_coeliaque,sante_sans_lactose,sante_diabete,sante_grossesse",
+  "patates douces;800;g;E|œufs;8;pce;E|avocat;300;g;E|graines de courge;40;g;E|huile d’olive;2;c. à soupe;E",
+  "Lave et coupe les patates douces en cubes, rôtis-les 25 minutes au four à 200 °C avec l’huile. Lave et coupe l’avocat en lamelles. Cuis les œufs au plat jusqu’à ce que les jaunes soient bien cuits. Sers patates douces, avocat et œufs, parsème de graines de courge.",
+  "",
+  585,
+  20,
+  41,
+  37,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et coupe les patates douces en cubes, rôtis-les 25 minutes au four à 200 °C avec l’huile.",
+     "timer": 0
+    },
+    {
+     "text": "Lave et coupe l’avocat en lamelles.",
+     "timer": 0
+    },
+    {
+     "text": "Cuis les œufs au plat jusqu’à ce que les jaunes soient bien cuits.",
+     "timer": 0
+    },
+    {
+     "text": "Sers patates douces, avocat et œufs, parsème de graines de courge.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {}
+  }
+ ],
+ [
+  "🥪",
+  "Tartines de ricotta aux fraises, menthe et pistaches",
+  15,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "pain complet;8;tranche;E|ricotta;300;g;E|fraises;400;g;E|menthe;10;g;E|pistaches;40;g;E|miel;20;g;E",
+  "Lave et tranche les fraises, concasse les pistaches. Grille le pain complet, tartine de ricotta. Dispose les fraises, ajoute menthe, pistaches et un filet de miel.",
+  "",
+  398,
+  16,
+  43,
+  15,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et tranche les fraises, concasse les pistaches.",
+     "timer": 0
+    },
+    {
+     "text": "Grille le pain complet, tartine de ricotta.",
+     "timer": 0
+    },
+    {
+     "text": "Dispose les fraises, ajoute menthe, pistaches et un filet de miel.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "produit sucrant/jus: miel"
+   }
+  }
+ ],
+ [
+  "🍞",
+  "Pain perdu salé au parmesan, tomates rôties et basilic",
+  25,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "pain complet;8;tranche;E|œufs;4;pce;E|lait;200;ml;E|parmesan;60;g;E|tomates;500;g;E|basilic;10;g;E|huile d’olive;1;c. à soupe;E",
+  "Lave et coupe les tomates, rôtis-les 15 minutes au four à 200 °C. Bats œufs, lait et parmesan râpé. Trempe le pain, dore-le à la poêle jusqu’à ce qu’il soit bien cuit à cœur. Sers avec tomates rôties et basilic.",
+  "",
+  393,
+  21,
+  34,
+  18,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et coupe les tomates, rôtis-les 15 minutes au four à 200 °C.",
+     "timer": 0
+    },
+    {
+     "text": "Bats œufs, lait et parmesan râpé.",
+     "timer": 0
+    },
+    {
+     "text": "Trempe le pain, dore-le à la poêle jusqu’à ce qu’il soit bien cuit à cœur.",
+     "timer": 0
+    },
+    {
+     "text": "Sers avec tomates rôties et basilic.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: pain complet"
+   }
+  }
+ ],
+ [
+  "🧇",
+  "Gaufres à la farine d’avoine, compote de pommes et cannelle",
+  30,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "farine d’avoine;280;g;E|lait;400;ml;E|œufs;3;pce;E|compote de pommes;300;g;E|cannelle;1;c. à café;E|levure chimique;2;c. à café;E",
+  "Mélange farine d’avoine, levure et cannelle, puis lait et œufs battus. Laisse reposer la pâte 10 minutes. Cuis les gaufres au gaufrier jusqu’à ce qu’elles soient dorées et bien cuites. Sers avec la compote de pommes tiède.",
+  "",
+  455,
+  17,
+  65,
+  12,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Mélange farine d’avoine, levure et cannelle, puis lait et œufs battus.",
+     "timer": 0
+    },
+    {
+     "text": "Laisse reposer la pâte 10 minutes.",
+     "timer": 0
+    },
+    {
+     "text": "Cuis les gaufres au gaufrier jusqu’à ce qu’elles soient dorées et bien cuites.",
+     "timer": 0
+    },
+    {
+     "text": "Sers avec la compote de pommes tiède.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "glucides 65 g/portion > 45 g (petit_dejeuner)"
+   }
+  }
+ ],
+ [
+  "🥣",
+  "Crème de farine de riz à la vanille, poires et amandes",
+  35,
+  "petit_dejeuner,vegetarien,maison,sante_coeliaque,sante_grossesse",
+  "farine de riz;120;g;E|lait;800;ml;E|poires;600;g;E|amandes;60;g;E|vanille;1;gousse;E|miel;20;g;E",
+  "Délaye la farine de riz dans un peu de lait froid. Porte le reste du lait à frémissement avec la vanille fendue, verse le mélange en remuant. Cuis 8 minutes à feu doux jusqu’à texture crémeuse, ajoute le miel. Lave et coupe les poires, sers la crème tiède avec poires et amandes concassées.",
+  "",
+  425,
+  12,
+  56,
+  16,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Délaye la farine de riz dans un peu de lait froid.",
+     "timer": 0
+    },
+    {
+     "text": "Porte le reste du lait à frémissement avec la vanille fendue, verse le mélange en remuant.",
+     "timer": 0
+    },
+    {
+     "text": "Cuis 8 minutes à feu doux jusqu’à texture crémeuse, ajoute le miel.",
+     "timer": 0
+    },
+    {
+     "text": "Lave et coupe les poires, sers la crème tiède avec poires et amandes concassées.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "produit sucrant/jus: miel"
+   }
+  }
+ ],
+ [
+  "🥣",
+  "Bol de fromage blanc aux pêches, avoine et graines de lin",
+  10,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "fromage blanc;600;g;E|pêches;600;g;E|avoine;120;g;E|graines de lin;40;g;E|miel;20;g;E",
+  "Lave et coupe les pêches en quartiers. Répartis le fromage blanc dans 4 bols. Ajoute pêches, avoine, graines de lin et miel.",
+  "",
+  354,
+  19,
+  40,
+  11,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et coupe les pêches en quartiers.",
+     "timer": 0
+    },
+    {
+     "text": "Répartis le fromage blanc dans 4 bols.",
+     "timer": 0
+    },
+    {
+     "text": "Ajoute pêches, avoine, graines de lin et miel.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "produit sucrant/jus: miel"
+   }
+  }
+ ],
+ [
+  "🥣",
+  "Semoule fine au lait d’amande, abricots secs et cardamome",
+  20,
+  "petit_dejeuner,vegetarien,maison,sante_sans_lactose,sante_grossesse",
+  "semoule;160;g;E|lait d’amande;800;ml;E|abricots secs;60;g;E|cardamome;1;c. à café;E|amandes;40;g;E",
+  "Porte le lait d’amande à frémissement avec la cardamome. Verse la semoule en pluie, cuis 5 minutes en remuant. Hors du feu, ajoute abricots secs émincés et amandes concassées. Laisse gonfler 5 minutes et sers tiède.",
+  "",
+  280,
+  8,
+  43,
+  8,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Porte le lait d’amande à frémissement avec la cardamome.",
+     "timer": 0
+    },
+    {
+     "text": "Verse la semoule en pluie, cuis 5 minutes en remuant.",
+     "timer": 0
+    },
+    {
+     "text": "Hors du feu, ajoute abricots secs émincés et amandes concassées.",
+     "timer": 0
+    },
+    {
+     "text": "Laisse gonfler 5 minutes et sers tiède.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: semoule"
+   }
+  }
+ ],
+ [
+  "🥣",
+  "Millet crémeux aux poires, lait, cannelle et noisettes",
+  30,
+  "petit_dejeuner,vegetarien,maison,sante_coeliaque,sante_grossesse",
+  "millet;200;g;E|lait;700;ml;E|poires;600;g;E|noisettes;60;g;E|cannelle;1;c. à café;E",
+  "Rince le millet, cuis-le 20 minutes dans le lait avec la cannelle. Lave et coupe les poires en dés, concasse les noisettes. Répartis le millet dans 4 bols, ajoute poires et noisettes.",
+  "",
+  478,
+  14,
+  63,
+  18,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Rince le millet, cuis-le 20 minutes dans le lait avec la cannelle.",
+     "timer": 0
+    },
+    {
+     "text": "Lave et coupe les poires en dés, concasse les noisettes.",
+     "timer": 0
+    },
+    {
+     "text": "Répartis le millet dans 4 bols, ajoute poires et noisettes.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "glucides 63 g/portion > 45 g (petit_dejeuner)"
+   }
+  }
+ ],
+ [
+  "🐟",
+  "Sardines sur pain complet, citron, persil et tomates",
+  15,
+  "petit_dejeuner,maison",
+  "pain complet;8;tranche;E|sardines;320;g;E|tomates;400;g;E|citron;1;pce;E|persil;10;g;E",
+  "Lave et tranche les tomates. Grille le pain complet. Écrase grossièrement les sardines avec jus de citron et persil ciselé. Tartine, dispose les tomates et sers.",
+  "",
+  329,
+  23,
+  32,
+  10,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et tranche les tomates.",
+     "timer": 0
+    },
+    {
+     "text": "Grille le pain complet.",
+     "timer": 0
+    },
+    {
+     "text": "Écrase grossièrement les sardines avec jus de citron et persil ciselé.",
+     "timer": 0
+    },
+    {
+     "text": "Tartine, dispose les tomates et sers.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "transformé à composition non prouvée: pain complet",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: pain complet",
+    "sante_grossesse": "cuisson à cœur des produits animaux non explicite dans les étapes"
+   }
+  }
+ ],
+ [
+  "🧀",
+  "Halloumi grillé, tomates, concombre, menthe et pain complet",
+  20,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "halloumi;320;g;E|tomates;400;g;E|concombre;300;g;E|menthe;10;g;E|pain complet;4;tranche;E|huile d’olive;1;c. à soupe;E",
+  "Lave tomates et concombre, coupe-les en dés avec la menthe. Tranche l’halloumi, dore-le 2 minutes par face dans l’huile. Sers avec la salade et le pain complet grillé.",
+  "",
+  406,
+  22,
+  20,
+  25,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave tomates et concombre, coupe-les en dés avec la menthe.",
+     "timer": 0
+    },
+    {
+     "text": "Tranche l’halloumi, dore-le 2 minutes par face dans l’huile.",
+     "timer": 0
+    },
+    {
+     "text": "Sers avec la salade et le pain complet grillé.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: pain complet"
+   }
+  }
+ ],
+ [
+  "🥗",
+  "Bol salé de lentilles cuites, œuf dur, avocat et graines de courge",
+  20,
+  "petit_dejeuner,vegetarien,maison,sante_coeliaque,sante_sans_lactose,sante_diabete,sante_grossesse",
+  "lentilles cuites;600;g;E|œufs;4;pce;E|avocat;300;g;E|graines de courge;40;g;E|citron;1;pce;E|huile d’olive;2;c. à soupe;E",
+  "Cuis les œufs 9 min dans l’eau bouillante, refroidis-les et écale-les. Lave et coupe l’avocat, assaisonne les lentilles avec citron et huile. Répartis lentilles, avocat et œufs durs en quartiers, parsème de graines de courge.",
+  "",
+  504,
+  24,
+  20,
+  33,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Cuis les œufs 9 min dans l’eau bouillante, refroidis-les et écale-les.",
+     "timer": 0
+    },
+    {
+     "text": "Lave et coupe l’avocat, assaisonne les lentilles avec citron et huile.",
+     "timer": 0
+    },
+    {
+     "text": "Répartis lentilles, avocat et œufs durs en quartiers, parsème de graines de courge.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {}
+  }
+ ],
+ [
+  "🥣",
+  "Porridge d’orge perlé au lait d’amande, pruneaux et cannelle",
+  40,
+  "petit_dejeuner,vegetarien,maison,sante_sans_lactose,sante_grossesse",
+  "orge perlé;200;g;E|lait d’amande;800;ml;E|pruneaux;60;g;E|cannelle;1;c. à café;E|noisettes;40;g;E",
+  "Rince l’orge perlé, cuis-le 30 minutes dans le lait d’amande avec la cannelle. Ajoute les pruneaux émincés en fin de cuisson. Sers tiède avec les noisettes concassées.",
+  "",
+  319,
+  8,
+  51,
+  9,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Rince l’orge perlé, cuis-le 30 minutes dans le lait d’amande avec la cannelle.",
+     "timer": 0
+    },
+    {
+     "text": "Ajoute les pruneaux émincés en fin de cuisson.",
+     "timer": 0
+    },
+    {
+     "text": "Sers tiède avec les noisettes concassées.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_diabete": "glucides 51 g/portion > 45 g (petit_dejeuner)"
+   }
+  }
+ ],
+ [
+  "🥞",
+  "Crêpes de sarrasin à la compote de pommes et aux noisettes",
+  30,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "farine de sarrasin;240;g;E|lait;500;ml;E|œufs;2;pce;E|compote de pommes;300;g;E|noisettes;60;g;E|huile d’olive;1;c. à soupe;E",
+  "Mélange farine de sarrasin, lait et œufs, laisse reposer 15 minutes. Cuis 8 crêpes fines bien cuites des deux côtés dans l’huile. Garnis de compote tiède et de noisettes concassées, plie en quatre.",
+  "",
+  531,
+  17,
+  67,
+  21,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Mélange farine de sarrasin, lait et œufs, laisse reposer 15 minutes.",
+     "timer": 0
+    },
+    {
+     "text": "Cuis 8 crêpes fines bien cuites des deux côtés dans l’huile.",
+     "timer": 0
+    },
+    {
+     "text": "Garnis de compote tiède et de noisettes concassées, plie en quatre.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "transformé à composition non prouvée: compote de pommes",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "glucides 67 g/portion > 45 g (petit_dejeuner)"
+   }
+  }
+ ],
+ [
+  "🥣",
+  "Bol de skyr aux oranges, grenade et quinoa soufflé",
+  10,
+  "petit_dejeuner,vegetarien,maison,sante_coeliaque,sante_grossesse",
+  "skyr nature;600;g;E|oranges;600;g;E|grenade;200;g;E|quinoa soufflé;60;g;E|miel;20;g;E",
+  "Lave et pèle les oranges à vif, récupère les graines de grenade. Répartis le skyr dans 4 bols. Ajoute oranges, grenade, quinoa soufflé et miel.",
+  "",
+  274,
+  20,
+  40,
+  2,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et pèle les oranges à vif, récupère les graines de grenade.",
+     "timer": 0
+    },
+    {
+     "text": "Répartis le skyr dans 4 bols.",
+     "timer": 0
+    },
+    {
+     "text": "Ajoute oranges, grenade, quinoa soufflé et miel.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "produit sucrant/jus: miel"
+   }
+  }
+ ],
+ [
+  "🍳",
+  "Omelette aux champignons, épinards et mozzarella",
+  20,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "œufs;8;pce;E|champignons de Paris;400;g;E|épinards;300;g;E|mozzarella;120;g;E|huile d’olive;1;c. à soupe;E|pain complet;4;tranche;E",
+  "Essuie et émince les champignons, lave les épinards. Fais revenir champignons puis épinards dans l’huile. Verse les œufs battus, parsème de mozzarella, cuis à couvert jusqu’à ce que l’omelette soit bien cuite. Sers en parts avec le pain complet.",
+  "",
+  376,
+  26,
+  20,
+  21,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Essuie et émince les champignons, lave les épinards.",
+     "timer": 0
+    },
+    {
+     "text": "Fais revenir champignons puis épinards dans l’huile.",
+     "timer": 0
+    },
+    {
+     "text": "Verse les œufs battus, parsème de mozzarella, cuis à couvert jusqu’à ce que l’omelette soit bien cuite.",
+     "timer": 0
+    },
+    {
+     "text": "Sers en parts avec le pain complet.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "al manquant: champignons de Paris",
+    "sante_sans_lactose": "al manquant: champignons de Paris",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: pain complet"
+   }
+  }
+ ],
+ [
+  "🌯",
+  "Wrap aux œufs brouillés, avocat et feta",
+  20,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "tortillas;4;pce;E|œufs;8;pce;E|avocat;300;g;E|feta;100;g;E|tomates;300;g;E",
+  "Lave et coupe tomates et avocat. Brouille les œufs à feu doux jusqu’à ce qu’ils soient bien cuits et pris. Réchauffe les tortillas, garnis d’œufs, avocat, tomates et feta émiettée. Roule serré et sers aussitôt.",
+  "",
+  510,
+  22,
+  24,
+  35,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et coupe tomates et avocat.",
+     "timer": 0
+    },
+    {
+     "text": "Brouille les œufs à feu doux jusqu’à ce qu’ils soient bien cuits et pris.",
+     "timer": 0
+    },
+    {
+     "text": "Réchauffe les tortillas, garnis d’œufs, avocat, tomates et feta émiettée.",
+     "timer": 0
+    },
+    {
+     "text": "Roule serré et sers aussitôt.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: tortillas"
+   }
+  }
+ ],
+ [
+  "🥔",
+  "Galettes de pommes de terre et courgettes, saumon fumé et fromage blanc citronné",
+  35,
+  "petit_dejeuner,maison,sante_coeliaque,sante_diabete",
+  "pommes de terre;700;g;E|courgettes;400;g;E|œufs;2;pce;E|saumon fumé;200;g;E|fromage blanc;200;g;E|citron;1;pce;E|huile d’olive;2;c. à soupe;E",
+  "Lave et râpe pommes de terre et courgettes, presse-les dans un torchon. Mélange avec les œufs, forme 8 galettes. Dore-les 6 minutes par face dans l’huile, bien cuites à cœur. Mélange fromage blanc et citron, sers galettes, saumon fumé et sauce.",
+  "",
+  388,
+  23,
+  33,
+  16,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et râpe pommes de terre et courgettes, presse-les dans un torchon.",
+     "timer": 0
+    },
+    {
+     "text": "Mélange avec les œufs, forme 8 galettes.",
+     "timer": 0
+    },
+    {
+     "text": "Dore-les 6 minutes par face dans l’huile, bien cuites à cœur.",
+     "timer": 0
+    },
+    {
+     "text": "Mélange fromage blanc et citron, sers galettes, saumon fumé et sauce.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_sans_lactose": "lait déclaré",
+    "sante_grossesse": "à éviter (template grossesse): saumon fumé"
+   }
+  }
+ ],
+ [
+  "🥣",
+  "Bol de pétales de maïs nature, lait, banane et beurre de cacahuète",
+  10,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "pétales de maïs nature;160;g;E|lait;800;ml;E|banane;2;pce;E|beurre de cacahuète;60;g;E",
+  "Lave et coupe les bananes en rondelles. Répartis les pétales de maïs dans 4 bols, verse le lait. Ajoute banane et beurre de cacahuète en filets.",
+  "",
+  429,
+  14,
+  58,
+  15,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Lave et coupe les bananes en rondelles.",
+     "timer": 0
+    },
+    {
+     "text": "Répartis les pétales de maïs dans 4 bols, verse le lait.",
+     "timer": 0
+    },
+    {
+     "text": "Ajoute banane et beurre de cacahuète en filets.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "transformé à composition non prouvée: pétales de maïs nature",
+    "sante_sans_lactose": "lait déclaré",
+    "sante_diabete": "glucides 58 g/portion > 45 g (petit_dejeuner)"
+   }
+  }
+ ],
+ [
+  "🍚",
+  "Kedgeree de riz, thon, œufs durs et petits pois au curry doux",
+  30,
+  "petit_dejeuner,maison,sante_coeliaque,sante_sans_lactose,sante_grossesse",
+  "riz;240;g;E|thon en conserve;320;g;E|œufs;4;pce;E|petits pois;300;g;E|curry;2;c. à café;E|oignon;1;pce;E|huile d’olive;1;c. à soupe;E",
+  "Cuis le riz, cuis les œufs 9 min dans l’eau bouillante, écale-les. Fais revenir l’oignon émincé et le curry dans l’huile, ajoute petits pois et riz cuit. Incorpore le thon égoutté émietté, réchauffe bien. Sers avec les œufs durs en quartiers.",
+  "",
+  463,
+  37,
+  53,
+  10,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Cuis le riz, cuis les œufs 9 min dans l’eau bouillante, écale-les.",
+     "timer": 0
+    },
+    {
+     "text": "Fais revenir l’oignon émincé et le curry dans l’huile, ajoute petits pois et riz cuit.",
+     "timer": 0
+    },
+    {
+     "text": "Incorpore le thon égoutté émietté, réchauffe bien.",
+     "timer": 0
+    },
+    {
+     "text": "Sers avec les œufs durs en quartiers.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_diabete": "glucides 53 g/portion > 45 g (petit_dejeuner)"
+   }
+  }
+ ],
+ [
+  "🥪",
+  "Tartines de pain de mie au beurre de cacahuète, banane et graines de chia",
+  10,
+  "petit_dejeuner,vegetarien,maison,sante_grossesse",
+  "pain de mie;8;tranche;E|beurre de cacahuète;120;g;E|banane;2;pce;E|graines de chia;40;g;E|cannelle;1;c. à café;E",
+  "Grille les tranches de pain de mie. Lave et coupe les bananes en rondelles. Tartine de beurre de cacahuète, dispose la banane. Parsème de graines de chia et de cannelle.",
+  "",
+  428,
+  13,
+  44,
+  20,
+  {
+   "source": "idée originale",
+   "type": "petit_dejeuner",
+   "statut": "propose",
+   "steps": [
+    {
+     "text": "Grille les tranches de pain de mie.",
+     "timer": 0
+    },
+    {
+     "text": "Lave et coupe les bananes en rondelles.",
+     "timer": 0
+    },
+    {
+     "text": "Tartine de beurre de cacahuète, dispose la banane.",
+     "timer": 0
+    },
+    {
+     "text": "Parsème de graines de chia et de cannelle.",
+     "timer": 0
+    }
+   ],
+   "sante_refus": {
+    "sante_coeliaque": "gluten déclaré",
+    "sante_sans_lactose": "transformé à composition non prouvée: pain de mie",
+    "sante_diabete": "farine/pain non autorisé par la règle stricte: pain de mie"
+   }
+  }
+ ]
+]

@@ -1,0 +1,1136 @@
+{
+  "version": "prototype 2026-12-17",
+  "source": "ingredients.json et prix.json corrigés PR #4 ; fréquence = échantillon recettes-app 30",
+  "aliments": {
+    "tortillas": {
+      "rang_frequence_echantillon": 1,
+      "occurrences_echantillon_30": 20,
+      "allergenes_certains": [
+        "gluten"
+      ],
+      "al": [
+        "gluten"
+      ],
+      "al_possibles": [
+        "oeufs",
+        "arachides",
+        "soja",
+        "lait",
+        "fruits_a_coque",
+        "sesame",
+        "lupin"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        327.0,
+        8.34,
+        52.1,
+        8.2
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 5.73,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [
+        "galette de maïs sans gluten (à qualifier)"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "oignon": {
+      "rang_frequence_echantillon": 2,
+      "occurrences_echantillon_30": 10,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        39.0,
+        1.1,
+        6.25,
+        0.62
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 2.79,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "huile d’olive": {
+      "rang_frequence_echantillon": 3,
+      "occurrences_echantillon_30": 10,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        900.0,
+        0.0,
+        0.0,
+        99.9
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 14.4,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "pommes de terre": {
+      "rang_frequence_echantillon": 4,
+      "occurrences_echantillon_30": 8,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        80.5,
+        2.16,
+        16.2,
+        0.18
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 2.66,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "bouillon de légumes": {
+      "rang_frequence_echantillon": 5,
+      "occurrences_echantillon_30": 8,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten",
+        "oeufs",
+        "arachides",
+        "soja",
+        "lait",
+        "fruits_a_coque",
+        "celeri",
+        "moutarde",
+        "sesame",
+        "sulfites"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        5.38,
+        0.34,
+        0.65,
+        0.16
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 0.5,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [
+        "bouillon maison qualifié"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "tomates": {
+      "rang_frequence_echantillon": 6,
+      "occurrences_echantillon_30": 7,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        19.3,
+        0.86,
+        2.49,
+        0.26
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 3.5,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "riz": {
+      "rang_frequence_echantillon": 7,
+      "occurrences_echantillon_30": 7,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        352.0,
+        7.04,
+        78.0,
+        0.91
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 2.5,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "pain": {
+      "rang_frequence_echantillon": 8,
+      "occurrences_echantillon_30": 6,
+      "allergenes_certains": [
+        "gluten"
+      ],
+      "al": [
+        "gluten"
+      ],
+      "al_possibles": [
+        "oeufs",
+        "arachides",
+        "soja",
+        "lait",
+        "fruits_a_coque",
+        "sesame",
+        "lupin"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        287.0,
+        8.27,
+        58.3,
+        1.4
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 6.7,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [
+        "pain sans gluten qualifié"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "avocat": {
+      "rang_frequence_echantillon": 9,
+      "occurrences_echantillon_30": 5,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        205.0,
+        1.56,
+        0.83,
+        20.6
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 5.99,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "poivrons": {
+      "rang_frequence_echantillon": 10,
+      "occurrences_echantillon_30": 5,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        36.6,
+        1.06,
+        5.98,
+        0.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 4.15,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "haricots rouges en boîte": {
+      "rang_frequence_echantillon": 11,
+      "occurrences_echantillon_30": 5,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten",
+        "lupin"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        108.0,
+        8.31,
+        13.0,
+        0.97
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 3,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "pavés de saumon": {
+      "rang_frequence_echantillon": 12,
+      "occurrences_echantillon_30": 5,
+      "allergenes_certains": [
+        "poissons"
+      ],
+      "al": [
+        "poissons"
+      ],
+      "al_possibles": [
+        "crustaces",
+        "mollusques"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        194.0,
+        20.5,
+        0.0,
+        12.4
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 24.93,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [
+        "tofu ferme"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "crème légère": {
+      "rang_frequence_echantillon": 13,
+      "occurrences_echantillon_30": 5,
+      "allergenes_certains": [
+        "lait"
+      ],
+      "al": [
+        "lait"
+      ],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        166.0,
+        2.81,
+        3.0,
+        15.3
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 4.8,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [
+        "yaourt grec",
+        "crème de soja (soja)"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "carottes": {
+      "rang_frequence_echantillon": 14,
+      "occurrences_echantillon_30": 4,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        40.2,
+        0.63,
+        7.59,
+        0.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 1.99,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "œufs": {
+      "rang_frequence_echantillon": 15,
+      "occurrences_echantillon_30": 4,
+      "allergenes_certains": [
+        "oeufs"
+      ],
+      "al": [
+        "oeufs"
+      ],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        140.0,
+        12.7,
+        0.27,
+        9.83
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 5.5,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [
+        "tofu brouillé (à qualifier)"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "filets de poulet": {
+      "rang_frequence_echantillon": 16,
+      "occurrences_echantillon_30": 3,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        110.0,
+        23.4,
+        0.0,
+        1.5
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 16.19,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [
+        "tofu ferme",
+        "pavés de saumon"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "courgettes": {
+      "rang_frequence_echantillon": 17,
+      "occurrences_echantillon_30": 3,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        16.5,
+        1.23,
+        1.8,
+        0.26
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 2.69,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "tofu ferme": {
+      "rang_frequence_echantillon": 18,
+      "occurrences_echantillon_30": 3,
+      "allergenes_certains": [
+        "soja"
+      ],
+      "al": [
+        "soja"
+      ],
+      "al_possibles": [
+        "gluten",
+        "sesame"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        148.0,
+        13.4,
+        2.87,
+        8.5
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 11,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [
+        "pois chiches"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "bœuf haché": {
+      "rang_frequence_echantillon": 19,
+      "occurrences_echantillon_30": 2,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten",
+        "soja",
+        "lait",
+        "celeri",
+        "moutarde",
+        "sulfites"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        209.0,
+        20.2,
+        0.47,
+        14.1
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 12,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [
+        "lentilles cuites",
+        "tofu ferme"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "lait": {
+      "rang_frequence_echantillon": 20,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [
+        "lait"
+      ],
+      "al": [
+        "lait"
+      ],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        65.1,
+        3.32,
+        4.85,
+        3.63
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 2.0,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [
+        "lait végétal qualifié par type"
+      ],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "germes de soja": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [
+        "soja"
+      ],
+      "al": [
+        "soja"
+      ],
+      "al_possibles": [
+        "gluten",
+        "lupin"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        30.0,
+        3.0,
+        5.0,
+        0.5
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 5,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "pignons de pin": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [
+        "fruits_a_coque"
+      ],
+      "al": [
+        "fruits_a_coque"
+      ],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "sesame"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        695.0,
+        13.7,
+        6.31,
+        65.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 63.9,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "lait végétal": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "soja",
+        "lait",
+        "fruits_a_coque",
+        "sesame",
+        "lupin"
+      ],
+      "al_inconnu": true,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        40.0,
+        1.0,
+        3.0,
+        2.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 1.8,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "sauce soja": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [
+        "gluten",
+        "soja"
+      ],
+      "al": [
+        "gluten",
+        "soja"
+      ],
+      "al_possibles": [
+        "oeufs",
+        "arachides",
+        "lait",
+        "fruits_a_coque",
+        "celeri",
+        "moutarde",
+        "sesame",
+        "sulfites"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        45.5,
+        7.08,
+        3.64,
+        0.1
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 14.85,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "sucre": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        399.2,
+        0.0,
+        99.8,
+        0.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 3.03,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "miel": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        329.0,
+        0.56,
+        81.7,
+        0.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 18.6,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "salade romaine": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        16.7,
+        1.24,
+        1.2,
+        0.3
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 4,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "sauce yaourt": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [
+        "lait"
+      ],
+      "al": [
+        "lait"
+      ],
+      "al_possibles": [
+        "gluten",
+        "oeufs",
+        "arachides",
+        "soja",
+        "fruits_a_coque",
+        "celeri",
+        "moutarde",
+        "sesame",
+        "sulfites"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        95.4,
+        2.7,
+        3.8,
+        7.2
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 6,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "aubergine": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        21.2,
+        1.12,
+        2.39,
+        0.14
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 4.6,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "ail": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 3,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        111.0,
+        5.31,
+        18.6,
+        0.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 12.9,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "herbes de Provence": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "celeri",
+        "moutarde",
+        "sesame"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        283.0,
+        11.5,
+        23.0,
+        7.2
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 52.83,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "sel": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 9,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 6.9,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "poivre": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 10,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "celeri",
+        "moutarde",
+        "sesame"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        330.0,
+        13.3,
+        39.5,
+        7.5
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 55.71,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "pois chiches": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten",
+        "lupin"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        122.0,
+        6.74,
+        15.0,
+        2.68
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 4.28,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "cumin": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "celeri",
+        "moutarde",
+        "sesame"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        427.0,
+        17.8,
+        33.7,
+        22.3
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 66.78,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "menthe": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        57.6,
+        3.52,
+        5.3,
+        0.84
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 85.58,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "champignons de Paris": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 2,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        28.0,
+        2.62,
+        3.15,
+        0.36
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 5.77,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "paprika": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "gluten",
+        "arachides",
+        "celeri",
+        "moutarde",
+        "sesame"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        319.0,
+        14.1,
+        19.1,
+        12.9
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 11.06,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "moutarde": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 2,
+      "allergenes_certains": [
+        "moutarde"
+      ],
+      "al": [
+        "moutarde"
+      ],
+      "al_possibles": [
+        "gluten",
+        "oeufs",
+        "arachides",
+        "soja",
+        "lait",
+        "fruits_a_coque",
+        "celeri",
+        "sesame",
+        "sulfites"
+      ],
+      "al_inconnu": false,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        152.0,
+        6.92,
+        4.33,
+        11.2
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 8.99,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "persil": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        43.0,
+        3.71,
+        3.48,
+        0.63
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 78.0,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    }
+  },
+  "aliments_pieges_tests": {
+    "germes de soja": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [
+        "soja"
+      ],
+      "al": [
+        "soja"
+      ],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        30.0,
+        3.0,
+        5.0,
+        0.5
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 5,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "pignons de pin": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [
+        "fruits_a_coque"
+      ],
+      "al": [
+        "fruits_a_coque"
+      ],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        695.0,
+        13.7,
+        6.31,
+        65.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 63.9,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "lait végétal": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [
+        "soja",
+        "fruits_a_coque",
+        "gluten"
+      ],
+      "al_inconnu": true,
+      "al_a_verifier": true,
+      "nutrition_100g": [
+        40.0,
+        1.0,
+        3.0,
+        2.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 1.8,
+      "prix_source": "r",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "sauce soja": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 1,
+      "allergenes_certains": [
+        "gluten",
+        "soja"
+      ],
+      "al": [
+        "gluten",
+        "soja"
+      ],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        45.5,
+        7.08,
+        3.64,
+        0.1
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 14.85,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "sucre": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        399.2,
+        0.0,
+        99.8,
+        0.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 3.03,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    },
+    "miel": {
+      "rang_frequence_echantillon": null,
+      "occurrences_echantillon_30": 0,
+      "allergenes_certains": [],
+      "al": [],
+      "al_possibles": [],
+      "al_inconnu": false,
+      "al_a_verifier": false,
+      "nutrition_100g": [
+        329.0,
+        0.56,
+        81.7,
+        0.0
+      ],
+      "nutrition_unite": "kcal, protéines g, glucides g, lipides g /100 g",
+      "prix_eur_kg": 18.6,
+      "prix_source": "v",
+      "substitutions_a_refiltrer": [],
+      "regle": "allergènes du plat = union ; jamais soustraction ; remplacement/retrait = recalcul depuis zéro"
+    }
+  },
+  "audit_allergenes_2026_12_17": "al_possibles alignés audit approfondi, aucun retrait"
+}

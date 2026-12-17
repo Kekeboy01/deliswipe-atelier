@@ -1,0 +1,33 @@
+titre,kcal,proteines,glucides,lipides,tags_sante,plus_proche,source_plus_proche,score_jaccard,statut_controle
+"Bol de chia au lait d’amande, mangue et pistaches",388,11,32,19,"sante_coeliaque,sante_sans_lactose,sante_grossesse","Porridge de quinoa au lait de coco, mangue et pistaches",catalogue03,0.33,aucun proche détecté
+"Menemen aux tomates, poivrons et œufs, pain complet",363,19,26,18,sante_grossesse,"Tomates farcies aux œufs, feta et herbes, pain complet",lots 13/14 petit-déjeuner locaux,0.44,aucun proche détecté
+"Shakshuka verte aux épinards, petits pois et feta",472,29,25,26,sante_grossesse,Crêpes de farine de pois chiches aux épinards et feta,dans ce lot,0.33,aucun proche détecté
+"Œufs cocotte aux épinards, crème légère et ciboulette, pain complet",339,20,18,19,sante_grossesse,Œufs brouillés sur pain complet,catalogue03,0.33,aucun proche détecté
+"Tartines au houmous, concombre, radis et graines de courge",421,16,36,22,sante_grossesse,"Bol de quinoa froid au skyr, concombre, menthe et graines de courge",lots 13/14 petit-déjeuner locaux,0.27,aucun proche détecté
+"Avoine cuite au four aux myrtilles, citron et amandes",526,20,62,20,sante_grossesse,"Pancakes à la ricotta, citron et myrtilles",catalogue03,0.25,aucun proche détecté
+"Polenta crémeuse au lait, champignons et parmesan",427,18,51,17,sante_grossesse,Polenta crémeuse aux champignons surgelés et fromage râpé,catalogue03,0.38,aucun proche détecté
+"Riz rond au lait de coco, cardamome et mangue",416,6,52,20,"sante_coeliaque,sante_sans_lactose,sante_grossesse","Poulet au curry et lait de coco, riz",catalogue03,0.38,aucun proche détecté
+"Galettes de lentilles corail, carottes et cumin, yaourt grec",386,22,35,15,"sante_diabete,sante_grossesse",Soupe de lentilles corail et carottes au cumin,catalogue03,0.5,proche - proposition à valider Claude
+Crêpes de farine de pois chiches aux épinards et feta,457,25,42,20,"sante_coeliaque,sante_diabete,sante_grossesse","Pois chiches, semoule et épinards",desire.json,0.43,aucun proche détecté
+"Smoothie épais au tofu soyeux, fraises, avoine et citron",225,9,30,5,"sante_sans_lactose,sante_grossesse","Smoothie épais au skyr, mangue, avoine et citron vert",lots 13/14 petit-déjeuner locaux,0.4,aucun proche détecté
+"Bol de quinoa au lait d’avoine, pommes, cannelle et noix",408,9,52,16,"sante_sans_lactose,sante_grossesse","Gaufres à la farine d’avoine, compote de pommes et cannelle",dans ce lot,0.3,aucun proche détecté
+"Œufs au plat sur patates douces rôties, avocat et graines de courge",585,20,41,37,"sante_coeliaque,sante_sans_lactose,sante_diabete,sante_grossesse","Hash de patates douces et haricots noirs, œufs au plat",catalogue03,0.36,aucun proche détecté
+"Tartines de ricotta aux fraises, menthe et pistaches",398,16,43,15,sante_grossesse,"Tartine de ricotta aux petits pois, menthe, citron et œuf mollet",lots 13/14 petit-déjeuner locaux,0.18,aucun proche détecté
+"Pain perdu salé au parmesan, tomates rôties et basilic",393,21,34,18,sante_grossesse,"Soupe d’aubergines rôties, tomates et basilic",catalogue03,0.33,aucun proche détecté
+"Gaufres à la farine d’avoine, compote de pommes et cannelle",455,17,65,12,sante_grossesse,"Parfait au skyr, compote de pommes, avoine toastée et cannelle",lots 13/14 petit-déjeuner locaux,0.44,aucun proche détecté
+"Crème de farine de riz à la vanille, poires et amandes",425,12,56,16,"sante_coeliaque,sante_grossesse","Poulet au vinaigre et à la crème, riz",catalogue03,0.25,aucun proche détecté
+"Bol de fromage blanc aux pêches, avoine et graines de lin",354,19,40,11,sante_grossesse,"Bol de fromage blanc, fruits et amandes",catalogue03,0.33,aucun proche détecté
+"Semoule fine au lait d’amande, abricots secs et cardamome",280,8,43,8,"sante_sans_lactose,sante_grossesse","Semoule fine au lait et skyr, orange et pistaches",lots 13/14 petit-déjeuner locaux,0.3,aucun proche détecté
+"Millet crémeux aux poires, lait, cannelle et noisettes",478,14,63,18,"sante_coeliaque,sante_grossesse","Bol de quinoa au lait d’avoine, pommes, cannelle et noix",dans ce lot,0.18,aucun proche détecté
+"Sardines sur pain complet, citron, persil et tomates",329,23,32,10,,"Sardines au four, tomates et pain grillé",catalogue03,0.38,aucun proche détecté
+"Halloumi grillé, tomates, concombre, menthe et pain complet",406,22,20,25,sante_grossesse,"Sardines au four, tomates et pain grillé",catalogue03,0.33,aucun proche détecté
+"Bol salé de lentilles cuites, œuf dur, avocat et graines de courge",504,24,20,33,"sante_coeliaque,sante_sans_lactose,sante_diabete,sante_grossesse","Bol de haricots blancs, thon, tomates et œuf dur",lots 13/14 petit-déjeuner locaux,0.23,aucun proche détecté
+"Porridge d’orge perlé au lait d’amande, pruneaux et cannelle",319,8,51,9,"sante_sans_lactose,sante_grossesse","Porridge d'orge perlé au lait, pomme râpée et skyr",lots 13/14 petit-déjeuner locaux,0.4,aucun proche détecté
+Crêpes de sarrasin à la compote de pommes et aux noisettes,531,17,67,21,sante_grossesse,Compote de pommes,catalogue03,0.4,aucun proche détecté
+"Bol de skyr aux oranges, grenade et quinoa soufflé",274,20,40,2,"sante_coeliaque,sante_grossesse","Bol de quinoa froid au skyr, concombre, menthe et graines de courge",lots 13/14 petit-déjeuner locaux,0.27,aucun proche détecté
+"Omelette aux champignons, épinards et mozzarella",376,26,20,21,sante_grossesse,Poêlée de poulet aux épinards et aux champignons,catalogue03,0.33,aucun proche détecté
+"Wrap aux œufs brouillés, avocat et feta",510,22,24,35,sante_grossesse,"Chilaquiles à la salsa verde, œufs, feta et avocat",catalogue03,0.38,aucun proche détecté
+"Galettes de pommes de terre et courgettes, saumon fumé et fromage blanc citronné",388,23,33,16,"sante_coeliaque,sante_diabete","Galettes de pommes de terre et carottes, fromage blanc à la ciboulette",catalogue03,0.45,proche - proposition à valider Claude
+"Bol de pétales de maïs nature, lait, banane et beurre de cacahuète",429,14,58,15,sante_grossesse,Banane et beurre de cacahuète,catalogue03,0.38,aucun proche détecté
+"Kedgeree de riz, thon, œufs durs et petits pois au curry doux",463,37,53,10,"sante_coeliaque,sante_sans_lactose,sante_grossesse",Salade de riz au thon et œufs durs,catalogue03,0.4,aucun proche détecté
+"Tartines de pain de mie au beurre de cacahuète, banane et graines de chia",428,13,44,20,sante_grossesse,Banane et beurre de cacahuète,catalogue03,0.38,aucun proche détecté
