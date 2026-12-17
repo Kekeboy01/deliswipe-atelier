@@ -1,0 +1,606 @@
+{
+  "version": "2026-12-17",
+  "description": "Exemples attendus grossesse : cuisson a coeur + tous aliments. Cas 'echantillon' = recettes reelles de recettes-app-corrige.json / recettes-entree.json ; cas 'exemple_construit' = plats types hors echantillon. Le programme et health.js doivent produire exactement ces verdicts.",
+  "contrat_sortie": "grossesse: {verdict, eligible_profil, hashtag_grossesse, avertissements[{type,aliment,texte}], raisons_refus[], a_qualifier[]}",
+  "cas": [
+    {
+      "id": "poulet-cesar",
+      "source": "echantillon n°0 + prototype recettes-entree",
+      "entree": {
+        "titre": "Wrap poulet César",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "tortillas",
+            "quantite_g": 160
+          },
+          {
+            "nom": "filets de poulet",
+            "quantite_g": 600
+          },
+          {
+            "nom": "salade romaine",
+            "quantite_g": 200
+          },
+          {
+            "nom": "sauce yaourt",
+            "quantite_g": 150
+          }
+        ],
+        "etapes": "Réchauffe les tortillas pour les assouplir. Prépare filets de poulet, salade romaine et sauce yaourt. Fais cuire ou réchauffe filets de poulet. Répartis la garniture au centre de la tortilla. Rabats les côtés, roule puis dore à la poêle. Coupe en deux et sers."
+      },
+      "attendu": {
+        "verdict": "accorde_avertissement",
+        "eligible_profil": true,
+        "hashtag_grossesse": true,
+        "avertissements": [
+          {
+            "type": "cuisson_a_coeur",
+            "aliment": "filets de poulet",
+            "texte": "Cuis le poulet à cœur : chair blanche partout, jus clair, aucune partie rosée."
+          },
+          {
+            "type": "hygiene",
+            "aliment": "salade romaine",
+            "texte": "Lave soigneusement la salade romaine avant de la servir."
+          },
+          {
+            "type": "hygiene",
+            "aliment": "sauce yaourt",
+            "texte": "Vérifie sur l'étiquette que la sauce yaourt est au lait pasteurisé."
+          }
+        ],
+        "raisons_refus": [],
+        "a_qualifier": [],
+        "note": "Était refusé avant la spec du 17/12 (cuisson à cœur non explicite). L'absence de phrase de cuisson ne refuse plus : l'app injecte l'avertissement."
+      }
+    },
+    {
+      "id": "tartare-boeuf",
+      "source": "exemple_construit",
+      "entree": {
+        "titre": "Tartare de bœuf",
+        "type": "plat",
+        "portions": 2,
+        "ingredients": [
+          {
+            "nom": "bœuf émincé",
+            "quantite_g": 300
+          },
+          {
+            "nom": "œufs",
+            "quantite_g": 60
+          },
+          {
+            "nom": "oignon",
+            "quantite_g": 40
+          }
+        ],
+        "etapes": "Hache le bœuf au couteau, assaisonne, forme les tartares et dépose un jaune d'œuf cru sur chacun. Sers aussitôt, sans cuisson."
+      },
+      "attendu": {
+        "verdict": "refuse",
+        "eligible_profil": false,
+        "hashtag_grossesse": false,
+        "avertissements": [],
+        "raisons_refus": [
+          {
+            "aliment": "bœuf émincé",
+            "statut": "interdit_strict",
+            "raison": "Viande crue par nature (tartare) : la cuisson à cœur dénaturerait le plat."
+          },
+          {
+            "aliment": "œufs",
+            "statut": "interdit_strict",
+            "raison": "Jaune d'œuf cru : œufs toujours bien cuits pendant la grossesse."
+          }
+        ],
+        "a_qualifier": [],
+        "note": "Aucun avertissement ne sauve un cru par nature, même si les étapes ajoutaient 'bien assaisonné' ou 'frais du jour'."
+      }
+    },
+    {
+      "id": "burrito-haricots-rouges",
+      "source": "echantillon + prototype recettes-entree",
+      "entree": {
+        "titre": "Burrito haricots rouges",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "tortillas",
+            "quantite_g": 160
+          },
+          {
+            "nom": "haricots rouges en boîte",
+            "quantite_g": 600
+          },
+          {
+            "nom": "riz",
+            "quantite_g": 200
+          },
+          {
+            "nom": "poivrons",
+            "quantite_g": 150
+          }
+        ],
+        "etapes": "Réchauffe les tortillas. Fais cuire ou réchauffe les haricots rouges, garnis, roule puis dore à la poêle."
+      },
+      "attendu": {
+        "verdict": "accorde_avertissement",
+        "eligible_profil": true,
+        "hashtag_grossesse": true,
+        "avertissements": [
+          {
+            "type": "hygiene",
+            "aliment": "poivrons",
+            "texte": "Lave soigneusement les poivrons avant de les préparer."
+          }
+        ],
+        "raisons_refus": [],
+        "a_qualifier": []
+      }
+    },
+    {
+      "id": "ratatouille-riz-pois-chiches",
+      "source": "echantillon + prototype recettes-entree",
+      "entree": {
+        "titre": "Ratatouille, riz et pois chiches",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "aubergine",
+            "quantite_g": 340
+          },
+          {
+            "nom": "courgettes",
+            "quantite_g": 500
+          },
+          {
+            "nom": "poivrons",
+            "quantite_g": 320
+          },
+          {
+            "nom": "tomates",
+            "quantite_g": 440
+          },
+          {
+            "nom": "riz",
+            "quantite_g": 280
+          },
+          {
+            "nom": "pois chiches",
+            "quantite_g": 600
+          }
+        ],
+        "etapes": "Coupe les légumes en dés, fais-les mijoter à feu doux. Fais cuire le riz. Réchauffe les pois chiches rincés 5 à 10 min. Sers."
+      },
+      "attendu": {
+        "verdict": "accorde",
+        "eligible_profil": true,
+        "hashtag_grossesse": true,
+        "avertissements": [],
+        "raisons_refus": [],
+        "a_qualifier": []
+      }
+    },
+    {
+      "id": "veloute-saumon",
+      "source": "echantillon + prototype recettes-entree",
+      "entree": {
+        "titre": "Velouté de carottes au cumin et saumon",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "carottes",
+            "quantite_g": 800
+          },
+          {
+            "nom": "pommes de terre",
+            "quantite_g": 300
+          },
+          {
+            "nom": "bouillon de légumes",
+            "quantite_g": 1000
+          },
+          {
+            "nom": "pain",
+            "quantite_g": 200
+          },
+          {
+            "nom": "pavés de saumon",
+            "quantite_g": 650
+          }
+        ],
+        "etapes": "Fais revenir l'oignon, ajoute les légumes et le bouillon, laisse cuire 25 minutes. Ajoute le saumon et laisse cuire. Sers avec le pain."
+      },
+      "attendu": {
+        "verdict": "accorde_avertissement",
+        "eligible_profil": true,
+        "hashtag_grossesse": true,
+        "avertissements": [
+          {
+            "type": "cuisson_a_coeur",
+            "aliment": "pavés de saumon",
+            "texte": "Cuis le poisson à cœur, chair opaque qui se détache, jamais cru ni fumé."
+          }
+        ],
+        "raisons_refus": [],
+        "a_qualifier": []
+      }
+    },
+    {
+      "id": "oeufs-durs",
+      "source": "echantillon (veloutés aux œufs durs)",
+      "entree": {
+        "titre": "Velouté de courgettes à la menthe et œufs durs",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "courgettes",
+            "quantite_g": 1000
+          },
+          {
+            "nom": "pommes de terre",
+            "quantite_g": 300
+          },
+          {
+            "nom": "crème légère",
+            "quantite_g": 100
+          },
+          {
+            "nom": "œufs",
+            "quantite_g": 480
+          }
+        ],
+        "etapes": "Laisse cuire les légumes 15 minutes, mixe. Fais cuire les œufs durs, écale-les et sers-les avec le velouté."
+      },
+      "attendu": {
+        "verdict": "accorde_avertissement",
+        "eligible_profil": true,
+        "hashtag_grossesse": true,
+        "avertissements": [
+          {
+            "type": "cuisson_a_coeur",
+            "aliment": "œufs",
+            "texte": "Cuis les œufs bien durs, jaune et blanc fermes, pas de jaune coulant."
+          },
+          {
+            "type": "hygiene",
+            "aliment": "crème légère",
+            "texte": "Vérifie sur l'étiquette que la crème légère est au lait pasteurisé."
+          }
+        ],
+        "raisons_refus": [],
+        "a_qualifier": [],
+        "note": "'Œufs durs' n'est pas un signal de refus."
+      }
+    },
+    {
+      "id": "wrap-thon-crudites",
+      "source": "echantillon",
+      "entree": {
+        "titre": "Wrap thon crudités",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "tortillas",
+            "quantite_g": 160
+          },
+          {
+            "nom": "thon en conserve",
+            "quantite_g": 400
+          },
+          {
+            "nom": "tomates",
+            "quantite_g": 200
+          },
+          {
+            "nom": "laitue",
+            "quantite_g": 150
+          }
+        ],
+        "etapes": "Réchauffe les tortillas, garnis de thon, tomates et laitue, roule et sers."
+      },
+      "attendu": {
+        "verdict": "accorde_avertissement",
+        "eligible_profil": true,
+        "hashtag_grossesse": false,
+        "avertissements": [
+          {
+            "type": "limiter",
+            "aliment": "thon en conserve",
+            "texte": "Thon : poisson à limiter pendant la grossesse (polluants). Pas tous les jours, varie les poissons."
+          },
+          {
+            "type": "hygiene",
+            "aliment": "laitue",
+            "texte": "Lave soigneusement la laitue avant de la servir."
+          }
+        ],
+        "raisons_refus": [],
+        "a_qualifier": [],
+        "note": "Limiter : proposable avec avertissement, hashtag non émis (décision à confirmer, spec §10.1). 'Crudités' n'est pas un refus."
+      }
+    },
+    {
+      "id": "wrap-tofu-croquant",
+      "source": "echantillon",
+      "entree": {
+        "titre": "Wrap tofu croquant",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "tortillas",
+            "quantite_g": 160
+          },
+          {
+            "nom": "tofu ferme",
+            "quantite_g": 600
+          },
+          {
+            "nom": "carottes",
+            "quantite_g": 200
+          },
+          {
+            "nom": "concombre",
+            "quantite_g": 150
+          }
+        ],
+        "etapes": "Fais cuire ou réchauffe le tofu ferme, garnis les tortillas, roule et dore à la poêle."
+      },
+      "attendu": {
+        "verdict": "refuse",
+        "eligible_profil": false,
+        "hashtag_grossesse": false,
+        "avertissements": [],
+        "raisons_refus": [
+          {
+            "aliment": "tofu ferme",
+            "statut": "interdit_strict",
+            "raison": "Aliments à base de soja : à éviter pendant la grossesse (template actuel) ; la sauce soja reste possible de temps en temps."
+          }
+        ],
+        "a_qualifier": [],
+        "note": "Maintien à valider par Jérémy (spec §10.2). La cuisson du tofu ne change pas le statut."
+      }
+    },
+    {
+      "id": "sauce-vin-blanc",
+      "source": "exemple_construit",
+      "entree": {
+        "titre": "Poulet sauce au vin blanc",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "filets de poulet",
+            "quantite_g": 600
+          },
+          {
+            "nom": "vin blanc",
+            "quantite_g": 200
+          },
+          {
+            "nom": "crème légère",
+            "quantite_g": 150
+          }
+        ],
+        "etapes": "Fais cuire le poulet à cœur, déglace au vin blanc, laisse réduire longuement, ajoute la crème et sers."
+      },
+      "attendu": {
+        "verdict": "refuse",
+        "eligible_profil": false,
+        "hashtag_grossesse": false,
+        "avertissements": [],
+        "raisons_refus": [
+          {
+            "aliment": "vin blanc",
+            "statut": "interdit_strict",
+            "raison": "Pas d'alcool pendant la grossesse, même dans un plat cuisiné : il en reste après cuisson."
+          }
+        ],
+        "a_qualifier": [],
+        "note": "La cuisson à cœur du poulet et la réduction longue ne sauvent pas l'alcool."
+      }
+    },
+    {
+      "id": "saumon-fume",
+      "source": "exemple_construit",
+      "entree": {
+        "titre": "Toast saumon fumé avocat",
+        "type": "plat",
+        "portions": 2,
+        "ingredients": [
+          {
+            "nom": "pain",
+            "quantite_g": 120
+          },
+          {
+            "nom": "saumon fumé",
+            "quantite_g": 150
+          },
+          {
+            "nom": "avocat",
+            "quantite_g": 200
+          }
+        ],
+        "etapes": "Toaste le pain, dépose l'avocat écrasé et les tranches de saumon fumé. Sers aussitôt."
+      },
+      "attendu": {
+        "verdict": "refuse",
+        "eligible_profil": false,
+        "hashtag_grossesse": false,
+        "avertissements": [],
+        "raisons_refus": [
+          {
+            "aliment": "saumon fumé",
+            "statut": "interdit_strict",
+            "raison": "Poisson fumé ou mariné : à éviter, la congélation ne supprime pas la listéria."
+          }
+        ],
+        "a_qualifier": []
+      }
+    },
+    {
+      "id": "charcuterie-crue",
+      "source": "exemple_construit",
+      "entree": {
+        "titre": "Pizza jambon cru chorizo",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "pâte à pizza",
+            "quantite_g": 400
+          },
+          {
+            "nom": "jambon cru",
+            "quantite_g": 150
+          },
+          {
+            "nom": "chorizo",
+            "quantite_g": 100
+          }
+        ],
+        "etapes": "Garnis la pâte, enfourne jusqu'à ce que la pâte soit dorée. Sers."
+      },
+      "attendu": {
+        "verdict": "refuse",
+        "eligible_profil": false,
+        "hashtag_grossesse": false,
+        "avertissements": [],
+        "raisons_refus": [
+          {
+            "aliment": "jambon cru",
+            "statut": "interdit_strict",
+            "raison": "Charcuterie crue ou sèche : à éviter pendant la grossesse."
+          },
+          {
+            "aliment": "chorizo",
+            "statut": "interdit_strict",
+            "raison": "Charcuterie crue ou sèche : à éviter pendant la grossesse."
+          }
+        ],
+        "a_qualifier": [],
+        "note": "Le passage au four ne requalifie pas la charcuterie crue dans cette grille ; assouplissement seulement sur source officielle et décision Jérémy."
+      }
+    },
+    {
+      "id": "fromage-rape-industriel",
+      "source": "exemple_construit",
+      "entree": {
+        "titre": "Gratin de pâtes au gruyère râpé",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "pâtes",
+            "quantite_g": 400
+          },
+          {
+            "nom": "gruyère râpé",
+            "quantite_g": 150
+          },
+          {
+            "nom": "crème légère",
+            "quantite_g": 200
+          }
+        ],
+        "etapes": "Mélange les pâtes cuites, la crème et le gruyère râpé en sachet, gratine au four."
+      },
+      "attendu": {
+        "verdict": "refuse",
+        "eligible_profil": false,
+        "hashtag_grossesse": false,
+        "avertissements": [],
+        "raisons_refus": [
+          {
+            "aliment": "gruyère râpé",
+            "statut": "interdit_strict",
+            "raison": "Fromage râpé industriel en sachet : à éviter ; râpe toi-même un fromage à pâte pressée cuite (comté, emmental, gruyère)."
+          }
+        ],
+        "a_qualifier": [],
+        "note": "Le même gratin avec un bloc de gruyère râpé soi-même, croûte enlevée, serait accordé avec avertissement hygiène."
+      }
+    },
+    {
+      "id": "mayonnaise-maison-oeuf-cru",
+      "source": "exemple_construit",
+      "entree": {
+        "titre": "Salade de pommes de terre, mayonnaise maison",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "pommes de terre",
+            "quantite_g": 800
+          },
+          {
+            "nom": "œufs",
+            "quantite_g": 60
+          },
+          {
+            "nom": "huile de tournesol",
+            "quantite_g": 200
+          }
+        ],
+        "etapes": "Monte la mayonnaise au jaune d'œuf cru, mélange aux pommes de terre cuites refroidies. Sers froid."
+      },
+      "attendu": {
+        "verdict": "refuse",
+        "eligible_profil": false,
+        "hashtag_grossesse": false,
+        "avertissements": [],
+        "raisons_refus": [
+          {
+            "aliment": "œufs",
+            "statut": "interdit_strict",
+            "raison": "Mayonnaise maison à l'œuf cru : œufs toujours bien cuits pendant la grossesse."
+          }
+        ],
+        "a_qualifier": [],
+        "note": "Mayonnaise industrielle pasteurisée qualifiée en table : accordée avec avertissement étiquette (à valider, spec §10.4). 'Mayonnaise' sans précision : inconnu refusé."
+      }
+    },
+    {
+      "id": "inconnu-generique",
+      "source": "exemple_construit",
+      "entree": {
+        "titre": "Soupe de légumes au lait végétal",
+        "type": "plat",
+        "portions": 4,
+        "ingredients": [
+          {
+            "nom": "légumes",
+            "quantite_g": 800
+          },
+          {
+            "nom": "lait végétal",
+            "quantite_g": 400
+          }
+        ],
+        "etapes": "Fais cuire les légumes, mixe avec le lait végétal. Sers chaud."
+      },
+      "attendu": {
+        "verdict": "inconnu_refuse",
+        "eligible_profil": false,
+        "hashtag_grossesse": false,
+        "avertissements": [],
+        "raisons_refus": [],
+        "a_qualifier": [
+          "légumes (placeholder, composition non listée)",
+          "lait végétal (type non qualifié : soja, avoine, amande…)"
+        ],
+        "note": "Fail-closed : inconnu = pas de hashtag, exclu du pool, raison affichable. Même règle pour tout ingrédient absent de la table."
+      }
+    }
+  ]
+}
