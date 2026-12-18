@@ -1,0 +1,66 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeliSwipe — Aperçu fiche & fêtes</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#fff7ed;color:#292524}
+header{position:sticky;top:0;background:#fffdf9;border-bottom:1px solid #fed7aa;padding:12px 16px;z-index:5}
+.logo{font-weight:900;font-size:22px;color:#c2410c}.sub{font-size:13px;color:#78716c}
+main{max-width:480px;margin:auto;padding:14px 14px 110px}section{display:none}section.on{display:block}
+.card{background:white;border:1px solid #ffedd5;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 24px #0001}
+.hero{height:210px;border-radius:18px;background:linear-gradient(135deg,#f97316,#facc15);display:grid;place-items:center;color:white;font-size:64px}
+.badge{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:5px 10px;font-weight:700;font-size:13px}
+.warn{background:#fffbeb;border:1px solid #f59e0b;border-radius:14px;padding:10px}.conseil{background:#fff7ed;border-left:5px solid #f97316;border-radius:12px;padding:12px}
+button{border:0;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;background:#ffedd5;color:#9a3412}
+.primary{background:#ea580c;color:white;width:100%;font-size:17px}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:white;border-top:1px solid #fed7aa;display:flex;padding:8px 10px 14px;z-index:6}
+nav button{flex:1;background:transparent}.toque{background:#ea580c!important;color:white;border-radius:50%;height:58px;flex:0 0 58px!important;font-size:24px}
+.daily{position:fixed;right:max(14px,calc(50% - 226px));bottom:92px;background:#292524;color:white;border-radius:999px;padding:10px 14px;font-weight:800;box-shadow:0 8px 20px #0003}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{padding:12px}.mini .pic{height:82px;border-radius:14px;background:linear-gradient(135deg,#fdba74,#fde68a);display:grid;place-items:center;font-size:34px}
+li{margin:9px 0}.muted{color:#78716c;font-size:14px}.heart{float:right;font-size:28px;background:transparent;padding:0}
+</style></head><body>
+<header><div class="logo">DeliSwipe · aperçu</div><div class="sub">Fiche allégée · conseils intégrés · repas de fête tournant</div></header>
+<main>
+<section id="swipe" class="on"><h1>Tu gardes ou tu passes ?</h1>
+<div class="card"><div class="hero">🍗</div><p><span class="badge" id="badge">Version allégée</span></p>
+<h2>Poulet citron, courgettes & riz</h2><p class="muted">25 min · facile · <span id="kcal">520 kcal</span> · 3,40 € / pers.</p>
+<label><input type="checkbox" id="light" checked onchange="setLight()"> Version allégée <span class="muted">(choisie ici, au swipe)</span></label>
+<p class="row"><button onclick="alert('Passé')">✕ Passer</button><button class="primary" onclick="show('fiche')">♥ Garder</button></p></div></section>
+
+<section id="fiche"><button onclick="show('swipe')">← Swipe</button>
+<div class="card"><div class="hero">🍗</div><button class="heart" onclick="this.textContent=this.textContent=='♡'?'♥':'♡'">♡</button>
+<h1>Poulet citron, courgettes & riz</h1><p class="muted">25 min · facile · <span id="kcal2">520 kcal</span> · 3,40 € / pers.</p>
+<p class="warn"><b>⚠ Possiblement présent :</b> céleri, moutarde. <b>Possible présence (traces) :</b> sésame.<br>Vérifie toujours les étiquettes : DeliSwipe fait attention mais n’est pas infaillible.</p>
+<p class="conseil"><b>Conseil de Daily</b><br>Zeste le citron avant de le presser : tout le parfum, sans acidité en trop.</p>
+<h2>Ingrédients · <button onclick="portion(-1)">−</button> <span id="pers">4</span> pers. <button onclick="portion(1)">+</button></h2>
+<ul id="ings"></ul>
+<p class="row"><button>Programmer</button><button>Partager</button></p>
+<button class="primary">Cuisiner maintenant</button></div></section>
+
+<section id="fete"><h1>Pour tes fêtes 🎄</h1><p class="muted">Selon ton profil : allergies, régime, budget, temps et convives. Deux idées par service, différentes à chaque ouverture.</p>
+<button class="primary" onclick="rotate()">↻ Voir d’autres idées</button><div id="fest"></div></section>
+
+<section id="menu"><h1>Mon repas de fête</h1><div id="menuBox"></div>
+<button class="primary" onclick="alert('Courses du menu : liste par rayon (aperçu)')">Courses du menu</button>
+<p class="row"><button>Programmer</button><button>Partager</button></p></section>
+</main>
+<div class="daily">Daily · je t’aide ?</div>
+<nav><button onclick="show('swipe')">Swipe</button><button onclick="show('fete')">Fête</button>
+<button class="toque" title="Daily" onclick="show('fiche')">♨</button>
+<button onclick="show('menu')">Menu fête</button><button onclick="show('fiche')">Recette</button></nav>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id));scrollTo(0,0)}
+function setLight(){let on=$('light').checked;$('badge').style.display=on?'':'none';$('kcal').textContent=$('kcal2').textContent=on?'520 kcal':'640 kcal';renderIngs()}
+let pers=4;function portion(d){pers=Math.max(1,Math.min(12,pers+d));$('pers').textContent=pers;renderIngs()}
+function renderIngs(){let light=$('light').checked;let base=[['Poulet',600],['Riz',280],['Courgettes',500],[light?'Yaourt nature':'Crème légère',150],['Citron',1]];
+$('ings').innerHTML=base.map(x=>`<li>${x[0]} — ${x[1]==1?Math.ceil(pers/4):Math.round(x[1]*pers/4)}${x[1]==1?'':' g'} <button title="Remplacer ou retirer">⇄</button></li>`).join('')}
+const pool={Entrées:[['Velouté de potimarron','🥣'],['Saumon fumé, blinis','🐟'],['Œuf parfait, champignons','🍄'],['Betterave, chèvre, noix','🥗']],
+Plats:[['Dinde aux marrons','🦃'],['Bœuf mijoté aux légumes','🥩'],['Cabillaud, beurre citron','🐠'],['Curry de légumes de fête','🍛']],
+Desserts:[['Bûche chocolat légère','🍫'],['Poires pochées aux épices','🍐'],['Panna cotta fruits rouges','🍓'],['Tiramisu café','☕']]};
+let offset=0,retained={};
+function rotate(){offset=(offset+1)%2;renderFest()}
+function renderFest(){$('fest').innerHTML=Object.entries(pool).map(([svc,items])=>{
+let two=[items[offset],items[offset+2]];
+return `<h2>${svc}</h2><div class="grid">${two.map(([name,icon])=>`<div class="card mini"><div class="pic">${icon}</div><h3>${name}</h3><p class="muted">Selon ton profil</p><button onclick="retain('${svc}','${name.replace(/'/g,"\\'")}')">${retained[svc]==name?'✓ Retenu':'Retenir'}</button></div>`).join('')}</div>`}).join('');renderMenu()}
+function retain(svc,name){retained[svc]=retained[svc]==name?null:name;renderFest()}
+function renderMenu(){$('menuBox').innerHTML=['Entrées','Plats','Desserts'].map(s=>`<div class="card"><b>${s.slice(0,-1)}</b><p>${retained[s]||'À choisir — Daily te propose deux idées dans l’onglet Fête.'}</p></div>`).join('')}
+renderIngs();renderFest();
+</script></body></html>
