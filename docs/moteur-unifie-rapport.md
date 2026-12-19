@@ -66,13 +66,37 @@ C'est une mesure d'invariants sur cas synthétiques, **pas** une précision
 utilisateur. Le gain réel de découverte reste celui, modeste et incertain,
 de la simulation indépendante PR #11 (+2,4 %, IC95 [-0,3 % ; +5,5 %]).
 
+## Audit complémentaire et corrections
+
+La revue de code a identifié puis corrigé plusieurs écarts entre les règles
+annoncées et l'implémentation :
+
+- Les prédictions de plusieurs membres sont désormais conservées comme
+  observations séparées. Une probabilité élevée d'un membre ne peut plus
+  être combinée à la preuve directe d'un autre pour fabriquer une décision
+  automatique.
+- Les profils mal formés et les probabilités/incertitudes hors plage sont
+  rejetés en fail-closed ; ils ne sont plus silencieusement convertis en
+  valeurs par défaut.
+- Un aliment aimé ne court-circuite plus une prédiction qui exige une
+  confirmation.
+- Le budget strict est appliqué aussi aux ajouts de complétude : prix et
+  budget doivent être numériques, finis, non négatifs et le prix doit
+  rester sous le plafond.
+- Le feedback distingue maintenant swipe positif et négatif.
+- L'audit signale explicitement les décisions en attente ou non éligibles
+  au lieu de renvoyer une liste d'erreurs vide.
+
 ## Tests
 
-`tools/test_moteur_unifie.py` : 13 tests — sécurité avant texture/goût,
-aimé ≠ passe-droit allergie, prédiction incertaine/prouvée/sans preuve,
-union foyer et conflit de goût, hors-deck boisson, complétude sûre,
-budget strict prix inconnu, union allergènes + étiquette, feedback
-composite, entrées invalides fail-closed, invariants de simulation.
+`tools/test_moteur_unifie.py` : 19 tests, dont six nouveaux tests de
+non-régression sur la fusion des preuves, les aliments aimés, le budget
+des ajouts, la polarité du feedback, l'audit des confirmations et les
+profils mal formés.
+
+Le workflow `.github/workflows/test-moteur-unifie.yml` exécute les tests
+du moteur unifié et les tests des garde-fous de texture sur chaque push
+de cette branche et sur les PR vers `main` touchant ces composants.
 
 ## Limites et avant branchement
 
