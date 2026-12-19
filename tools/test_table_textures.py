@@ -44,8 +44,31 @@ class TestFailClosed(unittest.TestCase):
                      _aliment("c2", "Surimi", allergenes={"poisson": "possible"}),
                      _aliment("c3", "Pané usine", allergenes={"arachide": "traces"}),
                      _aliment("c4", "Douteux", allergenes=None),
-                     _aliment("c5", "Poulet", allergenes={})]
+                     _aliment("c5", "Poulet", allergenes={"poisson": "absent", "arachide": "aucun"})]
         self.assertEqual([c["id"] for c in filtrer_candidats_securite(candidats, profil)], ["c5"])
+
+    def test_allergene_exclu_absent_de_la_fiche_bloque(self):
+        profil = {"allergenes_exclus": ["sésame"]}
+        candidat = _aliment("x", "Produit incomplet", allergenes={"arachide": "absent"})
+        self.assertEqual(filtrer_candidats_securite([candidat], profil), [])
+
+    def test_allergene_exclu_normalise_et_statut_inconnu_bloque(self):
+        profil = {"allergenes_exclus": ["sésame"]}
+        traces = _aliment("x", "Produit", allergenes={"sesame": "traces"})
+        inconnu = _aliment("y", "Produit", allergenes={"sésame": "à vérifier"})
+        self.assertEqual(filtrer_candidats_securite([traces, inconnu], profil), [])
+
+    def test_vecteur_texture_malforme_refuse(self):
+        source = _aliment("s", "Source", vecteur=[0.5] * 11)
+        candidat = _aliment("c", "Candidat")
+        with self.assertRaisesRegex(ValueError, "12 valeurs"):
+            calculer_similarite(source, candidat)
+
+    def test_vecteur_texture_hors_bornes_refuse(self):
+        source = _aliment("s", "Source", vecteur=[1.2] + [0.5] * 11)
+        candidat = _aliment("c", "Candidat")
+        with self.assertRaisesRegex(ValueError, "compris entre 0 et 1"):
+            calculer_similarite(source, candidat)
     def test_grossesse_regime(self):
         profil = {"regimes": ["vegetarien"], "grossesse": True}
         candidats = [_aliment("s", "Saumon fumé", regimes=["omnivore"], grossesse_ok=False),
@@ -77,6 +100,11 @@ class TestSeuilsExclusions(unittest.TestCase):
         for fav in ("endive", "haricots rouges"):
             d = evaluer_substitution(fav, "poireaux", {"aliments_aimes": [fav]})
             self.assertEqual(d["statut"], "conserve_original", fav)
+
+    def test_favori_reconnu_par_nom_meme_si_id_present(self):
+        source = _aliment("ingredient-42", "Endive")
+        d = evaluer_substitution(source, "poireaux", {"aliments_aimes": ["endive"]})
+        self.assertEqual(d["statut"], "conserve_original")
     def test_confirmation_zone(self):
         src = _aliment("s", "Dinde", forme="tranche", vecteur=[0.6]*12)
         cand = _aliment("c", "Tempeh", forme="cube", vecteur=[0.35]*12, allergenes={})
