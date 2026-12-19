@@ -1,0 +1,32 @@
+name: Vérifier le prototype textures
+
+on:
+  push:
+    branches:
+      - muse/textures-substitutions
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "data/table-textures-448.*"
+      - "tools/*texture*.py"
+      - "tools/sync_table_textures_csv.py"
+      - ".github/workflows/test-textures.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier la table JSON/CSV
+        run: python tools/generer_table_textures.py --check
+      - name: Vérifier la synchronisation CSV
+        run: python tools/sync_table_textures_csv.py --check
+      - name: Exécuter les tests de sécurité et de similarité
+        run: python tools/test_table_textures.py
