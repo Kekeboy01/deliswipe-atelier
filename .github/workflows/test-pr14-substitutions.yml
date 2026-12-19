@@ -13,6 +13,7 @@ on:
       - "tools/test_audit_profils_ingredients.py"
       - "tools/test_jeu_essai_substitutions.py"
       - "tools/test_pr14_substitution_regression.py"
+      - "tools/rapport_relecture_confirmations.py"
       - ".github/workflows/test-pr14-substitutions.yml"
   push:
     branches:
@@ -39,3 +40,5 @@ jobs:
         run: python tools/test_jeu_essai_substitutions.py
       - name: Tester le moteur réel et les garde-fous
         run: python tools/test_pr14_substitution_regression.py
+      - name: Produire le rapport des mauvais candidats en confirmation
+        run: python tools/rapport_relecture_confirmations.py
