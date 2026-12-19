@@ -81,6 +81,12 @@ class TestFailClosed(unittest.TestCase):
         self.assertEqual(r["allergenes"], {"gluten": "certain", "soja": "possible", "sesame": "traces"})
         self.assertTrue(r["verifier_etiquette"]); self.assertIn("vérifier l'étiquette", r["mention"])
 
+    def test_statut_allergene_inconnu_declenche_verification(self):
+        r = recalculer_union_allergenes({}, {"allergenes": {"sésame": "à confirmer"}})
+        self.assertEqual(r["allergenes"], {"sesame": "inconnu"})
+        self.assertTrue(r["verifier_etiquette"])
+        self.assertIn("vérifier l'étiquette", r["mention"])
+
 class TestSeuilsExclusions(unittest.TestCase):
     def test_cas_reels_table(self):
         self.assertGreaterEqual(score("thon", "poulet émincé"), 0.70)
