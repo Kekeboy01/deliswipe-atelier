@@ -1,6 +1,6 @@
 {
  "version": "jeu-essai-substitutions-2026-12-19",
- "methode": "100 ingrédients les plus fréquents dans les lots de recettes locaux (proxy, variantes dédupliquées, sel/eau exclus car non substituables en texture), complétés par endive, haricots rouges, filets de poulet, bœuf haché, crème fraîche, champignons (cas de référence). Bons/mauvais jugés culinairement par groupe, score_actuel = moteur texture PR #12/#13, recalculé le 19 déc. 2026 après audit profils (18 profils corrigés, gate audit_profils_ingredients.py à 0 erreur). ecart_connu=true signale un désaccord jugement/score à corriger dans la table, pas un verdict à accepter.",
+ "methode": "100 ingrédients les plus fréquents dans les lots de recettes locaux (proxy, variantes dédupliquées, sel/eau exclus car non substituables en texture), complétés par endive, haricots rouges, filets de poulet, bœuf haché, crème fraîche, champignons (cas de référence). Bons/mauvais jugés culinairement par groupe, score_actuel = moteur texture PR #12/#13, recalculé le 19 déc. 2026 après audit profils (18 profils corrigés, gate audit_profils_ingredients.py à 0 erreur). ecart_connu=true signale un désaccord jugement/score à corriger dans la table, pas un verdict à accepter. Relecture culinaire 19 déc. 2026 : entrées sucre/farine/cacao/levure réétiquetées par fonction (les anciennes paires poudre/poudre jugées bonnes sont désormais mauvaises et refusées par le garde-fou), à valider par Jérémy et le chef.",
  "seuils": {
   "accepte": 0.7,
   "confirmation": 0.55
@@ -120,47 +120,47 @@
    "frequence_proxy_lots": 1651,
    "bons": [
     {
-     "remplacant": "farine",
+     "remplacant": "sucre roux",
      "score_actuel": 1.0,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     },
     {
-     "remplacant": "cacao",
+     "remplacant": "sucre glace",
      "score_actuel": 1.0,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     },
     {
-     "remplacant": "levure chimique",
+     "remplacant": "sucre vanillé",
      "score_actuel": 1.0,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     }
    ],
    "mauvais": [
     {
-     "remplacant": "chapelure",
-     "score_actuel": 0.159,
+     "remplacant": "farine",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     },
     {
-     "remplacant": "flocons d’avoine",
-     "score_actuel": 0.159,
+     "remplacant": "levure chimique",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     },
     {
-     "remplacant": "semoule",
-     "score_actuel": 0.26,
+     "remplacant": "sel",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     }
    ]
@@ -961,47 +961,47 @@
    "frequence_proxy_lots": 687,
    "bons": [
     {
-     "remplacant": "sucre",
+     "remplacant": "farine de riz",
      "score_actuel": 1.0,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     },
     {
-     "remplacant": "cacao",
+     "remplacant": "farine de sarrasin",
      "score_actuel": 1.0,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     },
     {
-     "remplacant": "levure chimique",
+     "remplacant": "farine de pois chiches",
      "score_actuel": 1.0,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     }
    ],
    "mauvais": [
     {
-     "remplacant": "chapelure",
-     "score_actuel": 0.159,
+     "remplacant": "sucre",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     },
     {
-     "remplacant": "flocons d’avoine",
-     "score_actuel": 0.159,
+     "remplacant": "levure chimique",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     },
     {
-     "remplacant": "semoule",
-     "score_actuel": 0.26,
+     "remplacant": "sel",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     }
    ]
@@ -1332,47 +1332,47 @@
    "frequence_proxy_lots": 540,
    "bons": [
     {
-     "remplacant": "sucre",
+     "remplacant": "matcha",
      "score_actuel": 1.0,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     },
     {
-     "remplacant": "farine",
+     "remplacant": "poudre de noisettes",
      "score_actuel": 1.0,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     },
     {
-     "remplacant": "levure chimique",
-     "score_actuel": 1.0,
+     "remplacant": "cannelle",
+     "score_actuel": 0.707,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     }
    ],
    "mauvais": [
     {
-     "remplacant": "chapelure",
-     "score_actuel": 0.159,
+     "remplacant": "sucre",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     },
     {
-     "remplacant": "flocons d’avoine",
-     "score_actuel": 0.159,
+     "remplacant": "farine",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     },
     {
-     "remplacant": "semoule",
-     "score_actuel": 0.26,
+     "remplacant": "levure chimique",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     }
    ]
@@ -4551,47 +4551,33 @@
    "frequence_proxy_lots": 127,
    "bons": [
     {
-     "remplacant": "sucre",
+     "remplacant": "levure de boulanger",
      "score_actuel": 1.0,
      "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
-     "ecart_connu": false
-    },
-    {
-     "remplacant": "farine",
-     "score_actuel": 1.0,
-     "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
-     "ecart_connu": false
-    },
-    {
-     "remplacant": "cacao",
-     "score_actuel": 1.0,
-     "verdict_attendu": "bon",
-     "raison": "même groupe culinaire et texture proche (farine_poudre), le plat garde son rôle et sa mâche",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
      "ecart_connu": false
     }
    ],
    "mauvais": [
     {
-     "remplacant": "chapelure",
-     "score_actuel": 0.159,
+     "remplacant": "sucre",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     },
     {
-     "remplacant": "flocons d’avoine",
-     "score_actuel": 0.159,
+     "remplacant": "farine",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     },
     {
-     "remplacant": "semoule",
-     "score_actuel": 0.26,
+     "remplacant": "cacao",
+     "score_actuel": 1.0,
      "verdict_attendu": "mauvais",
-     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
      "ecart_connu": false
     }
    ]

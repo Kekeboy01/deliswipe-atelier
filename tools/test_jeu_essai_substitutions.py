@@ -29,32 +29,44 @@ class TestJeuEssai(unittest.TestCase):
         self.assertEqual(len(e), 100)
         self.assertEqual(len({x["ingredient"] for x in e}), 100)
         for x in e:
-            self.assertTrue(2 <= len(x["bons"]) <= 3, x["ingredient"])
+            self.assertTrue(1 <= len(x["bons"]) <= 3, x["ingredient"])  # levure : 1 seul bon réel
             self.assertTrue(2 <= len(x["mauvais"]) <= 3, x["ingredient"])
             for y in x["bons"] + x["mauvais"]:
                 self.assertTrue(y["raison"].strip())
                 self.assertNotEqual(y["remplacant"], x["ingredient"])
 
     def test_aucun_mauvais_accepte(self):
-        # Un mauvais remplaçant ne doit jamais être accepté automatiquement (>=0,70),
-        # sauf écart connu explicitement documenté.
+        # Décision moteur : un mauvais ne doit jamais être auto-accepté,
+        # même si son score texture brut est >= 0,70 (farine/sucre = 1,00,
+        # refusé par le garde-fou culinaire).
+        if st is None or not getattr(st, "TABLE_DISPONIBLE", False):
+            self.skipTest("table textures absente")
         for x in self.jeu["entrees"]:
             for y in x["mauvais"]:
-                if not y["ecart_connu"]:
-                    self.assertLess(y["score_actuel"], 0.70, f"{x['ingredient']}->{y['remplacant']}")
+                d = st.evaluer_substitution(x["ingredient"], y["remplacant"])
+                self.assertNotEqual(d["statut"], "accepte", f"{x['ingredient']}->{y['remplacant']}")
 
     def test_bons_au_moins_confirmation_sauf_ecart_connu(self):
+        if st is None or not getattr(st, "TABLE_DISPONIBLE", False):
+            self.skipTest("table textures absente")
         for x in self.jeu["entrees"]:
             for y in x["bons"]:
-                if not y["ecart_connu"]:
-                    self.assertGreaterEqual(y["score_actuel"], 0.55, f"{x['ingredient']}->{y['remplacant']}")
+                d = st.evaluer_substitution(x["ingredient"], y["remplacant"])
+                self.assertIn(d["statut"], {"accepte", "confirmation_requise"},
+                              f"{x['ingredient']}->{y['remplacant']}")
 
     def test_ecarts_connus_bornes(self):
-        # État 2026-12-19 après audit profils : 6 écarts bons, 0 mauvais.
-        # Ce test échoue si la table régresse ; objectif < 5 avant branchement.
-        eb = sum(y["ecart_connu"] for x in self.jeu["entrees"] for y in x["bons"])
-        em = sum(y["ecart_connu"] for x in self.jeu["entrees"] for y in x["mauvais"])
-        self.assertLessEqual(eb, 6)
+        # État 2026-12-19 après garde-fou culinaire : décision moteur
+        # (fonction/saveur), plus seulement score brut. Écarts bons 0 (< 5),
+        # mauvais auto-acceptés 0.
+        if st is None or not getattr(st, "TABLE_DISPONIBLE", False):
+            self.skipTest("table textures absente")
+        eb = sum(st.evaluer_substitution(x["ingredient"], y["remplacant"])["statut"] == "refuse"
+                 for x in self.jeu["entrees"] for y in x["bons"])
+        em = sum(st.evaluer_substitution(x["ingredient"], y["remplacant"])["statut"] == "accepte"
+                 for x in self.jeu["entrees"] for y in x["mauvais"])
+        self.assertLess(eb, 5)
+        self.assertEqual(eb, 0)
         self.assertEqual(em, 0)
 
     def test_40_aliments_preparation(self):

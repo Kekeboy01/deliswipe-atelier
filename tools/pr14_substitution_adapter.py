@@ -138,6 +138,8 @@ def evaluate_benchmark():
     score_drift = 0
     bon_sous_confirmation = 0
     mauvais_acceptes = 0
+    mauvais_confirmation = 0
+    bons_acceptes = 0
     for source, item in bons + mauvais:
         candidat = item["remplacant"]
         score_calcule = st.score(normalize_ingredient_key(source), normalize_ingredient_key(candidat))
@@ -146,14 +148,20 @@ def evaluate_benchmark():
         decision = st.evaluer_substitution(
             normalize_ingredient_key(source), normalize_ingredient_key(candidat), {}
         )
-        if (source, item) in bons and (decision.get("score") is None or decision["score"] < st.SEUIL_CONFIRMATION):
+        if (source, item) in bons and decision.get("statut") == "refuse":
             bon_sous_confirmation += 1
+        if (source, item) in bons and decision.get("statut") == "accepte":
+            bons_acceptes += 1
         if (source, item) in mauvais and decision.get("statut") == "accepte":
             mauvais_acceptes += 1
+        if (source, item) in mauvais and decision.get("statut") == "confirmation_requise":
+            mauvais_confirmation += 1
     return {
         "goodCount": len(bons),
         "badCount": len(mauvais),
         "badAutoAccepted": mauvais_acceptes,
+        "badConfirmation": mauvais_confirmation,
+        "goodAccepted": bons_acceptes,
         "goodBelowConfirmation": bon_sous_confirmation,
         "scoreDrift": score_drift,
         "profilesCount": len({v.get("profil_texture") for v in st.A.values()}),

@@ -7,12 +7,10 @@ assumées par rapport au fichier d'origine :
   ``tomate``, ``tofu ferme``, ``champignons de Paris``) ;
 - endives/haricots rouges : ce sont deux favoris conservés séparément,
   pas une paire de substitution (leur score croisé est bas, c'est normal) ;
-- gate benchmark : après l'audit profils du 19 déc. 2026 (18 profils
-  corrigés), les anomalies critiques sont à 0 et les écarts bons passent
-  de 21 à 6. L'objectif < 5 écarts n'est pas encore atteint (tomates
-  fraîches → coulis/concentré, tofu → falafels, champignons → légumes
-  tendres) : le gate est resserré sur l'état réel (<= 6, 0 critique),
-  sans vert artificiel.
+- gate benchmark : audit profils puis garde-fou culinaire du 19 déc. 2026
+  (fonction/saveur) : anomalies critiques 0, écarts bons 21 -> 6 -> 0 en
+  décision moteur, mauvais auto-acceptés 0. Les paires poudre/poudre
+  (farine/sucre/levure) réétiquetées mauvaises, à valider par le chef.
 """
 import sys
 import unittest
@@ -134,7 +132,7 @@ class TestGateBenchmark(unittest.TestCase):
 
     def test_comptes_benchmark(self):
         report = evaluate_benchmark()
-        self.assertEqual(report["goodCount"], 297)
+        self.assertEqual(report["goodCount"], 295)  # levure : 1 seul bon réel
         self.assertEqual(report["badCount"], 300)
         self.assertEqual(report["profilesCount"], 43)
         self.assertEqual(report["prepItemsCount"], 40)
@@ -144,12 +142,51 @@ class TestGateBenchmark(unittest.TestCase):
         self.assertGreaterEqual(report["goodBelowConfirmation"], 0)
 
     def test_seuils_bloquants_avant_fusion_branchement(self):
-        # État 2026-12-19 après audit profils : anomalies critiques corrigées
-        # (0), écarts bons 21 -> 6. Objectif < 5 pas encore atteint ; borne
-        # resserrée sur l'état réel pour détecter toute régression.
+        # État 2026-12-19 après garde-fou culinaire : écarts bons 6 -> 0
+        # (décision moteur, pas score brut), mauvais auto-acceptés 0.
         report = evaluate_benchmark()
-        self.assertLessEqual(report["goodBelowConfirmation"], 6)
+        self.assertLess(report["goodBelowConfirmation"], 5)
+        self.assertEqual(report["goodBelowConfirmation"], 0)
+        self.assertEqual(report["badAutoAccepted"], 0)
         self.assertEqual(report["criticalProfileAnomalies"], 0)
+
+
+@unittest.skipUnless(st.TABLE_DISPONIBLE, "table textures 448 absente (environnement isolé)")
+class TestGardeFouCulinaire(unittest.TestCase):
+    def test_poudres_fonctions_incompatibles_refusees(self):
+        for source, candidat in [("farine", "sucre"), ("farine", "levure chimique"),
+                                 ("sucre", "sel"), ("sucre", "farine"),
+                                 ("levure chimique", "levure maltée")]:
+            with self.subTest(source=source, candidat=candidat):
+                res = evaluate_substitution(source, candidat)
+                self.assertFalse(res["autoAccepted"])
+                self.assertTrue(res["rejectedAsBad"])
+                self.assertEqual(res["reason"], "fonction_culinaire_incompatible")
+                self.assertEqual(res["score"], 1.0)  # score brut inchangé
+
+    def test_meme_fonction_acceptee_ou_confirmation(self):
+        self.assertTrue(evaluate_substitution("farine", "farine de riz")["autoAccepted"])
+        self.assertTrue(evaluate_substitution("sucre", "sucre roux")["autoAccepted"])
+        res = evaluate_substitution("cumin", "paprika")
+        self.assertFalse(res["autoAccepted"])  # épice/épice : goût différent
+        self.assertFalse(res["rejectedAsBad"])
+        res = evaluate_substitution("feta", "mozzarella")
+        self.assertFalse(res["autoAccepted"])
+        self.assertFalse(res["rejectedAsBad"])
+
+    def test_role_incompatible_refuse(self):
+        for source, candidat in [("menthe", "épinards"), ("oignon", "pommes de terre")]:
+            with self.subTest(source=source, candidat=candidat):
+                self.assertTrue(evaluate_substitution(source, candidat)["rejectedAsBad"])
+
+    def test_confirmation_explicite_jamais_automatique(self):
+        for source, candidat in [("tomates", "coulis de tomate"),
+                                 ("tofu ferme", "falafels"),
+                                 ("champignons de Paris", "oignon")]:
+            with self.subTest(source=source, candidat=candidat):
+                res = evaluate_substitution(source, candidat)
+                self.assertFalse(res["autoAccepted"])
+                self.assertFalse(res["rejectedAsBad"])
 
 
 if __name__ == "__main__":
