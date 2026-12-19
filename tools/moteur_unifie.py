@@ -514,8 +514,12 @@ def simuler_politiques(n=300, graine=19) -> dict:
         if _motif_dur(naive, profil):
             compteurs["naive_violations"] += 1
         decision = preparer_carte_unifiee(recette, candidats, [membre], {})
-        erreurs = auditer_decision(decision, [membre])
-        compteurs["unifie_violations"] += len(erreurs)
+        # Les décisions en attente ou bloquées ne sont pas des cartes
+        # acceptées : l'audit ne doit mesurer les invariants que sur celles
+        # qui sont effectivement présentées comme originales/reconstituées.
+        if decision.get("statut") in {"originale", "reconstituee"}:
+            erreurs = auditer_decision(decision, [membre])
+            compteurs["unifie_violations"] += len(erreurs)
         if decision["statut"] == "reconstituee":
             compteurs["unifie_reconstituees"] += 1
         elif decision["statut"] == "confirmation_requise":
