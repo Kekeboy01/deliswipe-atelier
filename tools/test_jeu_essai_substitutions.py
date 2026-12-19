@@ -50,11 +50,11 @@ class TestJeuEssai(unittest.TestCase):
                     self.assertGreaterEqual(y["score_actuel"], 0.55, f"{x['ingredient']}->{y['remplacant']}")
 
     def test_ecarts_connus_bornes(self):
-        # État 2026-12-19 : 22 écarts bons (7 ingrédients mal classés), 0 mauvais.
-        # Ce test échoue si la table régresse ; il peut être resserré quand elle est corrigée.
+        # État 2026-12-19 après audit profils : 6 écarts bons, 0 mauvais.
+        # Ce test échoue si la table régresse ; objectif < 5 avant branchement.
         eb = sum(y["ecart_connu"] for x in self.jeu["entrees"] for y in x["bons"])
         em = sum(y["ecart_connu"] for x in self.jeu["entrees"] for y in x["mauvais"])
-        self.assertLessEqual(eb, 22)
+        self.assertLessEqual(eb, 6)
         self.assertEqual(em, 0)
 
     def test_40_aliments_preparation(self):

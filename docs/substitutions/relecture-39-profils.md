@@ -2,6 +2,15 @@
 
 Prototype, rien branché. Relecture du 19 décembre 2026, à valider par Jérémy et le chef.
 
+> **Mise à jour audit profils (19 déc. 2026, soir)** : les anomalies
+> ⚠ ci-dessous marquées « à sortir / à séparer » pour poireaux, laitue,
+> pommes de terre, beurre, chocolat et tomates fraîches sont corrigées
+> (18 profils, 4 nouveaux profils, gate `tools/audit_profils_ingredients.py`
+> à 0 erreur, écarts bons du jeu d'essai 21 → 6). Détail :
+> `docs/substitutions/audit-profils-19-dec.md`. Restent ouverts :
+> farine_poudre, miel/sirop, panure, feta ≠ mozzarella. Le tableau
+> ci-dessous décrit l'état **avant** correction (39 profils ; 43 après).
+
 | Profil | Nb | Exemples | Verdict / anomalie |
 |---|---:|---|---|
 | fruit_juteux | 41 | abricots, ananas, avocat, banane | ⚠ pommes de terre classée fruit_juteux (mot « pommes ») : à sortir vers feculent_racine/puree. Idem vérifier avocat (fondant, pas juteux). |

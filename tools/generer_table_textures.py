@@ -50,9 +50,30 @@ P={
  "tofu_ferme":V(ferme_mache=.6,elastique=.5,spongieux=.45,juteux=.4),
  "tofu_soyeux":V(fondant_cremeux=.95,elastique=.3,juteux=.4),
  "puree":V(fondant_cremeux=.95,granuleux=.25),
- "conserve_tomate":V(juteux=.85,fondant_cremeux=.55,liquide=.5),
+ "conserve_tomate":V(juteux=.65,fondant_cremeux=.75,liquide=.65),
+ # profils créés par l'audit profils du 19 déc. (beurre/chocolat/tomate fraîche/
+ # tubercules n'avaient aucun profil existant fidèle)
+ "gras_fondant":V(fondant_cremeux=.75,liquide=.25,ferme_mache=.45,elastique=.25),
+ "chocolat":V(ferme_mache=.55,fondant_cremeux=.65,croquant=.35,granuleux=.15),
+ "legume_juteux":V(juteux=.9,fondant_cremeux=.45,ferme_mache=.35,liquide=.3),
+ "feculent_racine":V(fondant_cremeux=.65,granuleux=.5,ferme_mache=.45,juteux=.3),
 }
 RULES=[
+ # --- audit profils 19 déc. : cas que les sous-chaînes classaient faux ---
+ (r"pommes de terre|patates douces","feculent_racine","feculent","morceaux","vapeur, rôti, mijoté"),
+ (r"poireaux","legume_cuit_tendre","legume","morceaux","vapeur, rôti, mijoté"),
+ (r"chocolat","chocolat","dessert_ou_gras","bloc","fondu"),
+ (r"beurre de cacahuète|pâte de pistache","puree","sauce_gras","pâte","tartiné, sauce"),
+ (r"^beurre$","gras_fondant","gras","bloc","fondu"),
+ (r"tomates concassées","conserve_tomate","sauce_ou_legume","concassé en boîte","mijoté, sauce"),
+ (r"^tomates$","legume_juteux","legume","frais","cru, mijoté"),
+ (r"groseilles","fruit_juteux","fruit","frais","cru, cuit selon fruit"),
+ (r"pruneaux","fruit_sec","fruit_ou_garniture","sec","cru, réhydraté"),
+ (r"gâteaux de riz","pates","feculent","bâtonnets","eau bouillante"),
+ (r"sauce aux champignons","sauce","sauce","pot","cru, chauffé selon sauce"),
+ (r"nouilles","pates","feculent","pâtes","eau bouillante"),
+ (r"citronnelle","herbe","assaisonnement","feuilles","cru, fin de cuisson"),
+ (r"biscuits à l’avoine","biscuit","dessert_ou_croustillant","biscuit","cru"),
  (r"anis|cannelle|cardamome|cinq épices|girofle|cumin|curcuma|^curry$|tandoori|garam|gingembre moulu|herbes de provence|muscade|paprika|piment|poivre|quatre-épices|safran|sumac|vanille|zaatar","epice","assaisonnement","poudre/épice entière","selon recette"),
  (r"fruits de la passion|fruits rouges","fruit_juteux","fruit","frais","cru"),
  (r"marrons cuits","legumineuse","feculent_ou_garniture","entier cuit","rôti, mijoté"),
@@ -79,7 +100,7 @@ RULES=[
  (r"crème|béchamel","creme","sauce_gras","liquide/épaisse","sauce, mijoté"),
  (r"mayonnaise|houmous|tahini|pesto|ketchup|moutarde|sauce|concentré|coulis","sauce","sauce","pot","cru, chauffé selon sauce"),
  (r"huile","huile","gras","liquide","cru, cuisson"),
- (r"lait|jus|bouillon|vin|bière|cidre|champagne|vinaigre|eau|café|rhum","liquide","liquide","liquide","selon recette"),
+ (r"\blait\b|\bjus\b|bouillon|\bvin\b|bière|cidre|champagne|vinaigre|\beau\b|café|rhum","liquide","liquide","liquide","selon recette"),
  (r"compote|purée de|crème de marrons|confiture|miel|sirop","puree","dessert_ou_sauce","purée","cru, chauffé"),
  (r"farine|fécule|chapelure|cacao|poudre|sucre|sel|levure|agar|gélatine|matcha","farine_poudre","liant_ou_assaisonnement","poudre","selon recette"),
  (r"pâtes|nouilles|vermicelles|cannelloni|tortellini|gnocchis","pates","feculent","pâtes","eau bouillante"),
@@ -91,13 +112,10 @@ RULES=[
  (r"amandes|noisettes|noix|cacahuètes|pistaches|pignons","oleagineux","garniture_croquante","entier/concassé","cru, torréfié"),
  (r"graines","graine","garniture_croquante","graines","cru, torréfié"),
  (r"secs|séchées|pruneaux|raisin","fruit_sec","fruit_ou_garniture","sec","cru, réhydraté"),
- (r"épinards|blettes|salade|laitue|mesclun|roquette|chicorée|oseille|pak choï|cresson","legume_feuille","legume","feuilles","cru, tombé à la poêle"),
+ (r"épinards|blettes|salade|laitue|mesclun|roquette|chicorée|\boseille\b|pak choï|cresson","legume_feuille","legume","feuilles","cru, tombé à la poêle"),
  (r"concombre|radis|céleri branche|fenouil|chou blanc|chou rouge|carottes|poivrons|cornichons|olives|câpres|kimchi|choucroute","legume_cru_croquant","legume","cru/râpé","cru, mariné, cuit court"),
  (r"basilic|persil|coriandre|menthe|ciboulette|aneth|cerfeuil|estragon|romarin|thym|laurier|origan|ciboule|algues|feuilles de nori|germes|pousses","herbe","assaisonnement","feuilles","cru, fin de cuisson"),
  (r"abricots|ananas|avocat|banane|cerises|citron|clémentine|fraises|framboises|kiwis|mangue|melon|oranges|pamplemousses|pastèque|pêches|poires|pommes|prunes|raisins|myrtilles|mûres|groseilles|cassis|figues|grenade|kakis|litchis|mirabelles|nectarines|papaye|goyaves|coings|rhubarbe","fruit_juteux","fruit","frais","cru, cuit selon fruit"),
- (r"tomates","conserve_tomate","legume","frais/concassé","cru, mijoté"),
- (r"beurre de cacahuète|pâte de pistache","puree","sauce_gras","pâte","tartiné, sauce"),
- (r"beurre|chocolat","fromage_fondant","gras_ou_dessert","bloc","fondu"),
 ]
 VEG=r"aubergine|asperges|betterave|brocoli|chou|choux|courge|courgettes|endive|haricots verts|légumes|maïs|navet|oignon|panais|patates|petits pois|poireaux|pommes de terre|potiron|rutabaga|salsifis|céleri-rave|cœurs d’artichauts|échalote|ail|gingembre$|citronnelle"
 def classify(name, cat):

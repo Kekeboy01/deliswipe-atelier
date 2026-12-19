@@ -54,8 +54,10 @@ _ALIAS = {
     "haricots rouges": "haricots rouges",
 }
 
-# Profils manifestement faux dans la table actuelle (relecture 39 profils).
-# Le gate d'intégration exige 0 ; tant qu'ils subsistent, il doit échouer.
+# Profils manifestement faux (relecture 39 profils) : corrigés le 19 déc. 2026
+# par l'audit profils (18 profils, gate audit_profils_ingredients.py à 0 erreur).
+# Le dict reste comme garde-fou : si un de ces couples réapparaît, le gate
+# benchmark repasse en échec.
 _ANOMALIES_CRITIQUES = {
     "tomates": "conserve_tomate",
     "pommes de terre": "fruit_juteux",
@@ -63,6 +65,9 @@ _ANOMALIES_CRITIQUES = {
     "chocolat": "fromage_fondant",
     "poireaux": "liquide",
     "laitue": "liquide",
+    "chocolat au lait": "liquide",
+    "pruneaux": "liquide",
+    "groseilles": "legume_feuille",
 }
 
 

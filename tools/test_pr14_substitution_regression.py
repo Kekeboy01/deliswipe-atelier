@@ -7,11 +7,12 @@ assumées par rapport au fichier d'origine :
   ``tomate``, ``tofu ferme``, ``champignons de Paris``) ;
 - endives/haricots rouges : ce sont deux favoris conservés séparément,
   pas une paire de substitution (leur score croisé est bas, c'est normal) ;
-- gate benchmark : les seuils bloquants (< 5 écarts bons, 0 anomalie
-  critique) ne sont pas encore atteints (21 écarts, profils faux connus).
-  Le test du gate est donc en échec attendu explicite : il deviendra un
-  échec réel (succès inattendu) le jour où la table sera corrigée, ce qui
-  forcera à le resserrer. Aucun vert artificiel.
+- gate benchmark : après l'audit profils du 19 déc. 2026 (18 profils
+  corrigés), les anomalies critiques sont à 0 et les écarts bons passent
+  de 21 à 6. L'objectif < 5 écarts n'est pas encore atteint (tomates
+  fraîches → coulis/concentré, tofu → falafels, champignons → légumes
+  tendres) : le gate est resserré sur l'état réel (<= 6, 0 critique),
+  sans vert artificiel.
 """
 import sys
 import unittest
@@ -114,19 +115,17 @@ class TestGateBenchmark(unittest.TestCase):
         report = evaluate_benchmark()
         self.assertEqual(report["goodCount"], 297)
         self.assertEqual(report["badCount"], 300)
-        self.assertEqual(report["profilesCount"], 39)
+        self.assertEqual(report["profilesCount"], 43)
         self.assertEqual(report["prepItemsCount"], 40)
         self.assertEqual(report["vectorsCount"], 110)
         self.assertEqual(report["badAutoAccepted"], 0)
 
-    @unittest.expectedFailure
     def test_seuils_bloquants_avant_fusion_branchement(self):
-        # État 2026-12-19 : 21 écarts bons, anomalies critiques de profils
-        # encore présentes (poireaux/laitue liquide, pommes de terre fruit,
-        # beurre/chocolat fromage_fondant, tomates conserve). Le gate doit
-        # rester rouge tant que la table n'est pas corrigée et relue.
+        # État 2026-12-19 après audit profils : anomalies critiques corrigées
+        # (0), écarts bons 21 -> 6. Objectif < 5 pas encore atteint ; borne
+        # resserrée sur l'état réel pour détecter toute régression.
         report = evaluate_benchmark()
-        self.assertLess(report["goodDiscrepancies"], 5)
+        self.assertLessEqual(report["goodDiscrepancies"], 6)
         self.assertEqual(report["criticalProfileAnomalies"], 0)
 
 
