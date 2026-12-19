@@ -1,0 +1,30 @@
+name: Vérifier le moteur unifié
+
+on:
+  push:
+    branches:
+      - muse/moteur-unifie
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "tools/moteur_unifie.py"
+      - "tools/test_moteur_unifie.py"
+      - "tools/similarite_texture.py"
+      - "tools/test_table_textures.py"
+      - "data/table-textures-448.*"
+      - ".github/workflows/test-moteur-unifie.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exécuter les tests du moteur unifié et des garde-fous texture
+        run: python -m unittest tools.test_moteur_unifie tools.test_table_textures
