@@ -1,0 +1,41 @@
+name: Vérifier les substitutions — PR 14
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/jeu-essai-substitutions.json"
+      - "data/table-textures-448.json"
+      - "data/vecteurs-preparation-40.json"
+      - "tools/similarite_texture.py"
+      - "tools/pr14_substitution_adapter.py"
+      - "tools/audit_profils_ingredients.py"
+      - "tools/test_audit_profils_ingredients.py"
+      - "tools/test_jeu_essai_substitutions.py"
+      - "tools/test_pr14_substitution_regression.py"
+      - ".github/workflows/test-pr14-substitutions.yml"
+  push:
+    branches:
+      - muse/jeu-essai-substitutions
+
+permissions:
+  contents: read
+
+jobs:
+  substitutions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier la syntaxe Python
+        run: python -m compileall -q tools
+      - name: Auditer les profils de la table 448
+        run: python tools/audit_profils_ingredients.py
+      - name: Tester l'audit des profils
+        run: python tools/test_audit_profils_ingredients.py
+      - name: Tester le jeu de référence (100 ingrédients / 40 préparations)
+        run: python tools/test_jeu_essai_substitutions.py
+      - name: Tester le moteur réel et les garde-fous
+        run: python tools/test_pr14_substitution_regression.py
