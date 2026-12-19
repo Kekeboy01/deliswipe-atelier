@@ -365,6 +365,8 @@ def preparer_carte_unifiee(recette, candidats, membres, contexte=None) -> dict:
         for candidat in candidats or []:
             if not isinstance(candidat, dict) or _role(candidat) != role:
                 continue
+            if _noms(candidat) & deja_choisis:
+                continue
             if _motif_dur(candidat, profil) or _candidat_interdit_gout(candidat, profil):
                 continue
             # Source fictive de même rôle : l'ajout est jugé goût/association/
@@ -390,10 +392,27 @@ def preparer_carte_unifiee(recette, candidats, membres, contexte=None) -> dict:
         options.sort(key=lambda x: (-x[0], normaliser(x[1].get("nom"))))
         ajout = deepcopy(options[0][1])
         finaux.append(ajout)
+        deja_choisis |= _noms(ajout)
         changements.append({"avant": None, "apres": ajout.get("nom"),
                             "motif": f"completude_{role}",
                             "score": round(options[0][0], 4)})
         trace.append(f"ajout {ajout.get('nom')} pour compléter le repas ({role})")
+
+    if contexte.get("budget_strict"):
+        budget = contexte.get("budget_portion")
+        budget_valide = (isinstance(budget, (int, float)) and not isinstance(budget, bool)
+                         and math.isfinite(float(budget)) and float(budget) >= 0)
+        prix_finaux = [c.get("prix") for c in finaux]
+        prix_tous_valides = all(
+            isinstance(p, (int, float)) and not isinstance(p, bool)
+            and math.isfinite(float(p)) and float(p) >= 0
+            for p in prix_finaux)
+        total = sum(float(p) for p in prix_finaux) if prix_tous_valides else None
+        if not budget_valide or not prix_tous_valides or total > float(budget):
+            return {"version": VERSION, "statut": "bloquee",
+                    "motif": "budget_portion_total_inconnu_ou_depasse_fail_closed",
+                    "total_estime": total, "budget_portion": budget,
+                    "changements": changements, "trace": trace}
 
     union = _union_finale(finaux)
     statut = "confirmation_requise" if confirmations else (
