@@ -175,7 +175,12 @@ class TestGardeFouCulinaire(unittest.TestCase):
         self.assertFalse(res["rejectedAsBad"])
 
     def test_role_incompatible_refuse(self):
-        for source, candidat in [("menthe", "épinards"), ("oignon", "pommes de terre")]:
+        for source, candidat in [
+            ("menthe", "épinards"),
+            ("oignon", "pommes de terre"),
+            ("ail", "concombre"),
+            ("gingembre", "radis"),
+        ]:
             with self.subTest(source=source, candidat=candidat):
                 self.assertTrue(evaluate_substitution(source, candidat)["rejectedAsBad"])
 
