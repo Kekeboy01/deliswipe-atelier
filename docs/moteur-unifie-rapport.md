@@ -88,11 +88,12 @@ annoncées et l'implémentation :
   déjà présent sous un autre rôle.
 - Le feedback distingue maintenant swipe positif et négatif.
 - L'audit signale explicitement les décisions en attente ou non éligibles
-  au lieu de renvoyer une liste d'erreurs vide.
+  au lieu de renvoyer une liste d'erreurs vide ; il vérifie aussi la forme
+  des composants et la cohérence de l'union allergènes finale.
 
 ## Tests
 
-`tools/test_moteur_unifie.py` : 20 tests, dont sept nouveaux tests de
+`tools/test_moteur_unifie.py` : 22 tests, dont neuf nouveaux tests de
 non-régression sur la fusion des preuves, les aliments aimés, le budget
 des ajouts, la polarité du feedback, l'audit des confirmations et les
 profils mal formés.
