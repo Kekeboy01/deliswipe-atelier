@@ -176,7 +176,7 @@ class TestMoteurUnifie(unittest.TestCase):
         d = preparer_carte_unifiee(r, pool, [{}],
                                    {"budget_strict": True, "budget_portion": 5.0})
         self.assertEqual(d["statut"], "bloquee")
-        self.assertEqual(d["motif"], "repas_incomplet_sans_feculent")
+        self.assertEqual(d["motif"], "repas_incomplet_sans_feculent_sur")
 
     def test_feedback_distinguishes_positive_and_negative_swipes(self):
         positif = attribuer_feedback(["thon", "olives"], passe=True, central="thon")
