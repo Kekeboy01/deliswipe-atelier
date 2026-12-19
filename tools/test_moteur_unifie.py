@@ -202,6 +202,16 @@ class TestMoteurUnifie(unittest.TestCase):
         self.assertEqual(d["motif"],
                          "budget_portion_total_inconnu_ou_depasse_fail_closed")
 
+    def test_audit_verifie_union_allergenes(self):
+        d = preparer_carte_unifiee(recette(), [], [{}])
+        d["allergenes"] = {"allergenes": {}, "verifier_etiquette": False, "mention": ""}
+        self.assertIn("union_allergenes_incoherente", auditer_decision(d, [{}]))
+
+    def test_audit_bloque_une_composition_mal_formee(self):
+        erreurs = auditer_decision(
+            {"statut": "originale", "composants": "thon"}, [{}])
+        self.assertEqual(erreurs, ["composants_invalides_fail_closed"])
+
 
 if __name__ == "__main__":
     unittest.main()
