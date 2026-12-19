@@ -194,6 +194,14 @@ class TestMoteurUnifie(unittest.TestCase):
                                    [{"allergenes_exclus": "poisson"}])
         self.assertEqual(d["statut"], "bloquee")
 
+    def test_budget_strict_verifie_le_total_du_repas(self):
+        r = recette()
+        d = preparer_carte_unifiee(r, [], [{}],
+                                   {"budget_strict": True, "budget_portion": 5.0})
+        self.assertEqual(d["statut"], "bloquee")
+        self.assertEqual(d["motif"],
+                         "budget_portion_total_inconnu_ou_depasse_fail_closed")
+
 
 if __name__ == "__main__":
     unittest.main()
