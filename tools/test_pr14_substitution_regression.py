@@ -178,11 +178,18 @@ class TestGardeFouCulinaire(unittest.TestCase):
         for source, candidat in [
             ("menthe", "épinards"),
             ("oignon", "pommes de terre"),
-            ("ail", "concombre"),
-            ("gingembre", "radis"),
         ]:
             with self.subTest(source=source, candidat=candidat):
                 self.assertTrue(evaluate_substitution(source, candidat)["rejectedAsBad"])
+
+    def test_aromates_frais_vers_ingredient_principal_confirmation(self):
+        for source, candidat in [("ail", "concombre"), ("gingembre", "radis"),
+                                 ("oignon", "ail")]:
+            with self.subTest(source=source, candidat=candidat):
+                res = evaluate_substitution(source, candidat)
+                self.assertFalse(res["autoAccepted"])
+                self.assertFalse(res["rejectedAsBad"])
+                self.assertEqual(res["reason"], "aromate_dosage_a_confirmer")
 
     def test_confirmation_explicite_jamais_automatique(self):
         for source, candidat in [("tomates", "coulis de tomate"),
