@@ -199,6 +199,11 @@ def fonction_culinaire(x):
     nom = _normaliser(_nom_aliment(x))
     profil = str(_champ(x, "profil_texture", "")).casefold()
     role = str(_champ(x, "role", "")).casefold()
+    # Aromates frais souvent mal classés comme légumes par les mots-clés.
+    # Leur proximité de texture ne doit pas les rendre interchangeables avec
+    # un légume d’accompagnement (ail -> concombre, gingembre -> radis).
+    if nom in {"ail", "gingembre", "citronnelle hachee", "echalote"}:
+        return "aromate"
     if nom == "levure maltee":
         return "aromate_poudre"  # levure nutritionnelle, pas un levant
     if nom.startswith("levure"):
@@ -280,7 +285,7 @@ def _garde_fou_culinaire(source, candidat, score_brut):
     if noms_differents and fs != fc and _meme_ingredient_transforme(source, candidat) and score_brut >= 0.30:
         return "confirmation_requise", "meme_ingredient_transforme"
     # Assaisonnement <-> aliment principal : la confirmation ne suffit pas.
-    assaisonnement = {"herbe", "epice", "aromate_agrume", "algue"}
+    assaisonnement = {"herbe", "epice", "aromate", "aromate_agrume", "algue"}
     principaux = {"legume", "fruit", "feculent_grain", "feculent_racine",
                   "legumineuse", "proteine", "pates", "pain"}
     if (fs in assaisonnement and fc in principaux) or (fc in assaisonnement and fs in principaux):
@@ -294,7 +299,7 @@ def _garde_fou_culinaire(source, candidat, score_brut):
         return "refuse", "role_culinaire_incompatible"
     if score_brut >= SEUIL_ACCEPTE and noms_differents:
         # Même famille d'assaisonnement/fromage, goût différent : confirmer.
-        if fs == fc and fs in {"epice", "herbe", "aromate_agrume", "aromate_poudre"}:
+        if fs == fc and fs in {"epice", "herbe", "aromate", "aromate_agrume", "aromate_poudre"}:
             return "confirmation_requise", "saveur_differente_a_confirmer"
         if {fs, fc} == {"aromate_poudre", "epice"}:
             return "confirmation_requise", "saveur_differente_a_confirmer"
