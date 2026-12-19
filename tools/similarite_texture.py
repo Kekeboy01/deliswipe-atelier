@@ -1,23 +1,121 @@
+"""Similarité de texture + garde-fous de sécurité (prototype PR #12, rien branché).
+
+Ordre non négociable : filtre dur fail-closed (allergènes certain/possible/
+traces/inconnu, régimes, grossesse, familles exclues, favoris conservés)
+AVANT tout score de texture. La texture ne ressuscite jamais un interdit.
+Après substitution : recalcul d'union des allergènes depuis zéro et mention
+« possiblement présent, vérifier l'étiquette » dès qu'un possible/traces/
+inconnu subsiste. Seuils : >=0,70 accepté ; 0,55-0,70 confirmation ; <0,55 refus.
+"""
 import json, math
 from pathlib import Path
-T=json.loads((Path(__file__).resolve().parents[1]/"data/table-textures-448.json").read_text(encoding="utf-8"))
-AXES=T["axes"]; A=T["aliments"]
-def cos(a,b):
-    va=[A[a]["texture"][x] for x in AXES]; vb=[A[b]["texture"][x] for x in AXES]
-    return sum(x*y for x,y in zip(va,vb))/math.sqrt(sum(x*x for x in va)*sum(y*y for y in vb))
-def score(a,b):
-    # texture 55, rôle 20, forme 15, cuisson 10 (proxys texte, à raffiner)
-    role=1.0 if A[a]["role"]==A[b]["role"] else (0.5 if A[a]["role"].split("_")[0]==A[b]["role"].split("_")[0] else 0.0)
-    forme=1.0 if A[a]["forme"]==A[b]["forme"] else 0.4
-    mots_a=set(A[a]["cuissons"].replace(","," ").split()); mots_b=set(A[b]["cuissons"].replace(","," ").split())
-    cuisson=len(mots_a&mots_b)/max(1,len(mots_a|mots_b))
-    return round(0.55*cos(a,b)+0.20*role+0.15*forme+0.10*cuisson,3)
-def verdict(s): return "reconstituer" if s>=0.70 else ("confirmation seulement" if s>=0.55 else "refuser, plat dénaturé")
-if __name__=="__main__":
-    cas=[("thon","poulet émincé"),("thon","champignons de Paris"),("thon en conserve","émincé de poulet"),
-    ("bœuf haché","poulet haché"),("crème fraîche","lait de coco"),("saumon","champignons de Paris"),
-    ("moules","cabillaud"),("endive","poireaux"),("haricots rouges","pois chiches"),
-    ("tortillas","pains pita"),("chapelure","flocons d’avoine"),("tofu ferme","filets de poulet"),
-    ("crevettes","poulet émincé"),("fromage de chèvre frais","mozzarella")]
-    for a,b in cas:
-        s=score(a,b); print(f"{a} -> {b} : {s:.2f} {verdict(s)} (texture cos {cos(a,b):.2f})")
+T = json.loads((Path(__file__).resolve().parents[1] / "data/table-textures-448.json").read_text(encoding="utf-8"))
+AXES = T["axes"]; A = T["aliments"]
+SEUIL_ACCEPTE = 0.70; SEUIL_CONFIRMATION = 0.55
+STATUTS_BLOQUANTS = {"certain", "possible", "traces", "inconnu"}
+_SEVERITE = {"inconnu": 1, "traces": 2, "possible": 3, "certain": 4}
+
+def _vec(x):
+    if isinstance(x, str):
+        return [float(A[x]["texture"][a]) for a in AXES]
+    t = x.get("texture") or x.get("vecteur_texture") or x.get("vecteur")
+    if isinstance(t, dict):
+        return [float(t[a]) for a in AXES]
+    return [float(v) for v in t]
+
+def _champ(x, cle, defaut=""):
+    return A[x].get(cle, defaut) if isinstance(x, str) else x.get(cle, defaut)
+
+def _mots(v):
+    if isinstance(v, (list, tuple, set)):
+        return {str(m).strip().lower() for m in v if str(m).strip()}
+    return {m.strip().lower() for m in str(v).replace(",", " ").split() if m.strip()}
+
+def cos(a, b):
+    va, vb = _vec(a), _vec(b)
+    den = math.sqrt(sum(x*x for x in va) * sum(y*y for y in vb))
+    return sum(x*y for x, y in zip(va, vb)) / den if den else 0.0
+
+def calculer_similarite(a, b):
+    """Score 0..1 : texture 55 %, rôle 20 %, forme 15 %, cuisson 10 %."""
+    ra, rb = str(_champ(a, "role")), str(_champ(b, "role"))
+    role = 1.0 if ra == rb else (0.5 if ra.split("_")[0] == rb.split("_")[0] and ra else 0.0)
+    forme = 1.0 if _champ(a, "forme") == _champ(b, "forme") else 0.4
+    ma, mb = _mots(_champ(a, "cuissons")), _mots(_champ(b, "cuissons"))
+    cuisson = len(ma & mb) / max(1, len(ma | mb))
+    return round(0.55*cos(a, b) + 0.20*role + 0.15*forme + 0.10*cuisson, 3)
+
+def score(a, b):
+    return calculer_similarite(a, b)
+
+def verdict(s):
+    return "reconstituer" if s >= SEUIL_ACCEPTE else ("confirmation seulement" if s >= SEUIL_CONFIRMATION else "refuser, plat dénaturé")
+
+def _motif_securite(candidat, profil):
+    """None si sûr, sinon motif. Fail-closed : donnée absente/inconnue = bloqué
+    dès que le profil impose une contrainte correspondante."""
+    profil = profil or {}
+    exclus = {str(e).lower() for e in profil.get("allergenes_exclus", [])}
+    if exclus:
+        allergenes = candidat.get("allergenes") if isinstance(candidat, dict) else None
+        if not isinstance(allergenes, dict):
+            return "allergenes_inconnus_fail_closed"
+        for nom, statut in allergenes.items():
+            if str(nom).lower() in exclus and str(statut).lower() in STATUTS_BLOQUANTS:
+                return f"allergene_{str(statut).lower()}"
+            if str(statut).lower() not in STATUTS_BLOQUANTS | {"absent", "aucun"}:
+                return "statut_allergene_inconnu_fail_closed"
+    regimes = [str(r).lower() for r in profil.get("regimes", []) if str(r).lower() != "omnivore"]
+    if regimes:
+        compatibles = candidat.get("regimes_compatibles") if isinstance(candidat, dict) else None
+        if not isinstance(compatibles, (list, tuple, set)):
+            return "regimes_inconnus_fail_closed"
+        if not all(r in {str(c).lower() for c in compatibles} for r in regimes):
+            return "regime_incompatible"
+    if profil.get("grossesse"):
+        if not (isinstance(candidat, dict) and candidat.get("grossesse_ok") is True):
+            return "grossesse_non_confirmee_fail_closed"
+    return None
+
+def filtrer_candidats_securite(candidats, profil):
+    """Ne garde que les candidats sûrs pour le profil (avant tout score)."""
+    return [c for c in candidats if _motif_securite(c, profil) is None]
+
+def recalculer_union_allergenes(allergenes_base, substitut):
+    """Union depuis zéro : sévérité max par allergène, jamais de soustraction."""
+    union = {}
+    for source in (allergenes_base or {}, (substitut or {}).get("allergenes") or {}):
+        for nom, statut in source.items():
+            statut = str(statut).lower()
+            if nom not in union or _SEVERITE.get(statut, 1) > _SEVERITE.get(union[nom], 1):
+                union[nom] = statut
+    verifier = any(s in {"possible", "traces", "inconnu"} for s in union.values())
+    return {"allergenes": union, "verifier_etiquette": verifier,
+            "mention": "possiblement présent, vérifier l'étiquette" if verifier else ""}
+
+def evaluer_substitution(source, candidat, profil=None):
+    """Décision complète. Favori conservé et famille exclue priment sur le score."""
+    profil = profil or {}
+    nom_source = source if isinstance(source, str) else (source.get("id") or source.get("nom"))
+    aimes = {str(x).lower() for x in profil.get("aliments_aimes", [])}
+    if nom_source and str(nom_source).lower() in aimes:
+        return {"score": None, "statut": "conserve_original", "motif": "aliment_aime_non_substitue"}
+    famille = str(_champ(candidat, "famille", "")).lower()
+    if famille and famille in {str(f).lower() for f in profil.get("familles_exclues", [])}:
+        return {"score": None, "statut": "refuse", "motif": "famille_exclue"}
+    motif = _motif_securite(candidat, profil)
+    if motif:
+        return {"score": None, "statut": "refuse", "motif": motif}
+    s = calculer_similarite(source, candidat)
+    statut = "accepte" if s >= SEUIL_ACCEPTE else ("confirmation_requise" if s >= SEUIL_CONFIRMATION else "refuse")
+    return {"score": s, "statut": statut,
+            "motif": "texture_denaturee" if statut == "refuse" else "similarite_texture"}
+
+if __name__ == "__main__":
+    cas = [("thon", "poulet émincé"), ("thon", "champignons de Paris"), ("thon en conserve", "émincé de poulet"),
+           ("bœuf haché", "poulet haché"), ("crème fraîche", "lait de coco"), ("saumon", "champignons de Paris"),
+           ("moules", "cabillaud"), ("endive", "poireaux"), ("haricots rouges", "pois chiches"),
+           ("tortillas", "pains pita"), ("chapelure", "flocons d’avoine"), ("tofu ferme", "filets de poulet"),
+           ("crevettes", "poulet émincé"), ("fromage de chèvre frais", "mozzarella")]
+    for a, b in cas:
+        s = score(a, b); print(f"{a} -> {b} : {s:.2f} {verdict(s)} (texture cos {cos(a, b):.2f})")

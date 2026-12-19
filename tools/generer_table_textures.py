@@ -116,6 +116,38 @@ OVERRIDES={
  "chapelure":("biscuit","feculent_croustillant","miettes","panure, four","override : panure"),
  "endive":("legume_cru_croquant","legume","feuilles/pousses","cru, braisé","override : cru croquant, braisé tendre (préparation-dépendant)"),
 }
+
+METADATA={"source":"data/aliments-tous.json (table des 448 aliments, PR #4)","pr_source":4,"nb_aliments":448,
+ "schema":"aliments: {nom: {role, forme, cuissons, profil_texture, texture{12 axes 0..1}, confiance, source, note}}",
+ "genere_par":"tools/generer_table_textures.py","parite_csv":"data/table-textures-448.csv (mêmes 448 noms, mêmes valeurs)",
+ "garde_fou":"sécurité allergènes/régimes/grossesse fail-closed avant tout score texture ; possiblement présent, vérifier l'étiquette"}
+def valider_table(table,axes):
+    """Schéma strict : 448 entrées, noms uniques non vides, 12 axes dans [0,1], champs requis."""
+    assert isinstance(table,dict) and len(table)==448, f"448 aliments attendus, {len(table) if isinstance(table,dict) else type(table)} reçus"
+    assert len(axes)==12 and len(set(axes))==12, "12 axes uniques requis"
+    for nom,x in table.items():
+        assert isinstance(nom,str) and nom.strip(), "nom d'aliment vide"
+        for champ in ("role","forme","cuissons","profil_texture","texture","confiance","source"):
+            assert x.get(champ) not in (None,""), f"{nom}: champ {champ} manquant"
+        assert set(x["texture"])==set(axes), f"{nom}: axes texture incomplets"
+        assert all(isinstance(v,(int,float)) and 0.0<=float(v)<=1.0 for v in x["texture"].values()), f"{nom}: valeur hors [0,1]"
+    return True
+def verifier_parite_csv(table,axes,chemin_csv):
+    """Parité JSON/CSV : mêmes noms uniques, mêmes rôle/forme/profil/confiance et valeurs d'axes."""
+    with open(chemin_csv,newline="",encoding="utf-8") as f: rows=list(csv.DictReader(f))
+    noms=[r["aliment"] for r in rows]
+    assert len(rows)==448 and len(set(noms))==448, "CSV: 448 lignes uniques attendues"
+    assert set(noms)==set(table), "CSV/JSON: ensembles de noms divergents"
+    for r in rows:
+        x=table[r["aliment"]]
+        assert (r["role"],r["forme"],r["profil"],r["confiance"])==(x["role"],x["forme"],x["profil_texture"],x["confiance"]), f"parité {r['aliment']}"
+        for a in axes: assert abs(float(r[a])-float(x["texture"][a]))<1e-9, f"parité axe {a} {r['aliment']}"
+    return True
+
+if __name__=="__main__" and "--check" in sys.argv:
+    _d=json.load(open(OUT,encoding="utf-8")); valider_table(_d["aliments"],_d["axes"])
+    assert _d.get("metadata",{}).get("pr_source")==4, "métadonnées source PR #4 manquantes"
+    verifier_parite_csv(_d["aliments"],_d["axes"],str(OUT).replace(".json",".csv")); print("OK schéma+parité 448"); sys.exit(0)
 aliments=json.load(open(SRC))["aliments"]
 table={}
 for name,info in aliments.items():
@@ -123,7 +155,8 @@ for name,info in aliments.items():
     table[name]={"role":role,"forme":forme,"cuissons":cuisson,"profil_texture":prof,
       "texture":P[prof],"confiance":"moyenne" if "à relire" not in source else "basse","source":source,
       "note":"texture de référence, préparation classique ; à confirmer sur cas réels avant branchement"}
-json.dump({"version":"textures-prototype-19-dec-2026","axes":AXES,"aliments":table,
+valider_table(table,AXES)
+json.dump({"version":"textures-prototype-19-dec-2026","axes":AXES,"metadata":METADATA,"aliments":table,
  "regle":"similarité texture 55% + rôle 20% + forme 15% + cuisson 10% ; seuil reconstitution goût ≥0,70 ; sécurité allergènes toujours avant texture"},
  open(OUT,"w",encoding="utf-8"),ensure_ascii=False,indent=1)
 with open(str(OUT).replace(".json",".csv"),"w",newline="") as f:

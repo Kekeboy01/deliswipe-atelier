@@ -32,7 +32,7 @@ Préparée le 19 décembre 2026 depuis la table des 448 aliments
 | chapelure → flocons d'avoine | 0,91 | reconstituer |
 | moules → cabillaud | 0,52 | refuser (texture coquillage perdue) |
 | tofu ferme → filet de poulet | 0,61 | confirmation seulement |
-| crevettes → poulet émincé | 0,55 | refuser (élasticité perdue) |
+| crevettes → poulet émincé | 0,55 | confirmation seulement (borne exacte ; éasticité perdue, à confirmer) |
 | chèvre frais → mozzarella | 0,59 | confirmation seulement |
 | endive → poireaux | 0,18 | refuser en cru ; braisée, l'endive devient tendre |
 
@@ -56,3 +56,47 @@ Préparée le 19 décembre 2026 depuis la table des 448 aliments
 2. Choisir le seuil (0,70 proposé) et le sort de la zone 0,55–0,70.
 3. Seulement ensuite : champs texture sur la table 448 (PR #4), deck
    branché, mesure sur vrais swipes.
+
+## Définition exacte des 12 axes (valeurs 0..1, préparation classique)
+
+| Axe | Sens |
+|---|---|
+| floconneux | se sépare en flocons/feuillets (poisson cuit) |
+| filandreux | fibres qui s'effilochent (volaille, mijotés) |
+| ferme_mache | résistance/mâche sous la dent |
+| fondant_cremeux | fondant, crémeux, enrobant |
+| croustillant | croustille en surface (panure, croûte) |
+| croquant | croque net (crudités, oléagineux) |
+| juteux | libère du jus/eau en bouche |
+| spongieux | spongieux, absorbe (champignon, pain) |
+| granuleux | grains/miettes perceptibles |
+| elastique | élastique, rebond (fruits de mer, pâtes) |
+| liquide | liquide franc (bouillon, lait) |
+| poudreux | poudre sec (farine, épices) |
+
+## Garde-fous (audit 19 déc, PR #12)
+
+- Schéma validé : 448 entrées, noms uniques, 12 axes dans [0,1], champs
+  requis, métadonnées de source (table 448, PR #4) dans le JSON.
+- Parité JSON/CSV vérifiée en CI (`tools/sync_table_textures_csv.py --check`,
+  `tools/generer_table_textures.py --check`, workflow `test-textures.yml`).
+- Filtre dur fail-closed AVANT score : allergènes certain/possible/traces/
+  inconnu (ou donnée absente) bloqués pour le profil, régimes et grossesse
+  non confirmés bloqués, familles exclues bloquées même à similarité élevée.
+- Favoris conservés : un aliment aimé (endives, haricots rouges) ne déclenche
+  aucune substitution.
+- Recalcul d'union des allergènes après substitution, sévérité maximale,
+  jamais de soustraction ; mention « possiblement présent, vérifier
+  l'étiquette » dès qu'un possible/traces/inconnu subsiste.
+- Bornes exactes testées : 0,70 = accepté, 0,55 = confirmation, <0,55 = refus.
+
+## Critères de validation avant branchement
+
+1. Relecture profils/cas limites par Jérémy + le chef ; seuil 0,70 et zone
+   de confirmation tranchés.
+2. Vecteurs par préparation pour les aliments pivots (endive, oignon…).
+3. Branchement sur la table 448 réelle (PR #4) : allergènes/régimes/grossesse
+   alimentés par la source de vérité, pas par des dicts de test.
+4. Mesure sur vrais swipes testeurs (cartes reconstituées acceptées/refusées),
+   calibration des seuils, violations sécurité cible 0.
+5. Feu vert explicite de Jérémy avant fusion main et avant tout branchement app.

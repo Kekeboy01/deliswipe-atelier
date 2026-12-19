@@ -10320,5 +10320,14 @@
    "note": "texture de référence, préparation classique ; à confirmer sur cas réels avant branchement"
   }
  },
- "regle": "similarité texture 55% + rôle 20% + forme 15% + cuisson 10% ; seuil reconstitution goût ≥0,70 ; sécurité allergènes toujours avant texture"
+ "regle": "similarité texture 55% + rôle 20% + forme 15% + cuisson 10% ; seuil reconstitution goût ≥0,70 ; sécurité allergènes toujours avant texture",
+ "metadata": {
+  "source": "data/aliments-tous.json (table des 448 aliments, PR #4)",
+  "pr_source": 4,
+  "nb_aliments": 448,
+  "schema": "aliments: {nom: {role, forme, cuissons, profil_texture, texture{12 axes 0..1}, confiance, source, note}}",
+  "genere_par": "tools/generer_table_textures.py",
+  "parite_csv": "data/table-textures-448.csv (mêmes 448 noms, mêmes valeurs)",
+  "garde_fou": "sécurité allergènes/régimes/grossesse fail-closed avant tout score texture ; possiblement présent, vérifier l'étiquette"
+ }
 }
