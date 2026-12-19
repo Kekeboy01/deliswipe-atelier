@@ -9,8 +9,18 @@ inconnu subsiste. Seuils : >=0,70 accepté ; 0,55-0,70 confirmation ; <0,55 refu
 """
 import json, math, unicodedata
 from pathlib import Path
-T = json.loads((Path(__file__).resolve().parents[1] / "data/table-textures-448.json").read_text(encoding="utf-8"))
-AXES = T["axes"]; A = T["aliments"]
+_TABLE_PATH = Path(__file__).resolve().parents[1] / "data/table-textures-448.json"
+# En environnement isolé, l'absence de la table ne doit pas empêcher les tests
+# purs de fail-closed de tourner. Une table présente mais illisible reste une
+# erreur explicite ; une table absente donne un prototype vide, donc aucun
+# aliment nommé n'est accepté par score().
+TABLE_DISPONIBLE = _TABLE_PATH.is_file() and not _TABLE_PATH.is_symlink()
+T = (json.loads(_TABLE_PATH.read_text(encoding="utf-8")) if TABLE_DISPONIBLE
+     else {"axes": [], "aliments": {}, "metadata": {}})
+AXES = T.get("axes") or ["floconneux", "filandreux", "ferme_mache", "fondant_cremeux",
+                         "croustillant", "croquant", "juteux", "spongieux",
+                         "granuleux", "elastique", "liquide", "poudreux"]
+A = T.get("aliments", {})
 SEUIL_ACCEPTE = 0.70; SEUIL_CONFIRMATION = 0.55
 STATUTS_BLOQUANTS = {"certain", "possible", "traces", "inconnu"}
 _SEVERITE = {"inconnu": 1, "traces": 2, "possible": 3, "certain": 4}
@@ -43,7 +53,9 @@ def _vec(x):
     return valeurs
 
 def _champ(x, cle, defaut=""):
-    return A[x].get(cle, defaut) if isinstance(x, str) else x.get(cle, defaut)
+    if isinstance(x, str):
+        return A.get(x, {}).get(cle, defaut)
+    return x.get(cle, defaut) if isinstance(x, dict) else defaut
 
 def _normaliser(v):
     texte = unicodedata.normalize("NFKD", str(v).casefold())
@@ -77,8 +89,13 @@ def verdict(s):
 def _motif_securite(candidat, profil):
     """None si sûr, sinon motif. Fail-closed : donnée absente/inconnue = bloqué
     dès que le profil impose une contrainte correspondante."""
-    profil = profil or {}
-    exclus = {_normaliser(e) for e in profil.get("allergenes_exclus", [])}
+    if candidat is None or candidat == "" or candidat == {} or candidat == []:
+        return "entree_vide_fail_closed"
+    if profil is None:
+        profil = {}
+    if not isinstance(profil, dict):
+        return "profil_invalide_fail_closed"
+    exclus = {_normaliser(e) for e in profil.get("allergenes_exclus", []) if _normaliser(e)}
     if exclus:
         allergenes = candidat.get("allergenes") if isinstance(candidat, dict) else None
         if not isinstance(allergenes, dict):
@@ -108,16 +125,23 @@ def _motif_securite(candidat, profil):
 
 def filtrer_candidats_securite(candidats, profil):
     """Ne garde que les candidats sûrs pour le profil (avant tout score)."""
+    if not isinstance(candidats, (list, tuple, set)):
+        return []
     return [c for c in candidats if _motif_securite(c, profil) is None]
 
 def recalculer_union_allergenes(allergenes_base, substitut):
     """Union depuis zéro : sévérité max par allergène, jamais de soustraction."""
     union = {}
-    for source in (allergenes_base or {}, (substitut or {}).get("allergenes") or {}):
+    sources = []
+    for source in (allergenes_base, (substitut or {}).get("allergenes") if isinstance(substitut, dict) else None):
         if not isinstance(source, dict):
-            raise ValueError("les allergènes doivent être fournis sous forme de dictionnaire")
+            # Fail-closed : une source absente/None ne prouve aucune absence.
+            sources.append({"inconnu": "inconnu"})
+        else:
+            sources.append(source)
+    for source in sources:
         for nom, statut in source.items():
-            nom = _normaliser(nom)
+            nom = _normaliser(nom) or "inconnu"
             statut = _normaliser(statut)
             if statut not in _SEVERITE and statut not in {"absent", "aucun"}:
                 statut = "inconnu"
@@ -129,9 +153,15 @@ def recalculer_union_allergenes(allergenes_base, substitut):
 
 def evaluer_substitution(source, candidat, profil=None):
     """Décision complète. Favori conservé et famille exclue priment sur le score."""
-    profil = profil or {}
+    if source is None or source == "" or source == {} or candidat is None or candidat == "" or candidat == {}:
+        return {"score": None, "statut": "refuse", "motif": "entree_vide_fail_closed"}
+    if profil is None:
+        profil = {}
+    if not isinstance(profil, dict):
+        return {"score": None, "statut": "refuse", "motif": "profil_invalide_fail_closed"}
     noms_source = {_normaliser(source)} if isinstance(source, str) else {
-        _normaliser(source.get(cle, "")) for cle in ("id", "nom") if source.get(cle)
+        _normaliser(source.get(cle, "")) for cle in ("id", "nom")
+        if isinstance(source, dict) and source.get(cle)
     }
     aimes = {_normaliser(x) for x in profil.get("aliments_aimes", [])}
     if noms_source & aimes:

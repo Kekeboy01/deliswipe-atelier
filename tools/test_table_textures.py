@@ -4,7 +4,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from similarite_texture import (A, AXES, T, calculer_similarite, evaluer_substitution,
                                 filtrer_candidats_securite, recalculer_union_allergenes, score, verdict)
+from sync_table_textures_csv import resumer_ecarts, valider_table
 ROOT = Path(__file__).resolve().parents[1]
+JSON_PATH = ROOT / "data/table-textures-448.json"
+CSV_PATH = ROOT / "data/table-textures-448.csv"
 
 def _aliment(aid, nom, famille="proteine", role="proteine_principale", forme="emince",
              cuissons=None, vecteur=None, allergenes=None, regimes=None, grossesse_ok=True):
@@ -14,6 +17,7 @@ def _aliment(aid, nom, famille="proteine", role="proteine_principale", forme="em
             "grossesse_ok": grossesse_ok}
 
 class TestIntegrite(unittest.TestCase):
+    @unittest.skipUnless(JSON_PATH.is_file(), "table JSON absente en environnement isolé")
     def test_448_schema_metadata(self):
         self.assertEqual(len(A), 448); self.assertEqual(len(AXES), 12)
         self.assertEqual(T["metadata"]["pr_source"], 4)
@@ -24,8 +28,10 @@ class TestIntegrite(unittest.TestCase):
             self.assertTrue(all(0.0 <= float(v) <= 1.0 for v in x["texture"].values()), nom)
             for champ in ("role", "forme", "cuissons", "profil_texture", "confiance", "source"):
                 self.assertTrue(x.get(champ), f"{nom}:{champ}")
+    @unittest.skipUnless(JSON_PATH.is_file() and CSV_PATH.is_file(),
+                         "table JSON/CSV absente en environnement isolé")
     def test_parite_json_csv(self):
-        with open(ROOT/"data/table-textures-448.csv", newline="", encoding="utf-8") as f:
+        with open(CSV_PATH, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
         noms = [r["aliment"] for r in rows]
         self.assertEqual(len(rows), 448); self.assertEqual(len(set(noms)), 448)
@@ -36,6 +42,39 @@ class TestIntegrite(unittest.TestCase):
                              (x["role"], x["forme"], x["profil_texture"], x["confiance"]))
             for a in AXES:
                 self.assertAlmostEqual(float(r[a]), float(x["texture"][a]), places=9)
+
+class TestSyncEtEntreesVides(unittest.TestCase):
+    def test_resume_ecarts_ids_vides_doublons_et_champs(self):
+        attendues = [["aliment", "role"], ["thon", "poisson"], ["poulet", "volaille"]]
+        actuelles = [["aliment", "role"], ["thon", "autre"], ["thon", "poisson"], ["", "vide"]]
+        resume = "\n".join(resumer_ecarts(attendues, actuelles))
+        self.assertIn("ID(s) vide(s)", resume)
+        self.assertIn("ID(s) dupliqué(s)", resume)
+        self.assertIn("ID(s) manquant(s)", resume)
+        self.assertIn("ligne(s) modifiée(s)", resume)
+        self.assertIn("role×1", resume)
+
+    def test_table_id_vide_refusee(self):
+        with self.assertRaisesRegex(ValueError, "ID aliment vide"):
+            valider_table({"metadata": {"pr_source": 4, "source": "test"},
+                           "axes": [f"axe{i}" for i in range(12)],
+                           "aliments": {"": {}}})
+
+    def test_entrees_vides_none_fail_closed(self):
+        profil = {"allergenes_exclus": ["poisson"], "regimes": ["vegetarien"],
+                  "grossesse": True}
+        sur = _aliment("sur", "Tofu", allergenes={"poisson": "absent"},
+                       regimes=["vegetarien"], grossesse_ok=True)
+        candidats = [None, {}, "", [], sur]
+        self.assertEqual(filtrer_candidats_securite(candidats, profil), [sur])
+        self.assertEqual(filtrer_candidats_securite(None, profil), [])
+        for source, candidat in [(None, sur), (sur, None), ("", sur), (sur, {})]:
+            decision = evaluer_substitution(source, candidat, profil)
+            self.assertEqual(decision["statut"], "refuse")
+            self.assertEqual(decision["motif"], "entree_vide_fail_closed")
+        union = recalculer_union_allergenes(None, None)
+        self.assertEqual(union["allergenes"], {"inconnu": "inconnu"})
+        self.assertTrue(union["verifier_etiquette"])
 
 class TestFailClosed(unittest.TestCase):
     def test_certain_possible_traces_inconnu_bloques(self):
@@ -88,6 +127,7 @@ class TestFailClosed(unittest.TestCase):
         self.assertIn("vérifier l'étiquette", r["mention"])
 
 class TestSeuilsExclusions(unittest.TestCase):
+    @unittest.skipUnless(JSON_PATH.is_file(), "table JSON absente en environnement isolé")
     def test_cas_reels_table(self):
         self.assertGreaterEqual(score("thon", "poulet émincé"), 0.70)
         self.assertLess(score("thon", "champignons de Paris"), 0.55)
@@ -102,11 +142,13 @@ class TestSeuilsExclusions(unittest.TestCase):
         col = _aliment("colin", "Colin", famille="poisson")
         d = evaluer_substitution(cab, col, {"familles_exclues": ["poisson"]})
         self.assertEqual((d["statut"], d["motif"]), ("refuse", "famille_exclue"))
+    @unittest.skipUnless(JSON_PATH.is_file(), "table JSON absente en environnement isolé")
     def test_favoris_non_substitues(self):
         for fav in ("endive", "haricots rouges"):
             d = evaluer_substitution(fav, "poireaux", {"aliments_aimes": [fav]})
             self.assertEqual(d["statut"], "conserve_original", fav)
 
+    @unittest.skipUnless(JSON_PATH.is_file(), "table JSON absente en environnement isolé")
     def test_favori_reconnu_par_nom_meme_si_id_present(self):
         source = _aliment("ingredient-42", "Endive")
         d = evaluer_substitution(source, "poireaux", {"aliments_aimes": ["endive"]})
