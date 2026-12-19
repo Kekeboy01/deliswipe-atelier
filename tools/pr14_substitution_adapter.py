@@ -98,73 +98,69 @@ def _famille(cle):
 
 
 def evaluate_substitution(source, candidat, context=None):
+    """Vue de compatibilité des tests ; délègue toutes les décisions au moteur."""
     context = context or {}
     cle_source = normalize_ingredient_key(source)
     cle_candidat = normalize_ingredient_key(candidat)
-    entree_source = st.A.get(cle_source)
-    entree_candidat = st.A.get(cle_candidat)
-    if entree_source is None or entree_candidat is None:
+    if cle_source not in st.A or cle_candidat not in st.A:
         return {
-            "score": None,
-            "autoAccepted": False,
-            "group": None,
-            "groupGuardTriggered": False,
-            "blockedByUserFilter": False,
-            "rejectedAsBad": True,
+            "score": None, "autoAccepted": False, "group": None,
+            "groupGuardTriggered": False, "blockedByUserFilter": False,
+            "rejectedAsBad": True, "conserveOriginal": False,
             "reason": "unknown_key",
         }
-    score = st.score(cle_source, cle_candidat)
-    famille_source = _famille(cle_source)
-    famille_candidat = _famille(cle_candidat)
-    exclues = {_plier(g) for g in context.get("excludedGroups", [])}
-    blocked = _plier(famille_candidat) in exclues
-    guard = famille_candidat == "poisson" and famille_source != "poisson"
-    favoris = {normalize_ingredient_key(f) for f in context.get("aliments_aimes", [])}
-    conserve = cle_source in favoris
-    auto = bool(
-        score >= st.SEUIL_ACCEPTE and not blocked and not guard and not conserve
-    )
-    if conserve:
-        reason = "aliment_aime_non_substitue"
-    elif blocked:
-        reason = "famille_exclue"
-    elif guard:
-        reason = "garde_fou_groupe_poisson_directionnel"
-    elif score >= st.SEUIL_ACCEPTE:
-        reason = "similarite_texture"
-    elif score >= st.SEUIL_CONFIRMATION:
-        reason = "confirmation_requise"
-    else:
-        reason = "texture_denaturee"
+    profil = {
+        "aliments_aimes": [normalize_ingredient_key(x) for x in context.get("aliments_aimes", [])],
+        "familles_exclues": list(context.get("excludedGroups", [])),
+    }
+    decision = st.evaluer_substitution(cle_source, cle_candidat, profil)
+    score = decision.get("score")
+    motif = decision.get("motif", "")
     return {
         "score": score,
-        "autoAccepted": auto,
-        "group": entree_candidat.get("profil_texture"),
-        "groupGuardTriggered": guard,
-        "blockedByUserFilter": blocked,
-        "rejectedAsBad": bool(blocked or guard or score < st.SEUIL_CONFIRMATION),
-        "conserveOriginal": conserve,
-        "reason": reason,
+        "autoAccepted": decision.get("statut") == "accepte",
+        "group": st.A[cle_candidat].get("profil_texture"),
+        "groupGuardTriggered": motif == "garde_fou_groupe_poisson_directionnel",
+        "blockedByUserFilter": motif == "famille_exclue",
+        "rejectedAsBad": decision.get("statut") == "refuse",
+        "conserveOriginal": decision.get("statut") == "conserve_original",
+        "reason": motif,
     }
 
 
 def evaluate_benchmark():
+    """Recalcule chaque score depuis la table/moteur courant ; aucun score JSON
+    n'est utilisé pour décider si un candidat serait accepté aujourd'hui."""
     jeu = json.loads((ROOT / "data/jeu-essai-substitutions.json").read_text(encoding="utf-8"))
     prep = json.loads((ROOT / "data/vecteurs-preparation-40.json").read_text(encoding="utf-8"))
-    entrees = jeu["entrees"]
-    bons = [y for x in entrees for y in x["bons"]]
-    mauvais = [y for x in entrees for y in x["mauvais"]]
+    bons = [ (x["ingredient"], y) for x in jeu["entrees"] for y in x["bons"] ]
+    mauvais = [ (x["ingredient"], y) for x in jeu["entrees"] for y in x["mauvais"] ]
+    score_drift = 0
+    bon_sous_confirmation = 0
+    mauvais_acceptes = 0
+    for source, item in bons + mauvais:
+        candidat = item["remplacant"]
+        score_calcule = st.score(normalize_ingredient_key(source), normalize_ingredient_key(candidat))
+        if abs(float(item["score_actuel"]) - score_calcule) > 0.001:
+            score_drift += 1
+        decision = st.evaluer_substitution(
+            normalize_ingredient_key(source), normalize_ingredient_key(candidat), {}
+        )
+        if (source, item) in bons and (decision.get("score") is None or decision["score"] < st.SEUIL_CONFIRMATION):
+            bon_sous_confirmation += 1
+        if (source, item) in mauvais and decision.get("statut") == "accepte":
+            mauvais_acceptes += 1
     return {
         "goodCount": len(bons),
         "badCount": len(mauvais),
-        "badAutoAccepted": sum(1 for y in mauvais if y["score_actuel"] >= st.SEUIL_ACCEPTE),
-        "goodDiscrepancies": sum(1 for y in bons if y["ecart_connu"]),
+        "badAutoAccepted": mauvais_acceptes,
+        "goodBelowConfirmation": bon_sous_confirmation,
+        "scoreDrift": score_drift,
         "profilesCount": len({v.get("profil_texture") for v in st.A.values()}),
         "prepItemsCount": len(prep["aliments"]),
         "vectorsCount": sum(len(x["preparations"]) for x in prep["aliments"]),
         "criticalProfileAnomalies": sum(
-            1
-            for cle, profil in _ANOMALIES_CRITIQUES.items()
+            1 for cle, profil in _ANOMALIES_CRITIQUES.items()
             if st.A.get(cle, {}).get("profil_texture") == profil
         ),
     }
