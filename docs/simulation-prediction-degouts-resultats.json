@@ -1,0 +1,37 @@
+{
+  "n_utilisateurs_synthetiques": 240,
+  "cartes_test": 20,
+  "seuil_vrai_degot": 0.65,
+  "resume": {
+    "ancien_statique": {
+      "vrais_degouts": 2.2458,
+      "trouves_20": 1.2833,
+      "rappel_20": 0.3541,
+      "precision_cartes": 0.0642,
+      "declares_confirmes": 0.4792,
+      "faux_positifs": 0.1417,
+      "precision_declaration": 0.9494,
+      "brier_vs_probas_vraies": 0.0155
+    },
+    "actif_sequentiel": {
+      "vrais_degouts": 2.2458,
+      "trouves_20": 1.4208,
+      "rappel_20": 0.3773,
+      "precision_cartes": 0.071,
+      "declares_confirmes": 0.5083,
+      "faux_positifs": 0.125,
+      "precision_declaration": 0.9524,
+      "brier_vs_probas_vraies": 0.016
+    },
+    "actif_decouverte": {
+      "vrais_degouts": 2.2458,
+      "trouves_20": 1.425,
+      "rappel_20": 0.379,
+      "precision_cartes": 0.0713,
+      "declares_confirmes": 0.5292,
+      "faux_positifs": 0.1375,
+      "precision_declaration": 0.9516,
+      "brier_vs_probas_vraies": 0.0162
+    }
+  }
+}
