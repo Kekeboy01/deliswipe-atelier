@@ -46,8 +46,10 @@ tranche d'âge/foyer si disponible, avec shrinkage vers le prior global.
 2. La correction adoucit les axes sans les effacer : aimer les endives
    (souvent béchamel) ne prouve pas aimer toute amertume ; adorer les
    haricots rouges ne prouve pas aimer toutes les légumineuses.
-3. Confirmé seulement si carte-test directe passée **et** P ≥ 72 %, ou
-   P ≥ 82 % avec incertitude faible. Sinon : probable (≥ 62 %) ou à vérifier.
+3. Confirmé seulement si carte directe isolée passée **et** P ≥ 72 %, ou
+   correction explicite « jamais ». Aucune confirmation automatique sur la
+   seule prédiction, même P ≥ 82 %. Sinon : probable (≥ 62 %) ou à vérifier.
+   Un refus de repas composite ne confirme aucun ingrédient.
 4. Probable incertain → carte de confirmation : même suspect, autre base sûre,
    autre préparation, avant toute déclaration.
 5. Préparation/contexte : dominant cru +0,55 logit, discret cuit −0,55,
@@ -57,27 +59,32 @@ tranche d'âge/foyer si disponible, avec shrinkage vers le prior global.
 
 ## Calibration de confiance
 
-- Temperature scaling sur validations réelles séparées de l'entraînement :
-  `calibrer_temperature()` retourne température, Brier et ECE avant/après.
+- Temperature scaling ajustée sur un jeu de calibration, Brier/ECE calculés
+  uniquement sur validation indépendante ; température liée à
+  `version_modele` + `version_profil`, refusée pour une autre version.
 - Suivre par tranche de probabilité annoncée : si Daily dit 70 %, environ
   70 % doivent être de vrais dégoûts, sinon adoucir (température > 1).
 - Ne jamais afficher une probabilité comme une certitude ; wording Daily :
   « je soupçonne », « si je me trompe, dis-le-moi, j'apprends ».
 
-## Simulation (utilisateurs synthétiques, pas une promesse)
+## Simulation indépendante (utilisateurs synthétiques, pas une promesse)
 
-240 utilisateurs synthétiques, 20 repas de calibration dilués puis 20 cartes-test.
-Vrai dégoût = probabilité latente ≥ 65 % (moyenne 2,25/utilisateur).
+Correctifs GPT du 19 déc. : voir `docs/rapport-correctifs-gpt-pr11.md`.
+Mono-ingrédient = vraisemblance exacte du générateur ; composite = approximation
+diluée documentée. Simulation remesurée : 1 000 utilisateurs, 5 graines,
+priors décalés, 30 % d'atypiques, traits/bases/appétits perturbés, effets
+aléatoires par aliment, bruit de réponse 3-7 %, évaluation hors calibration,
+confirmations branchées via `prochaine_action()`.
 
-| Stratégie | Vrais dégoûts trouvés/20 | Rappel | Faux positifs/utilisateur | Précision des confirmés |
+| Stratégie | Trouvés/20 | Rappel | Faux positifs/utilisateur | Précision pooled confirmés |
 |---|---:|---:|---:|---:|
-| Ancien statique top-suspects | 1,28 | 35,4 % | 0,142 | 94,9 % |
-| **Actif séquentiel** | **1,42** | **37,7 %** | **0,125** | **95,2 %** |
+| Ancien statique | 1,505 | 45,9 % | 0,089 | 79,3 % |
+| Actif séquentiel + confirmations | 1,541 | 46,4 % | 0,093 | 85,7 % |
 
-Gain modeste mais réel dans ce modèle : +11 % de dégoûts trouvés, moins de
-faux positifs. Le gain principal attendu en vrai viendra de priors testeurs
-réels, de traits d'aliments calibrés sur la table 448 et de cartes-test
-appétissantes (base sûre) qui isolent le suspect sans dégoûter du plat entier.
+Gain relatif trouvés : +2,4 %, IC95 bootstrap [-0,3 % ; +5,5 %]. L'ancien
++11 % (même processus génératif que le modèle, une graine) n'est pas conservé
+comme acquis. Bénéfice net : plus de confirmés déclarés, meilleure précision
+pooled, au prix de cartes de confirmation. À mesurer sur vrais testeurs.
 
 ## Branchement Claude (si Jérémy valide)
 
@@ -97,5 +104,6 @@ appétissantes (base sûre) qui isolent le suspect sans dégoûter du plat entie
 ## Fichiers
 
 - `tools/prediction_degouts_active.py` — prototype posterior + choix actif
-- `tools/test_prediction_degouts_active.py` — 18/18 tests verts
+- `tools/test_prediction_degouts_active.py` — 59/59 tests verts
+- `docs/rapport-correctifs-gpt-pr11.md` — avant/après, limites, testeurs
 - `tools/simulation_precision.py` + `simulation-resultats.json`
