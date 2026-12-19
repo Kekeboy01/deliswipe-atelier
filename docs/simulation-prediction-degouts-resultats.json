@@ -1,0 +1,397 @@
+{
+  "protocole": {
+    "utilisateurs_synthetiques_total": 1000,
+    "utilisateurs_par_graine": 200,
+    "graines": [
+      20261219,
+      20261220,
+      20261221,
+      20261222,
+      20261223
+    ],
+    "cartes_calibration": 20,
+    "cartes_test": 20,
+    "seuil_vrai_degot_latent": 0.65,
+    "evaluation": "aliments hors calibration uniquement",
+    "processus_vrai": [
+      "priors décalés par graine (moyenne, dispersion, mélange)",
+      "15 % atypiques axe dominant, 15 % atypiques globaux",
+      "bases, traits et appétits vrais perturbés, effets aléatoires par aliment",
+      "bruit de réponse 3 à 7 % selon graine",
+      "réponses de calibration appariées entre stratégies",
+      "actif branché sur prochaine_action() avec confirmations",
+      "température ajustée utilisateurs pairs, Brier/ECE utilisateurs impairs"
+    ],
+    "types_utilisateurs": {
+      "atypique_global_difficile": 91,
+      "population_priors_decales": 691,
+      "atypique_axe_dominant": 141,
+      "atypique_global_tolérant": 77
+    }
+  },
+  "resume": {
+    "ancien_statique": {
+      "vrais_degouts_hors_calibration": {
+        "moyenne": 1.869,
+        "ic95": [
+          1.7194,
+          2.0186
+        ]
+      },
+      "trouves_20": {
+        "moyenne": 1.505,
+        "ic95": [
+          1.3869,
+          1.6231
+        ]
+      },
+      "rappel_20": {
+        "moyenne": 0.4589,
+        "ic95": [
+          0.4312,
+          0.4865
+        ]
+      },
+      "precision_cartes": {
+        "moyenne": 0.0752,
+        "ic95": [
+          0.0693,
+          0.0812
+        ]
+      },
+      "cartes_uniques": {
+        "moyenne": 20.0,
+        "ic95": [
+          20.0,
+          20.0
+        ]
+      },
+      "cartes_confirmation": {
+        "moyenne": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ]
+      },
+      "declares_confirmes": {
+        "moyenne": 0.43,
+        "ic95": [
+          0.3681,
+          0.4919
+        ]
+      },
+      "faux_positifs": {
+        "moyenne": 0.089,
+        "ic95": [
+          0.0634,
+          0.1146
+        ]
+      },
+      "declares_probables": {
+        "moyenne": 5.501,
+        "ic95": [
+          5.3093,
+          5.6927
+        ]
+      },
+      "brier_vs_probas_vraies_hors_calibration": {
+        "moyenne": 0.0193,
+        "ic95": [
+          0.0186,
+          0.02
+        ]
+      },
+      "precision_declaration_pooled": 0.793,
+      "calibration_temperature_validation_independante": {
+        "temperature": 1.1,
+        "n_calibration": 20000,
+        "n_validation": 20000,
+        "methode": "validation_independante_fournie",
+        "version_modele": "prediction-degouts-active-v2-correctifs-gpt",
+        "version_profil": "prototype-defaut",
+        "avant_brier_ece_validation": [
+          0.1605,
+          0.0208
+        ],
+        "apres_brier_ece_validation": [
+          0.1601,
+          0.0096
+        ]
+      }
+    },
+    "actif_sequentiel": {
+      "vrais_degouts_hors_calibration": {
+        "moyenne": 1.869,
+        "ic95": [
+          1.7194,
+          2.0186
+        ]
+      },
+      "trouves_20": {
+        "moyenne": 1.541,
+        "ic95": [
+          1.4206,
+          1.6614
+        ]
+      },
+      "rappel_20": {
+        "moyenne": 0.4641,
+        "ic95": [
+          0.4354,
+          0.4928
+        ]
+      },
+      "precision_cartes": {
+        "moyenne": 0.0771,
+        "ic95": [
+          0.071,
+          0.0831
+        ]
+      },
+      "cartes_uniques": {
+        "moyenne": 17.007,
+        "ic95": [
+          16.8129,
+          17.2011
+        ]
+      },
+      "cartes_confirmation": {
+        "moyenne": 4.146,
+        "ic95": [
+          3.8898,
+          4.4022
+        ]
+      },
+      "declares_confirmes": {
+        "moyenne": 0.652,
+        "ic95": [
+          0.5701,
+          0.7339
+        ]
+      },
+      "faux_positifs": {
+        "moyenne": 0.093,
+        "ic95": [
+          0.0668,
+          0.1192
+        ]
+      },
+      "declares_probables": {
+        "moyenne": 4.144,
+        "ic95": [
+          4.0056,
+          4.2824
+        ]
+      },
+      "brier_vs_probas_vraies_hors_calibration": {
+        "moyenne": 0.0193,
+        "ic95": [
+          0.0185,
+          0.0201
+        ]
+      },
+      "precision_declaration_pooled": 0.8574,
+      "calibration_temperature_validation_independante": {
+        "temperature": 1.1,
+        "n_calibration": 20000,
+        "n_validation": 20000,
+        "methode": "validation_independante_fournie",
+        "version_modele": "prediction-degouts-active-v2-correctifs-gpt",
+        "version_profil": "prototype-defaut",
+        "avant_brier_ece_validation": [
+          0.1615,
+          0.0247
+        ],
+        "apres_brier_ece_validation": [
+          0.1609,
+          0.0136
+        ]
+      }
+    }
+  },
+  "differences_actif_moins_statique_appariees": {
+    "trouves_20": {
+      "moyenne": 0.036,
+      "ic95": [
+        -0.0061,
+        0.0781
+      ]
+    },
+    "rappel_20": {
+      "moyenne": 0.0052,
+      "ic95": [
+        -0.0064,
+        0.0168
+      ]
+    },
+    "faux_positifs": {
+      "moyenne": 0.004,
+      "ic95": [
+        -0.0266,
+        0.0346
+      ]
+    },
+    "declares_confirmes": {
+      "moyenne": 0.222,
+      "ic95": [
+        0.159,
+        0.285
+      ]
+    },
+    "trouves_20_gain_relatif": {
+      "gain_relatif_pct": 2.39,
+      "ic95_bootstrap_pct": [
+        -0.27,
+        5.45
+      ]
+    }
+  },
+  "par_graine": {
+    "20261219": {
+      "ancien_statique": {
+        "vrais_degouts_hors_calibration": 2.475,
+        "trouves_20": 1.97,
+        "rappel_20": 0.5045,
+        "precision_cartes": 0.0985,
+        "cartes_uniques": 20.0,
+        "cartes_confirmation": 0.0,
+        "declares_confirmes": 0.61,
+        "faux_positifs": 0.125,
+        "declares_probables": 6.05,
+        "brier_vs_probas_vraies_hors_calibration": 0.0204
+      },
+      "actif_sequentiel": {
+        "vrais_degouts_hors_calibration": 2.475,
+        "trouves_20": 2.005,
+        "rappel_20": 0.5114,
+        "precision_cartes": 0.1003,
+        "cartes_uniques": 16.745,
+        "cartes_confirmation": 4.67,
+        "declares_confirmes": 0.915,
+        "faux_positifs": 0.11,
+        "declares_probables": 4.35,
+        "brier_vs_probas_vraies_hors_calibration": 0.0209
+      },
+      "bruit_reponse": 0.0596,
+      "part_aversion_forte": 0.1791
+    },
+    "20261220": {
+      "ancien_statique": {
+        "vrais_degouts_hors_calibration": 1.61,
+        "trouves_20": 1.27,
+        "rappel_20": 0.3962,
+        "precision_cartes": 0.0635,
+        "cartes_uniques": 20.0,
+        "cartes_confirmation": 0.0,
+        "declares_confirmes": 0.295,
+        "faux_positifs": 0.055,
+        "declares_probables": 5.365,
+        "brier_vs_probas_vraies_hors_calibration": 0.0188
+      },
+      "actif_sequentiel": {
+        "vrais_degouts_hors_calibration": 1.61,
+        "trouves_20": 1.31,
+        "rappel_20": 0.4066,
+        "precision_cartes": 0.0655,
+        "cartes_uniques": 17.115,
+        "cartes_confirmation": 3.785,
+        "declares_confirmes": 0.41,
+        "faux_positifs": 0.08,
+        "declares_probables": 4.01,
+        "brier_vs_probas_vraies_hors_calibration": 0.0192
+      },
+      "bruit_reponse": 0.0361,
+      "part_aversion_forte": 0.2387
+    },
+    "20261221": {
+      "ancien_statique": {
+        "vrais_degouts_hors_calibration": 1.475,
+        "trouves_20": 1.205,
+        "rappel_20": 0.4343,
+        "precision_cartes": 0.0603,
+        "cartes_uniques": 20.0,
+        "cartes_confirmation": 0.0,
+        "declares_confirmes": 0.375,
+        "faux_positifs": 0.1,
+        "declares_probables": 5.215,
+        "brier_vs_probas_vraies_hors_calibration": 0.018
+      },
+      "actif_sequentiel": {
+        "vrais_degouts_hors_calibration": 1.475,
+        "trouves_20": 1.265,
+        "rappel_20": 0.4518,
+        "precision_cartes": 0.0633,
+        "cartes_uniques": 17.295,
+        "cartes_confirmation": 3.76,
+        "declares_confirmes": 0.605,
+        "faux_positifs": 0.085,
+        "declares_probables": 3.845,
+        "brier_vs_probas_vraies_hors_calibration": 0.0184
+      },
+      "bruit_reponse": 0.0487,
+      "part_aversion_forte": 0.1932
+    },
+    "20261222": {
+      "ancien_statique": {
+        "vrais_degouts_hors_calibration": 1.755,
+        "trouves_20": 1.48,
+        "rappel_20": 0.4939,
+        "precision_cartes": 0.074,
+        "cartes_uniques": 20.0,
+        "cartes_confirmation": 0.0,
+        "declares_confirmes": 0.405,
+        "faux_positifs": 0.085,
+        "declares_probables": 5.295,
+        "brier_vs_probas_vraies_hors_calibration": 0.0192
+      },
+      "actif_sequentiel": {
+        "vrais_degouts_hors_calibration": 1.755,
+        "trouves_20": 1.495,
+        "rappel_20": 0.488,
+        "precision_cartes": 0.0747,
+        "cartes_uniques": 17.1,
+        "cartes_confirmation": 4.08,
+        "declares_confirmes": 0.595,
+        "faux_positifs": 0.065,
+        "declares_probables": 4.325,
+        "brier_vs_probas_vraies_hors_calibration": 0.0179
+      },
+      "bruit_reponse": 0.0529,
+      "part_aversion_forte": 0.2169
+    },
+    "20261223": {
+      "ancien_statique": {
+        "vrais_degouts_hors_calibration": 2.03,
+        "trouves_20": 1.6,
+        "rappel_20": 0.4655,
+        "precision_cartes": 0.08,
+        "cartes_uniques": 20.0,
+        "cartes_confirmation": 0.0,
+        "declares_confirmes": 0.465,
+        "faux_positifs": 0.08,
+        "declares_probables": 5.58,
+        "brier_vs_probas_vraies_hors_calibration": 0.0201
+      },
+      "actif_sequentiel": {
+        "vrais_degouts_hors_calibration": 2.03,
+        "trouves_20": 1.63,
+        "rappel_20": 0.4626,
+        "precision_cartes": 0.0815,
+        "cartes_uniques": 16.78,
+        "cartes_confirmation": 4.435,
+        "declares_confirmes": 0.735,
+        "faux_positifs": 0.125,
+        "declares_probables": 4.19,
+        "brier_vs_probas_vraies_hors_calibration": 0.0199
+      },
+      "bruit_reponse": 0.0509,
+      "part_aversion_forte": 0.1553
+    }
+  },
+  "limites": [
+    "utilisateurs synthétiques, priors et traits prototypes non calibrés testeurs",
+    "vrai dégoût défini par seuil latent 65 %, convention de simulation",
+    "préparations et bases sûres représentées par offsets logit simples",
+    "catalogue prototype 60 aliments, pas table 448 ni repas réels complets"
+  ]
+}
