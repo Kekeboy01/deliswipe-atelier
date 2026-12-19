@@ -146,5 +146,54 @@ class TestMoteurUnifie(unittest.TestCase):
         self.assertGreater(r["fausses_adaptations_evitees"], 0)
 
 
+    def test_predictions_foyer_ne_fabriquent_pas_une_preuve(self):
+        membres = [
+            {"predictions": {"thon": {"p": .92, "incertitude": .12,
+                                      "preuve_directe": False}}},
+            {"predictions": {"thon": {"p": .20, "incertitude": .10,
+                                      "preuve_directe": True}}},
+        ]
+        profil = fusionner_profils(membres)
+        from tools.moteur_unifie import _etat_prediction
+        etat, _ = _etat_prediction({"nom": "thon"}, profil)
+        self.assertEqual(etat, "confirmation")
+
+    def test_aliment_aime_ne_contourne_pas_prediction_incertaine(self):
+        membre = {"aliments_aimes": ["thon"],
+                  "predictions": {"thon": {"p": .70, "incertitude": .70,
+                                           "preuve_directe": False}}}
+        d = preparer_carte_unifiee(recette(), candidats(), [membre])
+        self.assertEqual(d["statut"], "confirmation_requise")
+        self.assertIn("thon", [c["nom"] for c in d["composants"]])
+
+    def test_budget_strict_bloque_ajout_qui_depasse(self):
+        r = recette(aliment("poulet", role="principal"))
+        r["composants"] = r["composants"][:1]
+        pool = [
+            aliment("riz cher", "feculent", "cereale", [.2] * 12, prix=8.0),
+            aliment("salade", "legume", "legume", [.2] * 12, prix=2.0),
+        ]
+        d = preparer_carte_unifiee(r, pool, [{}],
+                                   {"budget_strict": True, "budget_portion": 5.0})
+        self.assertEqual(d["statut"], "bloquee")
+        self.assertEqual(d["motif"], "repas_incomplet_sans_feculent")
+
+    def test_feedback_distinguishes_positive_and_negative_swipes(self):
+        positif = attribuer_feedback(["thon", "olives"], passe=True, central="thon")
+        negatif = attribuer_feedback(["thon", "olives"], passe=False, central="thon")
+        self.assertEqual(positif["direction"], 1)
+        self.assertEqual(negatif["direction"], -1)
+        self.assertEqual(positif["poids"], negatif["poids"])
+
+    def test_audit_ne_valide_pas_une_confirmation_en_attente(self):
+        self.assertIn("decision_non_auditable:confirmation_requise",
+                      auditer_decision({"statut": "confirmation_requise"}, [{}]))
+
+    def test_profil_allergene_mal_forme_bloque(self):
+        d = preparer_carte_unifiee(recette(), candidats(),
+                                   [{"allergenes_exclus": "poisson"}])
+        self.assertEqual(d["statut"], "bloquee")
+
+
 if __name__ == "__main__":
     unittest.main()
