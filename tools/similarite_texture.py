@@ -114,9 +114,14 @@ def recalculer_union_allergenes(allergenes_base, substitut):
     """Union depuis zéro : sévérité max par allergène, jamais de soustraction."""
     union = {}
     for source in (allergenes_base or {}, (substitut or {}).get("allergenes") or {}):
+        if not isinstance(source, dict):
+            raise ValueError("les allergènes doivent être fournis sous forme de dictionnaire")
         for nom, statut in source.items():
-            statut = str(statut).lower()
-            if nom not in union or _SEVERITE.get(statut, 1) > _SEVERITE.get(union[nom], 1):
+            nom = _normaliser(nom)
+            statut = _normaliser(statut)
+            if statut not in _SEVERITE and statut not in {"absent", "aucun"}:
+                statut = "inconnu"
+            if nom not in union or _SEVERITE.get(statut, 0) > _SEVERITE.get(union[nom], 0):
                 union[nom] = statut
     verifier = any(s in {"possible", "traces", "inconnu"} for s in union.values())
     return {"allergenes": union, "verifier_etiquette": verifier,
