@@ -44,6 +44,10 @@ def collecter_confirmations():
     return sorted(lignes, key=lambda x: (x["source"].casefold(), x["candidat"].casefold()))
 
 
+def _cellule(value):
+    return str(value or "").replace("|", "\\|").replace("\n", " ").strip()
+
+
 def rendre_markdown(lignes):
     lignes_md = [
         "# Relecture chef — mauvais candidats encore en confirmation",
@@ -58,15 +62,15 @@ def rendre_markdown(lignes):
         "pas une vérité métier. Le chef doit juger le rôle dans la recette, "
         "le goût, l'humidité, la cuisson et les quantités.",
         "",
-        "| Ingrédient remplacé | Candidat | Score texture brut | Fonction source → candidat | Motif moteur |",
-        "|---|---|---:|---|---|",
+        "| Ingrédient remplacé | Candidat | Score texture brut | Fonction source → candidat | Motif moteur | Raison historique |",
+        "|---|---|---:|---|---|---|",
     ]
     for x in lignes:
         fonction = f'{x["fonction_source"]} → {x["fonction_candidat"]}'
-        motif = x["motif_moteur"].replace("|", "\\|")
         lignes_md.append(
-            f'| {x["source"]} | {x["candidat"]} | {x["score_brut"]} | '
-            f'{fonction} | {motif} |'
+            f'| {_cellule(x["source"])} | {_cellule(x["candidat"])} | '
+            f'{_cellule(x["score_brut"])} | {_cellule(fonction)} | '
+            f'{_cellule(x["motif_moteur"])} | {_cellule(x["raison_historique"])} |'
         )
     lignes_md += [
         "",
@@ -86,8 +90,7 @@ def main():
     if not st.TABLE_DISPONIBLE:
         print("ERREUR: table textures absente; rapport non généré.", file=sys.stderr)
         return 2
-    lignes = collecter_confirmations()
-    rapport = rendre_markdown(lignes)
+    rapport = rendre_markdown(collecter_confirmations())
     print(rapport, end="")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
