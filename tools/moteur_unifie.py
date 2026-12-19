@@ -109,6 +109,12 @@ def fusionner_profils(membres) -> dict:
     }
     aimes_par_membre = []
     for membre in membres:
+        for champ in ("allergenes_exclus", "regimes", "familles_exclues",
+                      "aliments_aimes", "aliments_jamais", "degouts_confirmes"):
+            if champ in membre and not isinstance(membre[champ], (list, tuple, set)):
+                return {"valide": False, "motif": f"{champ}_invalide_fail_closed"}
+        if "grossesse" in membre and not isinstance(membre["grossesse"], bool):
+            return {"valide": False, "motif": "grossesse_invalide_fail_closed"}
         fusion["allergenes_exclus"] |= _ensemble(membre.get("allergenes_exclus"))
         fusion["regimes"] |= _ensemble(membre.get("regimes")) - {"omnivore"}
         fusion["grossesse"] = fusion["grossesse"] or membre.get("grossesse") is True
@@ -116,21 +122,29 @@ def fusionner_profils(membres) -> dict:
         fusion["aliments_jamais"] |= _ensemble(membre.get("aliments_jamais"))
         fusion["degouts_confirmes"] |= _ensemble(membre.get("degouts_confirmes"))
         aimes_par_membre.append(_ensemble(membre.get("aliments_aimes")))
-        predictions = membre.get("predictions") or {}
+        predictions = membre.get("predictions", {})
         if not isinstance(predictions, dict):
             return {"valide": False, "motif": "predictions_invalides_fail_closed"}
         for nom, pred in predictions.items():
             if not isinstance(pred, dict):
                 return {"valide": False, "motif": "predictions_invalides_fail_closed"}
+            p, incertitude = pred.get("p"), pred.get("incertitude")
+            preuve = pred.get("preuve_directe", False)
+            if (isinstance(p, bool) or not isinstance(p, (int, float))
+                    or not math.isfinite(float(p)) or not 0 <= float(p) <= 1
+                    or isinstance(incertitude, bool)
+                    or not isinstance(incertitude, (int, float))
+                    or not math.isfinite(float(incertitude))
+                    or not 0 <= float(incertitude) <= 1
+                    or not isinstance(preuve, bool) or not normaliser(nom)):
+                return {"valide": False, "motif": "prediction_hors_plage_ou_invalide_fail_closed"}
             cle = normaliser(nom)
-            actuel = fusion["predictions"].get(cle, {
-                "p": 0.0, "incertitude": 0.0, "preuve_directe": False})
-            actuel["p"] = max(actuel["p"], _borne01(pred.get("p")))
-            actuel["incertitude"] = max(
-                actuel["incertitude"], _borne01(pred.get("incertitude"), 1.0))
-            actuel["preuve_directe"] = bool(
-                actuel["preuve_directe"] or pred.get("preuve_directe") is True)
-            fusion["predictions"][cle] = actuel
+            fusion["predictions"].setdefault(cle, {"observations": []})
+            # Garder les observations complètes : ne jamais fabriquer une
+            # preuve en mélangeant p/uncertitude d'un membre et preuve d'un autre.
+            fusion["predictions"][cle]["observations"].append({
+                "p": float(p), "incertitude": float(incertitude),
+                "preuve_directe": preuve})
     tous_aimes = set().union(*aimes_par_membre) if aimes_par_membre else set()
     interdits_gout = fusion["aliments_jamais"] | fusion["degouts_confirmes"]
     fusion["conflits_gout"] = tous_aimes & interdits_gout
@@ -173,16 +187,22 @@ def _motif_dur(aliment, profil):
 
 def _etat_prediction(aliment, profil):
     noms = _noms(aliment)
-    preds = [profil["predictions"][n] for n in noms if n in profil["predictions"]]
-    if not preds:
+    observations = []
+    for nom in noms:
+        entree = profil["predictions"].get(nom, {})
+        observations.extend(entree.get("observations", []))
+    if not observations:
         return "aucune", None
-    pred = max(preds, key=lambda x: x["p"])
-    if pred["p"] >= P_DEGOUT_ACTION and pred["incertitude"] <= INCERTITUDE_MAX_ACTION \
-            and pred["preuve_directe"]:
-        return "actionnable", pred
-    if pred["p"] >= P_DEGOUT_CONFIRMATION:
-        return "confirmation", pred
-    return "faible", pred
+    actionnables = [p for p in observations
+                    if p["p"] >= P_DEGOUT_ACTION
+                    and p["incertitude"] <= INCERTITUDE_MAX_ACTION
+                    and p["preuve_directe"]]
+    if actionnables:
+        return "actionnable", max(actionnables, key=lambda x: x["p"])
+    confirmations = [p for p in observations if p["p"] >= P_DEGOUT_CONFIRMATION]
+    if confirmations:
+        return "confirmation", max(confirmations, key=lambda x: x["p"])
+    return "faible", max(observations, key=lambda x: x["p"])
 
 
 def _candidat_interdit_gout(candidat, profil) -> bool:
@@ -202,10 +222,10 @@ def _score_candidat(source, candidat, contexte, deja_choisis):
     prix = candidat.get("prix")
     prix_connu = isinstance(prix, (int, float)) and math.isfinite(float(prix)) and float(prix) >= 0
     budget = contexte.get("budget_portion")
-    if contexte.get("budget_strict") and not prix_connu:
-        return None
-    if contexte.get("budget_strict") and isinstance(budget, (int, float)) \
-            and prix_connu and float(prix) > float(budget):
+    budget_valide = (isinstance(budget, (int, float)) and not isinstance(budget, bool)
+                     and math.isfinite(float(budget)) and float(budget) >= 0)
+    if contexte.get("budget_strict") and (
+            not prix_connu or not budget_valide or float(prix) > float(budget)):
         return None
     score_budget = 0.5
     if prix_connu and isinstance(budget, (int, float)) and float(budget) > 0:
@@ -297,17 +317,17 @@ def preparer_carte_unifiee(recette, candidats, membres, contexte=None) -> dict:
         etat_pred, pred = _etat_prediction(composant, profil)
         aime = bool(noms & profil["aliments_aimes"])
         conflit = bool(noms & profil["conflits_gout"])
-        if motif_dur is None and aime and not conflit:
-            finaux.append(deepcopy(composant))
-            deja_choisis |= noms
-            trace.append(f"{composant.get('nom')} : aimé et sûr, conservé")
-            continue
         if motif_dur is None and etat_pred == "confirmation":
             confirmations.append({"aliment": composant.get("nom"),
                                   "motif": "prediction_incertaine",
                                   "prediction": pred})
             finaux.append(deepcopy(composant))
             trace.append(f"{composant.get('nom')} : prédiction incertaine, confirmation avant adaptation")
+            continue
+        if motif_dur is None and etat_pred != "actionnable" and aime and not conflit:
+            finaux.append(deepcopy(composant))
+            deja_choisis |= noms
+            trace.append(f"{composant.get('nom')} : aimé et sûr, conservé")
             continue
         if motif_dur is None and etat_pred != "actionnable":
             finaux.append(deepcopy(composant))
@@ -353,7 +373,14 @@ def preparer_carte_unifiee(recette, candidats, membres, contexte=None) -> dict:
                      + 0.35 * _borne01(candidat.get("association"), .5)
                      + 0.20 * _borne01(candidat.get("contexte"), .5)
                      + 0.10 * _borne01(candidat.get("frigo"), 0))
-            if contexte.get("budget_strict") and not isinstance(candidat.get("prix"), (int, float)):
+            prix = candidat.get("prix")
+            budget = contexte.get("budget_portion")
+            prix_valide = (isinstance(prix, (int, float)) and not isinstance(prix, bool)
+                           and math.isfinite(float(prix)) and float(prix) >= 0)
+            budget_valide = (isinstance(budget, (int, float)) and not isinstance(budget, bool)
+                             and math.isfinite(float(budget)) and float(budget) >= 0)
+            if contexte.get("budget_strict") and (
+                    not prix_valide or not budget_valide or float(prix) > float(budget)):
                 continue
             options.append((score, candidat))
         if not options:
@@ -393,14 +420,18 @@ def attribuer_feedback(composants, passe: bool, central=None) -> dict:
     noms = [n for n in noms if n]
     if not noms:
         return {"poids": {}, "confirme_degout": False, "force": 0.0}
+    sentiment = "positif" if passe else "negatif"
+    direction = 1 if passe else -1
     if len(noms) == 1:
-        return {"poids": {noms[0]: 1.0}, "confirme_degout": False, "force": 1.0,
-                "note": "preuve directe à transmettre au prédicteur, pas auto-confirmation ici"}
+        return {"poids": {noms[0]: 1.0}, "confirme_degout": False,
+                "force": 1.0, "sentiment": sentiment, "direction": direction,
+                "note": "signal individuel à transmettre au prédicteur, pas auto-confirmation ici"}
     brut = {n: (1.0 if normaliser(n) == normaliser(central) else 0.38) for n in noms}
     total = sum(brut.values())
     return {"poids": {n: round(w / total, 4) for n, w in brut.items()},
             "confirme_degout": False, "force": 0.42,
-            "note": "refus composite dilué : aucun ingrédient condamné isolément"}
+            "sentiment": sentiment, "direction": direction,
+            "note": "feedback composite dilué : aucun ingrédient condamné isolément"}
 
 
 def auditer_decision(decision, membres) -> list[str]:
@@ -408,8 +439,9 @@ def auditer_decision(decision, membres) -> list[str]:
     erreurs = []
     if not isinstance(decision, dict):
         return ["decision_invalide"]
-    if decision.get("statut") not in {"originale", "reconstituee"}:
-        return erreurs
+    statut = decision.get("statut")
+    if statut not in {"originale", "reconstituee"}:
+        return [f"decision_non_auditable:{statut or 'absent'}"]
     profil = fusionner_profils(membres)
     if not profil.get("valide"):
         return ["profil_invalide"]
