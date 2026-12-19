@@ -80,16 +80,19 @@ annoncées et l'implémentation :
   valeurs par défaut.
 - Un aliment aimé ne court-circuite plus une prédiction qui exige une
   confirmation.
-- Le budget strict est appliqué aussi aux ajouts de complétude : prix et
-  budget doivent être numériques, finis, non négatifs et le prix doit
-  rester sous le plafond.
+- Le budget strict est appliqué aux substitutions, aux ajouts et au coût
+  total du repas final : prix et budget doivent être numériques, finis,
+  non négatifs, chaque coût doit être connu et la somme doit rester sous
+  le plafond.
+- Les ajouts de complétude évitent maintenant de réintroduire un ingrédient
+  déjà présent sous un autre rôle.
 - Le feedback distingue maintenant swipe positif et négatif.
 - L'audit signale explicitement les décisions en attente ou non éligibles
   au lieu de renvoyer une liste d'erreurs vide.
 
 ## Tests
 
-`tools/test_moteur_unifie.py` : 19 tests, dont six nouveaux tests de
+`tools/test_moteur_unifie.py` : 20 tests, dont sept nouveaux tests de
 non-régression sur la fusion des preuves, les aliments aimés, le budget
 des ajouts, la polarité du feedback, l'audit des confirmations et les
 profils mal formés.
