@@ -107,3 +107,12 @@ Prototype, rien branché app/prod. Méthode : 100 ingrédients les plus fréquen
 
 ⚠ = écart connu jugement/score actuel : à corriger dans la table des 448 (profil ou vecteur), pas à accepter comme verdict.
 Cas de Jérémy : thon → champignons de Paris doit rester refusé (voir mauvais de « thon ») ; endives aimées et haricots rouges adorés ne déclenchent aucune reconstitution (favoris conservés).
+
+
+## Limite d'interprétation — à ne pas confondre
+
+Les listes historiques `bons` et `mauvais` décrivent d'abord une proximité de profil/texture dans le jeu d'essai. Elles ne constituent pas une validation culinaire universelle et ne prouvent jamais qu'un ingrédient peut remplacer l'autre dans n'importe quelle recette.
+
+La compatibilité culinaire dépend aussi du rôle dans la recette, du goût, du pouvoir sucrant/salant, de l'humidité, de la tenue à la cuisson, des quantités et du résultat recherché. Par exemple, farine, sucre et levure peuvent partager un profil poudreux sans être des substituts culinaires.
+
+Les scores du moteur sont maintenant recalculés à l'exécution des tests à partir de la table courante. Le champ historique `score_actuel` du JSON sert uniquement à détecter une dérive de données ; il ne décide plus de l'acceptation. Une proximité de texture n'est jamais, à elle seule, une autorisation de substitution.
