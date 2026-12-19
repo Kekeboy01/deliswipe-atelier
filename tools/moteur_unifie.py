@@ -464,7 +464,15 @@ def auditer_decision(decision, membres) -> list[str]:
     profil = fusionner_profils(membres)
     if not profil.get("valide"):
         return ["profil_invalide"]
-    composants = decision.get("composants") or []
+    composants = decision.get("composants")
+    if not isinstance(composants, list) or not composants or any(
+            not isinstance(c, dict) for c in composants):
+        return ["composants_invalides_fail_closed"]
+    if decision.get("confirmations"):
+        erreurs.append("confirmation_inattendue_dans_decision_acceptee")
+    union_attendue = _union_finale(composants)
+    if decision.get("allergenes") != union_attendue:
+        erreurs.append("union_allergenes_incoherente")
     roles = {_role(c) for c in composants}
     for role in ROLES_REPAS:
         if role not in roles:
