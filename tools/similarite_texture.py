@@ -7,7 +7,7 @@ Après substitution : recalcul d'union des allergènes depuis zéro et mention
 « possiblement présent, vérifier l'étiquette » dès qu'un possible/traces/
 inconnu subsiste. Seuils : >=0,70 accepté ; 0,55-0,70 confirmation ; <0,55 refus.
 """
-import json, math
+import json, math, unicodedata
 from pathlib import Path
 T = json.loads((Path(__file__).resolve().parents[1] / "data/table-textures-448.json").read_text(encoding="utf-8"))
 AXES = T["axes"]; A = T["aliments"]
@@ -17,19 +17,42 @@ _SEVERITE = {"inconnu": 1, "traces": 2, "possible": 3, "certain": 4}
 
 def _vec(x):
     if isinstance(x, str):
-        return [float(A[x]["texture"][a]) for a in AXES]
-    t = x.get("texture") or x.get("vecteur_texture") or x.get("vecteur")
-    if isinstance(t, dict):
-        return [float(t[a]) for a in AXES]
-    return [float(v) for v in t]
+        if x not in A:
+            raise ValueError(f"aliment absent de la table texture : {x}")
+        valeurs = [A[x]["texture"][a] for a in AXES]
+    elif isinstance(x, dict):
+        t = x.get("texture") or x.get("vecteur_texture") or x.get("vecteur")
+        if isinstance(t, dict):
+            if set(t) != set(AXES):
+                raise ValueError("le vecteur texture doit contenir exactement les 12 axes")
+            valeurs = [t[a] for a in AXES]
+        elif isinstance(t, (list, tuple)):
+            valeurs = list(t)
+        else:
+            raise ValueError("vecteur texture absent ou invalide")
+    else:
+        raise TypeError("un aliment doit être un nom de la table ou un dictionnaire")
+    if len(valeurs) != len(AXES):
+        raise ValueError(f"12 valeurs texture attendues, {len(valeurs)} reçues")
+    try:
+        valeurs = [float(v) for v in valeurs]
+    except (TypeError, ValueError) as exc:
+        raise ValueError("les axes texture doivent être numériques") from exc
+    if not all(math.isfinite(v) and 0.0 <= v <= 1.0 for v in valeurs):
+        raise ValueError("chaque axe texture doit être fini et compris entre 0 et 1")
+    return valeurs
 
 def _champ(x, cle, defaut=""):
     return A[x].get(cle, defaut) if isinstance(x, str) else x.get(cle, defaut)
 
+def _normaliser(v):
+    texte = unicodedata.normalize("NFKD", str(v).casefold())
+    return "".join(c for c in texte if not unicodedata.combining(c)).strip()
+
 def _mots(v):
     if isinstance(v, (list, tuple, set)):
-        return {str(m).strip().lower() for m in v if str(m).strip()}
-    return {m.strip().lower() for m in str(v).replace(",", " ").split() if m.strip()}
+        return {_normaliser(m) for m in v if _normaliser(m)}
+    return {_normaliser(m) for m in str(v).replace(",", " ").split() if _normaliser(m)}
 
 def cos(a, b):
     va, vb = _vec(a), _vec(b)
@@ -55,16 +78,22 @@ def _motif_securite(candidat, profil):
     """None si sûr, sinon motif. Fail-closed : donnée absente/inconnue = bloqué
     dès que le profil impose une contrainte correspondante."""
     profil = profil or {}
-    exclus = {str(e).lower() for e in profil.get("allergenes_exclus", [])}
+    exclus = {_normaliser(e) for e in profil.get("allergenes_exclus", [])}
     if exclus:
         allergenes = candidat.get("allergenes") if isinstance(candidat, dict) else None
         if not isinstance(allergenes, dict):
             return "allergenes_inconnus_fail_closed"
-        for nom, statut in allergenes.items():
-            if str(nom).lower() in exclus and str(statut).lower() in STATUTS_BLOQUANTS:
-                return f"allergene_{str(statut).lower()}"
-            if str(statut).lower() not in STATUTS_BLOQUANTS | {"absent", "aucun"}:
+        statuts = {_normaliser(nom): _normaliser(statut) for nom, statut in allergenes.items()}
+        for allergene in exclus:
+            statut = statuts.get(allergene)
+            if statut is None:
+                return "allergene_non_documente_fail_closed"
+            if statut in STATUTS_BLOQUANTS:
+                return f"allergene_{statut}"
+            if statut not in {"absent", "aucun"}:
                 return "statut_allergene_inconnu_fail_closed"
+        if any(statut not in STATUTS_BLOQUANTS | {"absent", "aucun"} for statut in statuts.values()):
+            return "statut_allergene_inconnu_fail_closed"
     regimes = [str(r).lower() for r in profil.get("regimes", []) if str(r).lower() != "omnivore"]
     if regimes:
         compatibles = candidat.get("regimes_compatibles") if isinstance(candidat, dict) else None
@@ -96,9 +125,11 @@ def recalculer_union_allergenes(allergenes_base, substitut):
 def evaluer_substitution(source, candidat, profil=None):
     """Décision complète. Favori conservé et famille exclue priment sur le score."""
     profil = profil or {}
-    nom_source = source if isinstance(source, str) else (source.get("id") or source.get("nom"))
-    aimes = {str(x).lower() for x in profil.get("aliments_aimes", [])}
-    if nom_source and str(nom_source).lower() in aimes:
+    noms_source = {_normaliser(source)} if isinstance(source, str) else {
+        _normaliser(source.get(cle, "")) for cle in ("id", "nom") if source.get(cle)
+    }
+    aimes = {_normaliser(x) for x in profil.get("aliments_aimes", [])}
+    if noms_source & aimes:
         return {"score": None, "statut": "conserve_original", "motif": "aliment_aime_non_substitue"}
     famille = str(_champ(candidat, "famille", "")).lower()
     if famille and famille in {str(f).lower() for f in profil.get("familles_exclues", [])}:
