@@ -285,9 +285,14 @@ def _garde_fou_culinaire(source, candidat, score_brut):
     if noms_differents and fs != fc and _meme_ingredient_transforme(source, candidat) and score_brut >= 0.30:
         return "confirmation_requise", "meme_ingredient_transforme"
     # Assaisonnement <-> aliment principal : la confirmation ne suffit pas.
-    assaisonnement = {"herbe", "epice", "aromate", "aromate_agrume", "algue"}
+    assaisonnement = {"herbe", "epice", "aromate_agrume", "algue"}
     principaux = {"legume", "fruit", "feculent_grain", "feculent_racine",
                   "legumineuse", "proteine", "pates", "pain"}
+    # Les aromates frais (ail, gingembre, citronnelle) peuvent remplacer
+    # un élément aromatique d'une base, mais pas à volume égal : confirmation
+    # obligatoire dans les deux sens, jamais de refus/acceptation automatique.
+    if (fs == "aromate" and fc in principaux) or (fc == "aromate" and fs in principaux):
+        return "confirmation_requise", "aromate_dosage_a_confirmer"
     if (fs in assaisonnement and fc in principaux) or (fc in assaisonnement and fs in principaux):
         return "refuse", "role_culinaire_incompatible"
     # Gras/sauce/liquide <-> féculent ou légume principal.
