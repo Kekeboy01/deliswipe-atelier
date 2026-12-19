@@ -18,7 +18,8 @@ Préparée le 19 décembre 2026 depuis la table des 448 aliments
 - `tools/similarite_texture.py` : score = texture 55 % + rôle 20 % + forme
   15 % + cuisson 10 %. Seuil reconstitution goût ≥ 0,70 ; 0,55–0,70 =
   confirmation seulement ; < 0,55 = refus, plat dénaturé.
-- Tests verts : 448/448 classés, aucun aliment sans vecteur.
+- Tests automatisés : intégrité 448/448, parité JSON/CSV, seuils et garde-fous
+  de sécurité ; exécution continue par GitHub Actions sur cette branche et la PR.
 
 ## Cas de démonstration (le test de Jérémy)
 
@@ -81,13 +82,19 @@ Préparée le 19 décembre 2026 depuis la table des 448 aliments
 - Parité JSON/CSV vérifiée en CI (`tools/sync_table_textures_csv.py --check`,
   `tools/generer_table_textures.py --check`, workflow `test-textures.yml`).
 - Filtre dur fail-closed AVANT score : allergènes certain/possible/traces/
-  inconnu (ou donnée absente) bloqués pour le profil, régimes et grossesse
-  non confirmés bloqués, familles exclues bloquées même à similarité élevée.
+  inconnu bloqués ; un allergène exclu absent de la fiche ou un statut inconnu
+  bloque aussi le candidat. Régimes et grossesse non confirmés bloqués,
+  familles exclues bloquées même à similarité élevée.
+- Validation des vecteurs avant calcul : exactement 12 axes numériques,
+  finis et compris entre 0 et 1 ; pas de comparaison tronquée si dimensions
+  différentes.
+- Noms d'allergènes et favoris normalisés (casse/accents) ; un favori est
+  reconnu par son nom même si son objet possède aussi un identifiant.
 - Favoris conservés : un aliment aimé (endives, haricots rouges) ne déclenche
   aucune substitution.
 - Recalcul d'union des allergènes après substitution, sévérité maximale,
-  jamais de soustraction ; mention « possiblement présent, vérifier
-  l'étiquette » dès qu'un possible/traces/inconnu subsiste.
+  jamais de soustraction ; tout statut non reconnu devient « inconnu » et
+  déclenche la mention « possiblement présent, vérifier l'étiquette ».
 - Bornes exactes testées : 0,70 = accepté, 0,55 = confirmation, <0,55 = refus.
 
 ## Critères de validation avant branchement
