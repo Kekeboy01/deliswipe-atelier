@@ -24,6 +24,8 @@ aucune mise en production et aucune fusion.
    non-auditable, et non déclarée sans erreur.
 7. Complétude : un ajout ne peut pas réintroduire un ingrédient déjà
    présent sous un autre rôle.
+8. Audit final : composition bien formée, confirmation absente d'une carte
+   acceptée et union allergènes recalculée puis comparée au résultat annoncé.
 
 ## Vérification automatisée
 
