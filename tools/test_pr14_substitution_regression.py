@@ -148,7 +148,7 @@ class TestGateBenchmark(unittest.TestCase):
         # (0), écarts bons 21 -> 6. Objectif < 5 pas encore atteint ; borne
         # resserrée sur l'état réel pour détecter toute régression.
         report = evaluate_benchmark()
-        self.assertLessEqual(report["goodDiscrepancies"], 6)
+        self.assertLessEqual(report["goodBelowConfirmation"], 6)
         self.assertEqual(report["criticalProfileAnomalies"], 0)
 
 
