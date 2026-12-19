@@ -111,6 +111,27 @@ class TestSymetrieGardeFousRejets(unittest.TestCase):
 
 @unittest.skipUnless(st.TABLE_DISPONIBLE, "table textures 448 absente (environnement isolé)")
 class TestGateBenchmark(unittest.TestCase):
+    def test_adaptateur_reflete_exactement_le_moteur(self):
+        cas = [
+            ("thon", "poulet émincé", {}),
+            ("poulet", "thon", {}),
+            ("poulet", "thon", {"excludedGroups": ["poisson"]}),
+            ("endive", "poireaux", {"aliments_aimes": ["endive"]}),
+        ]
+        for source, candidat, contexte in cas:
+            with self.subTest(source=source, candidat=candidat, contexte=contexte):
+                s = normalize_ingredient_key(source)
+                c = normalize_ingredient_key(candidat)
+                profil = {
+                    "aliments_aimes": [normalize_ingredient_key(x) for x in contexte.get("aliments_aimes", [])],
+                    "familles_exclues": list(contexte.get("excludedGroups", [])),
+                }
+                moteur = st.evaluer_substitution(s, c, profil)
+                adapte = evaluate_substitution(source, candidat, contexte)
+                self.assertEqual(adapte["score"], moteur.get("score"))
+                self.assertEqual(adapte["autoAccepted"], moteur.get("statut") == "accepte")
+                self.assertEqual(adapte["reason"], moteur.get("motif"))
+
     def test_comptes_benchmark(self):
         report = evaluate_benchmark()
         self.assertEqual(report["goodCount"], 297)
@@ -119,6 +140,8 @@ class TestGateBenchmark(unittest.TestCase):
         self.assertEqual(report["prepItemsCount"], 40)
         self.assertEqual(report["vectorsCount"], 110)
         self.assertEqual(report["badAutoAccepted"], 0)
+        self.assertEqual(report["scoreDrift"], 0)
+        self.assertGreaterEqual(report["goodBelowConfirmation"], 0)
 
     def test_seuils_bloquants_avant_fusion_branchement(self):
         # État 2026-12-19 après audit profils : anomalies critiques corrigées
