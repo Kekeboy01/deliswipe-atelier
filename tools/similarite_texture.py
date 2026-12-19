@@ -152,7 +152,10 @@ def recalculer_union_allergenes(allergenes_base, substitut):
             "mention": "possiblement présent, vérifier l'étiquette" if verifier else ""}
 
 def _famille_texture(x):
-    """Famille de garde-fou issue du profil texture canonique."""
+    """Famille de garde-fou issue du champ explicite ou du profil canonique."""
+    famille = _champ(x, "famille", "")
+    if famille:
+        return _normaliser(famille)
     nom = x if isinstance(x, str) else _champ(x, "nom", _champ(x, "id", ""))
     entree = A.get(nom, {}) if isinstance(nom, str) else {}
     profil = str(entree.get("profil_texture", "")).casefold()
