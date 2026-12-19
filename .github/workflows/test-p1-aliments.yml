@@ -1,0 +1,43 @@
+name: Vérifier la P1 — données aliments et allergènes
+
+on:
+  push:
+    branches:
+      - muse/corrections-audit-recettes-17-dec
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "data/aliments-tous.json"
+      - "data/ingredients.json"
+      - "tools/**"
+      - "docs/aliments-tous-hashtags/**"
+      - ".github/workflows/test-p1-aliments.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests-p1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérifier la syntaxe Python
+        run: python -m compileall -q tools
+      - name: Tester la cohérence des 448 aliments et allergènes
+        run: python tools/test_audit_allergenes.py
+      - name: Tester l'étiquetage maximal et le filtrage fail-closed
+        run: python tools/test_etiquetage_maximal.py
+      - name: Tester les hashtags aliments
+        run: python tools/test_hashtags_aliments.py
+      - name: Tester les niveaux allergènes et prix
+        run: python tools/test_niveaux_allergenes_prix.py
+      - name: Verrouiller les textes allergènes
+        run: python tools/test_textes_allergenes.py
+      - name: Tester le prototype multi-tags
+        run: python tools/test_prototype_hashtags.py
