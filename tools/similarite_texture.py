@@ -151,14 +151,27 @@ def recalculer_union_allergenes(allergenes_base, substitut):
     return {"allergenes": union, "verifier_etiquette": verifier,
             "mention": "possiblement présent, vérifier l'étiquette" if verifier else ""}
 
+def _famille_texture(x):
+    """Famille de garde-fou issue du profil texture canonique."""
+    nom = x if isinstance(x, str) else _champ(x, "nom", _champ(x, "id", ""))
+    entree = A.get(nom, {}) if isinstance(nom, str) else {}
+    profil = str(entree.get("profil_texture", "")).casefold()
+    if profil.startswith("poisson"):
+        return "poisson"
+    if profil.startswith("volaille"):
+        return "volaille"
+    return profil.split("_", 1)[0] if profil else ""
+
+
 def evaluer_substitution(source, candidat, profil=None):
-    """Décision complète. Favori conservé et famille exclue priment sur le score."""
+    """Décision complète du moteur. Tous les garde-fous précèdent le score."""
     if source is None or source == "" or source == {} or candidat is None or candidat == "" or candidat == {}:
         return {"score": None, "statut": "refuse", "motif": "entree_vide_fail_closed"}
     if profil is None:
         profil = {}
     if not isinstance(profil, dict):
         return {"score": None, "statut": "refuse", "motif": "profil_invalide_fail_closed"}
+
     noms_source = {_normaliser(source)} if isinstance(source, str) else {
         _normaliser(source.get(cle, "")) for cle in ("id", "nom")
         if isinstance(source, dict) and source.get(cle)
@@ -166,14 +179,25 @@ def evaluer_substitution(source, candidat, profil=None):
     aimes = {_normaliser(x) for x in profil.get("aliments_aimes", [])}
     if noms_source & aimes:
         return {"score": None, "statut": "conserve_original", "motif": "aliment_aime_non_substitue"}
-    famille = str(_champ(candidat, "famille", "")).lower()
-    if famille and famille in {str(f).lower() for f in profil.get("familles_exclues", [])}:
+
+    famille_source = _famille_texture(source)
+    famille_candidat = _famille_texture(candidat)
+    familles_exclues = {_normaliser(f) for f in profil.get("familles_exclues", [])}
+    if famille_candidat and famille_candidat in familles_exclues:
         return {"score": None, "statut": "refuse", "motif": "famille_exclue"}
+
+    # Garde-fou directionnel explicite : ne pas introduire automatiquement
+    # du poisson à la place d'un ingrédient non-poisson. La réciproque reste
+    # évaluée normalement. Ce garde-fou ne remplace jamais les exclusions,
+    # les données allergènes ou la validation culinaire.
+    if famille_candidat == "poisson" and famille_source != "poisson":
+        return {"score": None, "statut": "refuse", "motif": "garde_fou_groupe_poisson_directionnel"}
+
     motif = _motif_securite(candidat, profil)
     if motif:
         return {"score": None, "statut": "refuse", "motif": motif}
     s = calculer_similarite(source, candidat)
-    statut = "accepte" if s >= SEUIL_ACCEPTE else ("confirmation_requise" if s >= SEUIL_CONFIRMATION else "refuse")
+    statut = "accepte" if s >= SEUIL_ACCEPTE else ( "confirmation_requise" if s >= SEUIL_CONFIRMATION else "refuse")
     return {"score": s, "statut": statut,
             "motif": "texture_denaturee" if statut == "refuse" else "similarite_texture"}
 
