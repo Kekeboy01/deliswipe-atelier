@@ -1,8 +1,9 @@
 """Rapport de triage des mauvais candidats qui restent en confirmation.
 
-Ce rapport ne requalifie aucune paire du jeu de référence. Il expose les cas
-ambigus du moteur réel pour une relecture humaine (chef), sans modifier les
-scores, les labels bons/mauvais, ni les décisions du moteur.
+Ce rapport ne requalifie aucune paire du jeu de référence. Depuis les
+decisions par famille du 2026-12-20, il expose les confirmations explicites
+voulues (fromages, legumes croquants/feuilles, cas particuliers), sans
+modifier les scores, les labels bons/mauvais, ni les decisions du moteur.
 Usage: python tools/rapport_relecture_confirmations.py
 """
 from __future__ import annotations
@@ -50,17 +51,18 @@ def _cellule(value):
 
 def rendre_markdown(lignes):
     lignes_md = [
-        "# Relecture chef — mauvais candidats encore en confirmation",
+        "# Confirmations voulues — mauvais candidats en confirmation explicite",
         "",
-        f"**Total à relire : {len(lignes)} paire(s).**",
+        f"**Total en confirmation explicite : {len(lignes)} paire(s).**",
         "",
         "Ces paires sont étiquetées « mauvais » dans le jeu de référence, "
-        "mais le moteur actuel les place en confirmation. Elles ne sont ni "
-        "acceptées automatiquement ni requalifiées ici.",
+        "mais les décisions par famille du 2026-12-20 les placent en "
+        "confirmation explicite. Elles ne sont ni acceptées "
+        "automatiquement ni requalifiées ici.",
         "",
-        "La fonction culinaire affichée est une classification prototype, "
-        "pas une vérité métier. Le chef doit juger le rôle dans la recette, "
-        "le goût, l'humidité, la cuisson et les quantités.",
+        "Ce ne sont plus des cas à comparer un par un : l'utilisateur "
+        "doit confirmer explicitement, car le rôle, le goût, l'humidité, "
+        "la cuisson ou les quantités peuvent changer.",
         "",
         "| Ingrédient remplacé | Candidat | Score texture brut | Fonction source → candidat | Motif moteur | Raison historique |",
         "|---|---|---:|---|---|---|",
@@ -74,11 +76,11 @@ def rendre_markdown(lignes):
         )
     lignes_md += [
         "",
-        "## Décision de relecture à renseigner",
+        "## Règle applicable",
         "",
-        "Pour chaque paire, le chef doit choisir : **mauvais confirmé**, "
-        "**acceptable uniquement dans une recette précise** (préciser le contexte), "
-        "ou **bon candidat** (justification culinaire obligatoire).",
+        "Confirmation explicite obligatoire, jamais automatique. Toute "
+        "évolution vers l'automatique exige une nouvelle décision de "
+        "Jérémy et du chef, puis une mise à jour du benchmark.",
         "",
         "**Aucune étiquette du JSON n'est modifiée par ce rapport.** "
         "Pas d'auto-acceptation, pas de fusion, pas de branchement production.",

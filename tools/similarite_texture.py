@@ -12,6 +12,12 @@ proche en texture mais non interchangeable (farine/sucre/sel/levure,
 épice/épice, feta/mozzarella, herbe/légume-feuille). À l'inverse, un même
 ingrédient transformé (tomates -> coulis) ou une même fonction à 0,50-0,55
 passe en confirmation explicite, jamais en acceptation automatique.
+Décisions cas limites de Jérémy et du chef (2026-12-20), appliquées par
+famille dans le moteur réel : refus légume cuit/aromatique -> concombre/radis,
+féculent/légumineuse -> autre famille féculente, liquide de fonction
+différente, poisson/fruits de mer -> volaille/tofu en zone non automatique,
+tomates -> autre légume ; confirmation fromage frais <-> fondant, légume
+croquant/feuille -> autre profil légume et trois cas particuliers nommés.
 """
 import json, math, unicodedata
 from pathlib import Path
@@ -272,8 +278,108 @@ def _meme_ingredient_transforme(source, candidat):
         return {m for m in mots - stop if len(m) >= 4}
     return bool(bases(source) & bases(candidat))
 
+def _profil_texture(x):
+    profil = str(_champ(x, "profil_texture", "")).casefold()
+    if profil:
+        return profil
+    nom = _nom_aliment(x)
+    return str(A.get(nom, {}).get("profil_texture", "")).casefold()
+
+
+# Trois cas particuliers explicitement tranchés en confirmation le
+# 2026-12-20. Ils priment sur la règle liquide générale pour lait -> lait
+# de coco, mais ne créent aucune équivalence symétrique automatique.
+_CAS_PARTICULIERS_CONFIRMATION = {
+    ("lait", "lait de coco"),
+    ("œufs", "tofu soyeux"),
+    ("oeufs", "tofu soyeux"),
+    ("tofu ferme", "champignons de paris"),
+}
+
+
+def _garde_fou_familles_cas_limites(source, candidat, score_brut):
+    """Décisions par famille de Jérémy et du chef, sans modifier le score.
+
+    Les familles ont été tranchées sur les mauvais candidats restés en
+    confirmation. Elles refusent donc ces transitions de rôle, tout en
+    préservant les substitutions de même profil/fonction déjà étiquetées
+    bonnes. Cas de référence conservé : poisson en filet -> volaille
+    émincée reste évaluable automatiquement à score >= 0,70 (thon ->
+    poulet émincé) ; crevettes/moules -> poulet, saucisses de poulet et
+    tofu restent refusés.
+    """
+    ns = _normaliser(_nom_aliment(source))
+    nc = _normaliser(_nom_aliment(candidat))
+    if (ns, nc) in _CAS_PARTICULIERS_CONFIRMATION:
+        return "confirmation_requise", "cas_particulier_confirmation_chef"
+
+    ps, pc = _profil_texture(source), _profil_texture(candidat)
+    fs, fc = fonction_culinaire(source), fonction_culinaire(candidat)
+
+    # 1. Légume cuit/aromatique/champignon -> concombre ou radis : refus.
+    # Un aromate ne devient pas non plus un féculent d'accompagnement.
+    if nc in {"concombre", "radis"} and (
+            ps in {"legume_cuit_tendre", "champignon"} or fs == "aromate"):
+        return "refuse", "famille_legume_cuit_aromatique_vers_cru_refusee"
+    if fs == "aromate" and fc in {
+            "feculent_grain", "feculent_racine", "legumineuse"}:
+        return "refuse", "famille_aromatique_vers_feculent_refusee"
+
+    # 7. Tomates -> autre légume : refus. Les formes transformées de la
+    # tomate (coulis, concentré, sauce) ne sont pas des profils légume et
+    # restent gérées par la règle même ingrédient transformé.
+    if ns in {"tomate", "tomates"} and (
+            pc.startswith("legume") or pc == "champignon"):
+        return "refuse", "famille_tomates_vers_legume_refusee"
+
+    # 2. Féculent/légumineuse -> autre famille féculente : refus.
+    feculents = {"feculent_grain", "feculent_racine", "legumineuse"}
+    if fs in feculents and fc in feculents and fs != fc:
+        return "refuse", "famille_feculent_autre_famille_refusee"
+
+    # 5. Huile/sauce/crème/liquide -> autre fonction liquide : refus.
+    # Même fonction (huile -> huile, sauce -> sauce, crème -> crème et
+    # beurre -> huile en fonction gras) reste évaluable.
+    liquides = {"gras", "sauce", "creme", "liquide"}
+    if fs in liquides and fc in liquides and fs != fc:
+        return "refuse", "famille_liquide_fonction_differente_refusee"
+
+    # 6. Poisson/fruits de mer -> volaille ou tofu : refus dans les cas
+    # limites tranchés. L'exception bornée ci-dessus conserve uniquement
+    # le filet de poisson -> volaille émincée déjà validé à score fort.
+    source_mer = ps.startswith("poisson") or ps in {"fruit_mer", "mollusque"}
+    candidat_volaille_tofu = (
+        pc.startswith("volaille") or pc == "saucisse"
+        or nc.startswith("tofu") or "poulet" in nc)
+    if source_mer and candidat_volaille_tofu:
+        filet_poisson_vers_volaille_emincee = (
+            ps.startswith("poisson") and pc == "volaille_emincee"
+            and score_brut >= SEUIL_ACCEPTE)
+        if not filet_poisson_vers_volaille_emincee:
+            return "refuse", "famille_mer_vers_volaille_tofu_refusee"
+
+    # 3. Fromage frais <-> fromage fondant/salé/râpé : confirmation.
+    fromages_non_frais = {
+        "fromage_fondant", "fromage_rape", "fromage_sale_emiette"}
+    if (fs == "fromage_frais" and fc in fromages_non_frais) or (
+            fc == "fromage_frais" and fs in fromages_non_frais):
+        return "confirmation_requise", "famille_fromage_frais_fondant_confirmation"
+
+    # 4. Légume croquant/feuille -> autre profil légume : confirmation.
+    # Même profil cru/feuille reste évaluable automatiquement.
+    if ps in {"legume_cru_croquant", "legume_feuille"} and (
+            pc.startswith("legume") or pc == "champignon") and pc != ps:
+        return "confirmation_requise", "famille_legume_croquant_feuille_confirmation"
+
+    return None, ""
+
+
 def _garde_fou_culinaire(source, candidat, score_brut):
     """(statut_force ou None, motif). Ne modifie jamais le score brut."""
+    statut_famille, motif_famille = _garde_fou_familles_cas_limites(
+        source, candidat, score_brut)
+    if statut_famille:
+        return statut_famille, motif_famille
     fs, fc = fonction_culinaire(source), fonction_culinaire(candidat)
     noms_differents = _normaliser(_nom_aliment(source)) != _normaliser(_nom_aliment(candidat))
     # Poudres fonctionnelles : jamais interchangeables entre fonctions.

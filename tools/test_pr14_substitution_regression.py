@@ -138,16 +138,21 @@ class TestGateBenchmark(unittest.TestCase):
         self.assertEqual(report["prepItemsCount"], 40)
         self.assertEqual(report["vectorsCount"], 110)
         self.assertEqual(report["badAutoAccepted"], 0)
+        # Décisions familles du 2026-12-20 : 97 -> 26 mauvais en
+        # confirmation (12 fromages + 11 légumes + 3 cas particuliers).
+        self.assertEqual(report["badConfirmation"], 26)
+        self.assertEqual(report["goodAccepted"], 201)
         self.assertEqual(report["scoreDrift"], 0)
         self.assertGreaterEqual(report["goodBelowConfirmation"], 0)
 
     def test_seuils_bloquants_avant_fusion_branchement(self):
-        # État 2026-12-19 après garde-fou culinaire : écarts bons 6 -> 0
-        # (décision moteur, pas score brut), mauvais auto-acceptés 0.
+        # État 2026-12-20 après garde-fou culinaire et décisions par
+        # famille : écarts bons 0, mauvais auto-acceptés 0.
         report = evaluate_benchmark()
         self.assertLess(report["goodBelowConfirmation"], 5)
         self.assertEqual(report["goodBelowConfirmation"], 0)
         self.assertEqual(report["badAutoAccepted"], 0)
+        self.assertEqual(report["badConfirmation"], 26)
         self.assertEqual(report["criticalProfileAnomalies"], 0)
 
 
@@ -183,13 +188,71 @@ class TestGardeFouCulinaire(unittest.TestCase):
                 self.assertTrue(evaluate_substitution(source, candidat)["rejectedAsBad"])
 
     def test_aromates_frais_vers_ingredient_principal_confirmation(self):
-        for source, candidat in [("ail", "concombre"), ("gingembre", "radis"),
+        # Hors familles refusées le 2026-12-20, un aromate vers un légume
+        # d'accompagnement reste une confirmation dosée.
+        for source, candidat in [("ail", "courgettes"),
+                                 ("gingembre", "oignon"),
                                  ("oignon", "ail")]:
             with self.subTest(source=source, candidat=candidat):
                 res = evaluate_substitution(source, candidat)
                 self.assertFalse(res["autoAccepted"])
                 self.assertFalse(res["rejectedAsBad"])
                 self.assertEqual(res["reason"], "aromate_dosage_a_confirmer")
+
+    def test_decisions_familles_cas_limites_refusees(self):
+        cas = [
+            # 1. Légume cuit ou aromatique -> concombre / radis.
+            ("oignon", "concombre"), ("ail", "radis"),
+            ("brocoli", "concombre"), ("champignons de Paris", "radis"),
+            ("ail", "pommes de terre"),
+            # 2. Féculent / légumineuse -> autre famille féculente.
+            ("pommes de terre", "riz"), ("riz", "lentilles vertes"),
+            ("pois chiches", "quinoa"), ("semoule", "pommes de terre"),
+            # 5. Huile / sauce / crème -> autre fonction liquide.
+            ("huile d’olive", "lait"), ("moutarde", "huile d’olive"),
+            ("sauce soja", "huile d’olive"), ("crème fraîche", "huile d’olive"),
+            ("lait de coco", "lait"),
+            # 6. Poisson / fruits de mer -> volaille ou tofu (cas limites).
+            ("crevettes", "poulet émincé"), ("thon", "saucisses de poulet"),
+            ("saumon", "tofu ferme"), ("moules", "poulet émincé"),
+            # 7. Tomates -> autre légume.
+            ("tomates", "poivrons"), ("tomates", "carottes"),
+            ("tomates", "concombre"),
+        ]
+        for source, candidat in cas:
+            with self.subTest(source=source, candidat=candidat):
+                res = evaluate_substitution(source, candidat)
+                self.assertFalse(res["autoAccepted"])
+                self.assertTrue(res["rejectedAsBad"], res)
+                self.assertTrue(res["reason"].startswith("famille_"), res)
+
+    def test_decisions_familles_cas_limites_confirmation(self):
+        cas = [
+            # 3. Fromage frais <-> fromage fondant.
+            ("yaourt", "mozzarella"), ("feta", "ricotta"),
+            ("parmesan", "fromage blanc"),
+            # 4. Légume croquant / feuille -> autre profil légume.
+            ("carottes", "courgettes"), ("poivrons", "épinards"),
+            ("salade", "chou blanc"), ("endive", "épinards"),
+            ("laitue", "chou kale"),
+            # 8. Trois cas particuliers.
+            ("lait", "lait de coco"), ("œufs", "tofu soyeux"),
+            ("tofu ferme", "champignons de Paris"),
+        ]
+        for source, candidat in cas:
+            with self.subTest(source=source, candidat=candidat):
+                res = evaluate_substitution(source, candidat)
+                self.assertFalse(res["autoAccepted"], res)
+                self.assertFalse(res["rejectedAsBad"], res)
+
+    def test_familles_preservent_meme_profil_et_reference_thon(self):
+        # Même profil/fonction : les bons du benchmark ne sont pas refusés.
+        self.assertTrue(evaluate_substitution("carottes", "concombre")["autoAccepted"])
+        self.assertTrue(evaluate_substitution("salade", "épinards")["autoAccepted"])
+        self.assertFalse(evaluate_substitution("beurre", "huile d’olive")["rejectedAsBad"])
+        self.assertFalse(evaluate_substitution("tomates", "coulis de tomate")["rejectedAsBad"])
+        # Référence antérieure conservée : filet de thon -> poulet émincé.
+        self.assertTrue(evaluate_substitution("thon", "poulet")["autoAccepted"])
 
     def test_confirmation_explicite_jamais_automatique(self):
         for source, candidat in [("tomates", "coulis de tomate"),
