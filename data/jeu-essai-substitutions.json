@@ -1,0 +1,5275 @@
+{
+ "version": "jeu-essai-substitutions-2026-12-19",
+ "methode": "100 ingrédients les plus fréquents dans les lots de recettes locaux (proxy, variantes dédupliquées, sel/eau exclus car non substituables en texture), complétés par endive, haricots rouges, filets de poulet, bœuf haché, crème fraîche, champignons (cas de référence). Bons/mauvais jugés culinairement par groupe, score_actuel = moteur texture PR #12/#13, recalculé le 19 déc. 2026 après audit profils (18 profils corrigés, gate audit_profils_ingredients.py à 0 erreur). ecart_connu=true signale un désaccord jugement/score à corriger dans la table, pas un verdict à accepter. Relecture culinaire 19 déc. 2026 : entrées sucre/farine/cacao/levure réétiquetées par fonction (les anciennes paires poudre/poudre jugées bonnes sont désormais mauvaises et refusées par le garde-fou), à valider par Jérémy et le chef.",
+ "seuils": {
+  "accepte": 0.7,
+  "confirmation": 0.55
+ },
+ "entrees": [
+  {
+   "ingredient": "citron",
+   "groupe_culinaire": "agrumes",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 2870,
+   "bons": [
+    {
+     "remplacant": "citron vert",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "oranges",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "clémentine",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "confiture",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "lait",
+   "groupe_culinaire": "lait_liquide",
+   "profil_texture": "liquide",
+   "role": "liquide",
+   "frequence_proxy_lots": 2206,
+   "bons": [
+    {
+     "remplacant": "lait demi-écrémé",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (liquide), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lait d’amande",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (liquide), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lait d’avoine",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (liquide), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "yaourt",
+     "score_actuel": 0.129,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche",
+     "score_actuel": 0.406,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lait de coco",
+     "score_actuel": 0.406,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "sucre",
+   "groupe_culinaire": "poudres",
+   "profil_texture": "farine_poudre",
+   "role": "liant_ou_assaisonnement",
+   "frequence_proxy_lots": 1651,
+   "bons": [
+    {
+     "remplacant": "sucre roux",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "sucre glace",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "sucre vanillé",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "farine",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "levure chimique",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "sel",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "œufs",
+   "groupe_culinaire": "oeufs",
+   "profil_texture": "oeuf",
+   "role": "principal_ou_liant",
+   "frequence_proxy_lots": 1445,
+   "bons": [
+    {
+     "remplacant": "blancs d’œufs",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oeuf), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "jaune d’œuf",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oeuf), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "farine",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (farine_poudre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.124,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu soyeux",
+     "score_actuel": 0.639,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_soyeux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "pommes",
+   "groupe_culinaire": "fruits_juteux",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 1230,
+   "bons": [
+    {
+     "remplacant": "mangue",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fraises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cerises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "oignon",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 1183,
+   "bons": [
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "haricots verts",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "tomates",
+   "groupe_culinaire": "tomates",
+   "profil_texture": "legume_juteux",
+   "role": "legume",
+   "frequence_proxy_lots": 1046,
+   "bons": [
+    {
+     "remplacant": "tomates concassées",
+     "score_actuel": 0.561,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (conserve_tomate), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "coulis de tomate",
+     "score_actuel": 0.348,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": true
+    },
+    {
+     "remplacant": "concentré de tomate",
+     "score_actuel": 0.348,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": true
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "poivrons",
+     "score_actuel": 0.623,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.623,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "carottes",
+     "score_actuel": 0.623,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "avoine",
+   "groupe_culinaire": "grains",
+   "profil_texture": "feculent_grain",
+   "role": "feculent",
+   "frequence_proxy_lots": 952,
+   "bons": [
+    {
+     "remplacant": "riz",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "boulgour",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.174,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.689,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legumineuse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "huile d’olive",
+   "groupe_culinaire": "huiles",
+   "profil_texture": "huile",
+   "role": "gras",
+   "frequence_proxy_lots": 857,
+   "bons": [
+    {
+     "remplacant": "huile de sésame",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (huile), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile de colza",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (huile), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile de tournesol",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (huile), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "yaourt",
+     "score_actuel": 0.366,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.575,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "vinaigre balsamique",
+     "score_actuel": 0.575,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "riz",
+   "groupe_culinaire": "grains",
+   "profil_texture": "feculent_grain",
+   "role": "feculent",
+   "frequence_proxy_lots": 785,
+   "bons": [
+    {
+     "remplacant": "avoine",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "boulgour",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.174,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.689,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legumineuse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "ail",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 784,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "haricots verts",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "fromage blanc",
+   "groupe_culinaire": "fromages_frais",
+   "profil_texture": "fromage_frais",
+   "role": "fromage_ou_sauce",
+   "frequence_proxy_lots": 748,
+   "bons": [
+    {
+     "remplacant": "yaourt",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ricotta",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "skyr nature",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "beurre",
+     "score_actuel": 0.463,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche",
+     "score_actuel": 0.522,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mozzarella",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "carottes",
+   "groupe_culinaire": "legumes_croquants",
+   "profil_texture": "legume_cru_croquant",
+   "role": "legume",
+   "frequence_proxy_lots": 741,
+   "bons": [
+    {
+     "remplacant": "concombre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "poivrons",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fenouil",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.266,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.594,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "concombre",
+   "groupe_culinaire": "legumes_croquants",
+   "profil_texture": "legume_cru_croquant",
+   "role": "legume",
+   "frequence_proxy_lots": 736,
+   "bons": [
+    {
+     "remplacant": "carottes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "poivrons",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fenouil",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.266,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.594,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "pommes de terre",
+   "groupe_culinaire": "feculents_racines",
+   "profil_texture": "feculent_racine",
+   "role": "feculent",
+   "frequence_proxy_lots": 724,
+   "bons": [
+    {
+     "remplacant": "patates douces",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_racine), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "céleri-rave",
+     "score_actuel": 0.661,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "panais",
+     "score_actuel": 0.661,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pain",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (pain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.689,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.266,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "pain",
+   "groupe_culinaire": "pains",
+   "profil_texture": "pain",
+   "role": "feculent",
+   "frequence_proxy_lots": 722,
+   "bons": [
+    {
+     "remplacant": "pain complet",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (pain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tortillas",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (pain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pain de campagne",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (pain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "biscuits secs",
+     "score_actuel": 0.246,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "galettes de riz",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pâte feuilletée",
+     "score_actuel": 0.445,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (pate_croute) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "menthe",
+   "groupe_culinaire": "herbes",
+   "profil_texture": "herbe",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 707,
+   "bons": [
+    {
+     "remplacant": "persil",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "basilic",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "thym",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.394,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "persil",
+   "groupe_culinaire": "herbes",
+   "profil_texture": "herbe",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 693,
+   "bons": [
+    {
+     "remplacant": "menthe",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "basilic",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "thym",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.394,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "farine",
+   "groupe_culinaire": "poudres",
+   "profil_texture": "farine_poudre",
+   "role": "liant_ou_assaisonnement",
+   "frequence_proxy_lots": 687,
+   "bons": [
+    {
+     "remplacant": "farine de riz",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "farine de sarrasin",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "farine de pois chiches",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "sucre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "levure chimique",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "sel",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "poivre",
+   "groupe_culinaire": "epices",
+   "profil_texture": "epice",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 672,
+   "bons": [
+    {
+     "remplacant": "cannelle",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "vanille",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "paprika",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (herbe) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "cannelle",
+   "groupe_culinaire": "epices",
+   "profil_texture": "epice",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 649,
+   "bons": [
+    {
+     "remplacant": "poivre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "vanille",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "paprika",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (herbe) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "beurre",
+   "groupe_culinaire": "huiles",
+   "profil_texture": "gras_fondant",
+   "role": "gras",
+   "frequence_proxy_lots": 640,
+   "bons": [
+    {
+     "remplacant": "huile d’olive",
+     "score_actuel": 0.624,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (huile), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile de sésame",
+     "score_actuel": 0.624,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (huile), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile de colza",
+     "score_actuel": 0.624,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (huile), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.195,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "vinaigre balsamique",
+     "score_actuel": 0.195,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "yaourt",
+     "score_actuel": 0.463,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "salade",
+   "groupe_culinaire": "legumes_feuilles",
+   "profil_texture": "legume_feuille",
+   "role": "legume",
+   "frequence_proxy_lots": 588,
+   "bons": [
+    {
+     "remplacant": "épinards",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_feuille), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "roquette",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_feuille), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pak choï",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_feuille), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.174,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.316,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "chou blanc",
+     "score_actuel": 0.594,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "épinards",
+   "groupe_culinaire": "legumes_feuilles",
+   "profil_texture": "legume_feuille",
+   "role": "legume",
+   "frequence_proxy_lots": 559,
+   "bons": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_feuille), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "roquette",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_feuille), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pak choï",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_feuille), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.174,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.316,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "chou blanc",
+     "score_actuel": 0.594,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "vanille",
+   "groupe_culinaire": "epices",
+   "profil_texture": "epice",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 541,
+   "bons": [
+    {
+     "remplacant": "poivre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cannelle",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "paprika",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (herbe) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "cacao",
+   "groupe_culinaire": "poudres",
+   "profil_texture": "farine_poudre",
+   "role": "liant_ou_assaisonnement",
+   "frequence_proxy_lots": 540,
+   "bons": [
+    {
+     "remplacant": "matcha",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "poudre de noisettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cannelle",
+     "score_actuel": 0.707,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "sucre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "farine",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "levure chimique",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "pois chiches",
+   "groupe_culinaire": "legumineuses",
+   "profil_texture": "legumineuse",
+   "role": "feculent_ou_principal",
+   "frequence_proxy_lots": 498,
+   "bons": [
+    {
+     "remplacant": "haricots blancs",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles corail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.205,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "yaourt",
+   "groupe_culinaire": "fromages_frais",
+   "profil_texture": "fromage_frais",
+   "role": "fromage_ou_sauce",
+   "frequence_proxy_lots": 467,
+   "bons": [
+    {
+     "remplacant": "fromage blanc",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ricotta",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "skyr nature",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "beurre",
+     "score_actuel": 0.463,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche",
+     "score_actuel": 0.522,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mozzarella",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "feta",
+   "groupe_culinaire": "fromages_fondants",
+   "profil_texture": "fromage_fondant",
+   "role": "fromage",
+   "frequence_proxy_lots": 454,
+   "bons": [
+    {
+     "remplacant": "parmesan",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_fondant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mozzarella",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_fondant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cheddar",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_fondant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.08,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fromage blanc",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ricotta",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "paprika",
+   "groupe_culinaire": "epices",
+   "profil_texture": "epice",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 431,
+   "bons": [
+    {
+     "remplacant": "poivre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cannelle",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "vanille",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (herbe) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "miel",
+   "groupe_culinaire": "sucrants",
+   "profil_texture": "puree",
+   "role": "dessert_ou_sauce",
+   "frequence_proxy_lots": 425,
+   "bons": [
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (puree), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "confiture",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (puree), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "sirop d’érable",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (puree), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "sucre",
+     "score_actuel": 0.123,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (farine_poudre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "farine",
+     "score_actuel": 0.123,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (farine_poudre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "beurre",
+     "score_actuel": 0.483,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "poivrons",
+   "groupe_culinaire": "legumes_croquants",
+   "profil_texture": "legume_cru_croquant",
+   "role": "legume",
+   "frequence_proxy_lots": 395,
+   "bons": [
+    {
+     "remplacant": "carottes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fenouil",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.266,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.594,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "gingembre",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 394,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "courgettes",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 379,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "haricots verts",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "moutarde",
+   "groupe_culinaire": "sauces",
+   "profil_texture": "sauce",
+   "role": "sauce",
+   "frequence_proxy_lots": 375,
+   "bons": [
+    {
+     "remplacant": "sauce soja",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tahini",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mayonnaise",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "vinaigre balsamique",
+     "score_actuel": 0.402,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.402,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile d’olive",
+     "score_actuel": 0.605,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (huile) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "noix",
+   "groupe_culinaire": "oleagineux",
+   "profil_texture": "oleagineux",
+   "role": "garniture_croquante",
+   "frequence_proxy_lots": 370,
+   "bons": [
+    {
+     "remplacant": "noisettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "amandes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pistaches",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "chapelure",
+     "score_actuel": 0.363,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.416,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.416,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "quinoa",
+   "groupe_culinaire": "grains",
+   "profil_texture": "feculent_grain",
+   "role": "feculent",
+   "frequence_proxy_lots": 370,
+   "bons": [
+    {
+     "remplacant": "avoine",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "boulgour",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.174,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.689,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legumineuse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "basilic",
+   "groupe_culinaire": "herbes",
+   "profil_texture": "herbe",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 352,
+   "bons": [
+    {
+     "remplacant": "menthe",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "thym",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.394,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "chocolat",
+   "groupe_culinaire": "chocolat",
+   "profil_texture": "chocolat",
+   "role": "dessert_ou_gras",
+   "frequence_proxy_lots": 351,
+   "bons": [
+    {
+     "remplacant": "chocolat noir",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (chocolat), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "chocolat noir à 85 %",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (chocolat), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "chocolat au lait",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (chocolat), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "cacao",
+     "score_actuel": 0.1,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (farine_poudre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème de marrons",
+     "score_actuel": 0.358,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "beurre de cacahuète",
+     "score_actuel": 0.453,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "noisettes",
+   "groupe_culinaire": "oleagineux",
+   "profil_texture": "oleagineux",
+   "role": "garniture_croquante",
+   "frequence_proxy_lots": 326,
+   "bons": [
+    {
+     "remplacant": "noix",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "amandes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pistaches",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "chapelure",
+     "score_actuel": 0.363,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.416,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.416,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "amandes",
+   "groupe_culinaire": "oleagineux",
+   "profil_texture": "oleagineux",
+   "role": "garniture_croquante",
+   "frequence_proxy_lots": 324,
+   "bons": [
+    {
+     "remplacant": "noix",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "noisettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pistaches",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "chapelure",
+     "score_actuel": 0.363,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.416,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.416,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "pain complet",
+   "groupe_culinaire": "pains",
+   "profil_texture": "pain",
+   "role": "feculent",
+   "frequence_proxy_lots": 321,
+   "bons": [
+    {
+     "remplacant": "pain",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (pain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tortillas",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (pain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pain de campagne",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (pain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "biscuits secs",
+     "score_actuel": 0.246,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "galettes de riz",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pâte feuilletée",
+     "score_actuel": 0.445,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (pate_croute) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "crevettes",
+   "groupe_culinaire": "fruits_mer",
+   "profil_texture": "fruit_mer",
+   "role": "principal_proteine",
+   "frequence_proxy_lots": 313,
+   "bons": [
+    {
+     "remplacant": "noix de Saint-Jacques",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_mer), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "moules",
+     "score_actuel": 0.78,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (mollusque), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "champignons de Paris",
+     "score_actuel": 0.435,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (champignon) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu soyeux",
+     "score_actuel": 0.495,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_soyeux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "poulet émincé",
+     "score_actuel": 0.548,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (volaille_emincee) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "mangue",
+   "groupe_culinaire": "fruits_juteux",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 310,
+   "bons": [
+    {
+     "remplacant": "pommes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fraises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cerises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "parmesan",
+   "groupe_culinaire": "fromages_fondants",
+   "profil_texture": "fromage_fondant",
+   "role": "fromage",
+   "frequence_proxy_lots": 308,
+   "bons": [
+    {
+     "remplacant": "feta",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_fondant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mozzarella",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_fondant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cheddar",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_fondant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.08,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fromage blanc",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ricotta",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "thym",
+   "groupe_culinaire": "herbes",
+   "profil_texture": "herbe",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 289,
+   "bons": [
+    {
+     "remplacant": "menthe",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "basilic",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.394,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "curry",
+   "groupe_culinaire": "epices",
+   "profil_texture": "epice",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 288,
+   "bons": [
+    {
+     "remplacant": "poivre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cannelle",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "vanille",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (herbe) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "ciboulette",
+   "groupe_culinaire": "herbes",
+   "profil_texture": "herbe",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 287,
+   "bons": [
+    {
+     "remplacant": "menthe",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "basilic",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.394,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "thon",
+   "groupe_culinaire": "poissons_floconneux",
+   "profil_texture": "poisson_floconneux",
+   "role": "principal_proteine",
+   "frequence_proxy_lots": 283,
+   "bons": [
+    {
+     "remplacant": "cabillaud",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_floconneux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "colin",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_floconneux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "truite",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_floconneux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "champignons de Paris",
+     "score_actuel": 0.265,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (champignon) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "saucisses de poulet",
+     "score_actuel": 0.516,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (saucisse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu ferme",
+     "score_actuel": 0.532,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_ferme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "haricots verts",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 276,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "saumon",
+   "groupe_culinaire": "poissons_fermes",
+   "profil_texture": "poisson_ferme",
+   "role": "principal_proteine",
+   "frequence_proxy_lots": 264,
+   "bons": [
+    {
+     "remplacant": "saumon fumé",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_ferme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "thon",
+     "score_actuel": 0.803,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_floconneux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "truite",
+     "score_actuel": 0.803,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_floconneux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "champignons de Paris",
+     "score_actuel": 0.291,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (champignon) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu ferme",
+     "score_actuel": 0.574,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_ferme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "saucisses de poulet",
+     "score_actuel": 0.585,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (saucisse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "sauce soja",
+   "groupe_culinaire": "sauces",
+   "profil_texture": "sauce",
+   "role": "sauce",
+   "frequence_proxy_lots": 253,
+   "bons": [
+    {
+     "remplacant": "moutarde",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tahini",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mayonnaise",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "vinaigre balsamique",
+     "score_actuel": 0.402,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.402,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile d’olive",
+     "score_actuel": 0.605,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (huile) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "ricotta",
+   "groupe_culinaire": "fromages_frais",
+   "profil_texture": "fromage_frais",
+   "role": "fromage_ou_sauce",
+   "frequence_proxy_lots": 242,
+   "bons": [
+    {
+     "remplacant": "fromage blanc",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "yaourt",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "skyr nature",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "beurre",
+     "score_actuel": 0.463,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche",
+     "score_actuel": 0.522,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mozzarella",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "cumin",
+   "groupe_culinaire": "epices",
+   "profil_texture": "epice",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 241,
+   "bons": [
+    {
+     "remplacant": "poivre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cannelle",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "vanille",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (epice), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 0.06,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (herbe) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "flocons d’avoine",
+   "groupe_culinaire": "panure",
+   "profil_texture": "biscuit",
+   "role": "feculent_croustillant",
+   "frequence_proxy_lots": 241,
+   "bons": [
+    {
+     "remplacant": "chapelure",
+     "score_actuel": 0.91,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (biscuit), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "spéculoos",
+     "score_actuel": 0.61,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (biscuit), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "biscuits secs",
+     "score_actuel": 0.61,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (biscuit), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "farine",
+     "score_actuel": 0.159,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (farine_poudre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "poudre d’amandes",
+     "score_actuel": 0.159,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (farine_poudre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "semoule",
+     "score_actuel": 0.339,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "brocoli",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 238,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "pâtes",
+   "groupe_culinaire": "pates",
+   "profil_texture": "pates",
+   "role": "feculent",
+   "frequence_proxy_lots": 231,
+   "bons": [
+    {
+     "remplacant": "vermicelles",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (pates), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cannelloni",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (pates), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "nouilles de blé",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (pates), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.459,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 0.307,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legumineuse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.504,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "skyr nature",
+   "groupe_culinaire": "fromages_frais",
+   "profil_texture": "fromage_frais",
+   "role": "fromage_ou_sauce",
+   "frequence_proxy_lots": 227,
+   "bons": [
+    {
+     "remplacant": "fromage blanc",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "yaourt",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ricotta",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "beurre",
+     "score_actuel": 0.463,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche",
+     "score_actuel": 0.522,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mozzarella",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "haricots blancs",
+   "groupe_culinaire": "legumineuses",
+   "profil_texture": "legumineuse",
+   "role": "feculent_ou_principal",
+   "frequence_proxy_lots": 224,
+   "bons": [
+    {
+     "remplacant": "pois chiches",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles corail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.205,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "romarin",
+   "groupe_culinaire": "herbes",
+   "profil_texture": "herbe",
+   "role": "assaisonnement",
+   "frequence_proxy_lots": 221,
+   "bons": [
+    {
+     "remplacant": "menthe",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "persil",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "basilic",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (herbe), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.394,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.658,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "aubergine",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 212,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "boulgour",
+   "groupe_culinaire": "grains",
+   "profil_texture": "feculent_grain",
+   "role": "feculent",
+   "frequence_proxy_lots": 208,
+   "bons": [
+    {
+     "remplacant": "avoine",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.174,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.689,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legumineuse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "chou-fleur",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 205,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "cottage cheese",
+   "groupe_culinaire": "fromages_frais",
+   "profil_texture": "fromage_frais",
+   "role": "fromage_ou_sauce",
+   "frequence_proxy_lots": 205,
+   "bons": [
+    {
+     "remplacant": "fromage blanc",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "yaourt",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ricotta",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "beurre",
+     "score_actuel": 0.463,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche",
+     "score_actuel": 0.522,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mozzarella",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "petits pois",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 204,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "semoule",
+   "groupe_culinaire": "grains",
+   "profil_texture": "feculent_grain",
+   "role": "feculent",
+   "frequence_proxy_lots": 200,
+   "bons": [
+    {
+     "remplacant": "avoine",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (feculent_grain), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.174,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.689,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legumineuse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "maïs",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 199,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "bouillon de légumes",
+   "groupe_culinaire": "bouillons",
+   "profil_texture": "liquide",
+   "role": "liquide",
+   "frequence_proxy_lots": 196,
+   "bons": [
+    {
+     "remplacant": "bouillon de volaille",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (liquide), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "bouillon de bœuf",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (liquide), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "bouillon de poisson",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (liquide), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "yaourt",
+     "score_actuel": 0.129,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche",
+     "score_actuel": 0.406,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile d’olive",
+     "score_actuel": 0.575,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (huile) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "lentilles vertes",
+   "groupe_culinaire": "legumineuses",
+   "profil_texture": "legumineuse",
+   "role": "feculent_ou_principal",
+   "frequence_proxy_lots": 193,
+   "bons": [
+    {
+     "remplacant": "pois chiches",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "haricots blancs",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles corail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.205,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "fraises",
+   "groupe_culinaire": "fruits_juteux",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 189,
+   "bons": [
+    {
+     "remplacant": "pommes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mangue",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cerises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "tomates concassées",
+   "groupe_culinaire": "tomates",
+   "profil_texture": "conserve_tomate",
+   "role": "sauce_ou_legume",
+   "frequence_proxy_lots": 186,
+   "bons": [
+    {
+     "remplacant": "tomates",
+     "score_actuel": 0.561,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "coulis de tomate",
+     "score_actuel": 0.64,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concentré de tomate",
+     "score_actuel": 0.64,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "poivrons",
+     "score_actuel": 0.242,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.242,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "carottes",
+     "score_actuel": 0.242,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "moules",
+   "groupe_culinaire": "fruits_mer",
+   "profil_texture": "mollusque",
+   "role": "principal_proteine",
+   "frequence_proxy_lots": 185,
+   "bons": [
+    {
+     "remplacant": "crevettes",
+     "score_actuel": 0.78,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_mer), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "noix de Saint-Jacques",
+     "score_actuel": 0.78,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_mer), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "champignons de Paris",
+     "score_actuel": 0.412,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (champignon) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "poulet émincé",
+     "score_actuel": 0.517,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (volaille_emincee) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu soyeux",
+     "score_actuel": 0.6,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_soyeux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "poireaux",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "legume_cuit_tendre",
+   "role": "legume",
+   "frequence_proxy_lots": 180,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.661,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "ananas",
+   "groupe_culinaire": "fruits_juteux",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 176,
+   "bons": [
+    {
+     "remplacant": "pommes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mangue",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fraises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "poires",
+   "groupe_culinaire": "fruits_juteux",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 176,
+   "bons": [
+    {
+     "remplacant": "pommes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mangue",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fraises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "pistaches",
+   "groupe_culinaire": "oleagineux",
+   "profil_texture": "oleagineux",
+   "role": "garniture_croquante",
+   "frequence_proxy_lots": 175,
+   "bons": [
+    {
+     "remplacant": "noix",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "noisettes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "amandes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (oleagineux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "chapelure",
+     "score_actuel": 0.363,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.416,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.416,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "banane",
+   "groupe_culinaire": "fruits_juteux",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 172,
+   "bons": [
+    {
+     "remplacant": "pommes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mangue",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fraises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "avocat",
+   "groupe_culinaire": "fruits_juteux",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 166,
+   "bons": [
+    {
+     "remplacant": "pommes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mangue",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fraises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "lait de coco",
+   "groupe_culinaire": "cremes",
+   "profil_texture": "creme",
+   "role": "sauce_gras",
+   "frequence_proxy_lots": 164,
+   "bons": [
+    {
+     "remplacant": "lait de coco léger",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (creme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche",
+     "score_actuel": 0.91,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (creme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème légère",
+     "score_actuel": 0.91,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (creme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.406,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "vinaigre balsamique",
+     "score_actuel": 0.406,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile d’olive",
+     "score_actuel": 0.564,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (huile) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "framboises",
+   "groupe_culinaire": "fruits_juteux",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 159,
+   "bons": [
+    {
+     "remplacant": "pommes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mangue",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fraises",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.18,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.299,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "yaourt grec",
+   "groupe_culinaire": "fromages_frais",
+   "profil_texture": "fromage_frais",
+   "role": "fromage_ou_sauce",
+   "frequence_proxy_lots": 153,
+   "bons": [
+    {
+     "remplacant": "fromage blanc",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "yaourt",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ricotta",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_frais), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "beurre",
+     "score_actuel": 0.463,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche",
+     "score_actuel": 0.522,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (creme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mozzarella",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "patates douces",
+   "groupe_culinaire": "feculents_racines",
+   "profil_texture": "feculent_racine",
+   "role": "feculent",
+   "frequence_proxy_lots": 146,
+   "bons": [
+    {
+     "remplacant": "céleri-rave",
+     "score_actuel": 0.661,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "panais",
+     "score_actuel": 0.661,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "rutabaga",
+     "score_actuel": 0.661,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pain",
+     "score_actuel": 0.26,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (pain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.689,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.266,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "mozzarella",
+   "groupe_culinaire": "fromages_fondants",
+   "profil_texture": "fromage_fondant",
+   "role": "fromage",
+   "frequence_proxy_lots": 141,
+   "bons": [
+    {
+     "remplacant": "feta",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_fondant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "parmesan",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_fondant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cheddar",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fromage_fondant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.08,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fromage blanc",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "ricotta",
+     "score_actuel": 0.587,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_frais) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "chapelure",
+   "groupe_culinaire": "panure",
+   "profil_texture": "biscuit",
+   "role": "feculent_croustillant",
+   "frequence_proxy_lots": 134,
+   "bons": [
+    {
+     "remplacant": "flocons d’avoine",
+     "score_actuel": 0.91,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (biscuit), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "spéculoos",
+     "score_actuel": 0.61,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (biscuit), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "biscuits secs",
+     "score_actuel": 0.61,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (biscuit), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "farine",
+     "score_actuel": 0.159,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (farine_poudre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "poudre d’amandes",
+     "score_actuel": 0.159,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (farine_poudre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "semoule",
+     "score_actuel": 0.339,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "graines de courge",
+   "groupe_culinaire": "graines",
+   "profil_texture": "graine",
+   "role": "garniture_croquante",
+   "frequence_proxy_lots": 133,
+   "bons": [
+    {
+     "remplacant": "graines de sésame",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (graine), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "graines de chia",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (graine), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "graines de lin",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (graine), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.224,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "chapelure",
+     "score_actuel": 0.437,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "flocons d’avoine",
+     "score_actuel": 0.437,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (biscuit) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "cabillaud",
+   "groupe_culinaire": "poissons_floconneux",
+   "profil_texture": "poisson_floconneux",
+   "role": "principal_proteine",
+   "frequence_proxy_lots": 129,
+   "bons": [
+    {
+     "remplacant": "thon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_floconneux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "colin",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_floconneux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "truite",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_floconneux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "champignons de Paris",
+     "score_actuel": 0.265,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (champignon) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "saucisses de poulet",
+     "score_actuel": 0.516,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (saucisse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu ferme",
+     "score_actuel": 0.532,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_ferme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "levure chimique",
+   "groupe_culinaire": "poudres",
+   "profil_texture": "farine_poudre",
+   "role": "liant_ou_assaisonnement",
+   "frequence_proxy_lots": 127,
+   "bons": [
+    {
+     "remplacant": "levure de boulanger",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même fonction culinaire (garde-fou fonction/saveur, relecture 19 déc. : les poudres ne sont pas interchangeables entre fonctions)",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "sucre",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "farine",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "cacao",
+     "score_actuel": 1.0,
+     "verdict_attendu": "mauvais",
+     "raison": "texture poudreuse proche mais fonction culinaire incompatible (farine/sucre/sel/levure/cacao non interchangeables)",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "fruits rouges",
+   "groupe_culinaire": "fruits_juteux",
+   "profil_texture": "fruit_juteux",
+   "role": "fruit",
+   "frequence_proxy_lots": 126,
+   "bons": [
+    {
+     "remplacant": "pommes",
+     "score_actuel": 0.925,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mangue",
+     "score_actuel": 0.925,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "fraises",
+     "score_actuel": 0.925,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (fruit_juteux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "abricots secs",
+     "score_actuel": 0.21,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "raisins secs",
+     "score_actuel": 0.21,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_sec) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "compote de pommes",
+     "score_actuel": 0.329,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (puree) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "lentilles corail",
+   "groupe_culinaire": "legumineuses",
+   "profil_texture": "legumineuse",
+   "role": "feculent_ou_principal",
+   "frequence_proxy_lots": 123,
+   "bons": [
+    {
+     "remplacant": "pois chiches",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "haricots blancs",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.205,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "tahini",
+   "groupe_culinaire": "sauces",
+   "profil_texture": "sauce",
+   "role": "sauce",
+   "frequence_proxy_lots": 118,
+   "bons": [
+    {
+     "remplacant": "moutarde",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "sauce soja",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "mayonnaise",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (sauce), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "vinaigre balsamique",
+     "score_actuel": 0.402,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.402,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile d’olive",
+     "score_actuel": 0.605,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (huile) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "laitue",
+   "groupe_culinaire": "legumes_feuilles",
+   "profil_texture": "legume_feuille",
+   "role": "legume",
+   "frequence_proxy_lots": 117,
+   "bons": [
+    {
+     "remplacant": "chou kale",
+     "score_actuel": 0.723,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "salade",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_feuille), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_feuille), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.174,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "chou blanc",
+     "score_actuel": 0.594,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.316,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "haricots noirs",
+   "groupe_culinaire": "legumineuses",
+   "profil_texture": "legumineuse",
+   "role": "feculent_ou_principal",
+   "frequence_proxy_lots": 116,
+   "bons": [
+    {
+     "remplacant": "pois chiches",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "haricots blancs",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.205,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "saumon fumé",
+   "groupe_culinaire": "poissons_fermes",
+   "profil_texture": "poisson_ferme",
+   "role": "principal_proteine",
+   "frequence_proxy_lots": 115,
+   "bons": [
+    {
+     "remplacant": "saumon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_ferme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "pavés de saumon",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_ferme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "thon",
+     "score_actuel": 0.803,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (poisson_floconneux), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "champignons de Paris",
+     "score_actuel": 0.291,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (champignon) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu ferme",
+     "score_actuel": 0.574,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_ferme) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "saucisses de poulet",
+     "score_actuel": 0.585,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (saucisse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "tofu ferme",
+   "groupe_culinaire": "tofu",
+   "profil_texture": "tofu_ferme",
+   "role": "principal_proteine",
+   "frequence_proxy_lots": 108,
+   "bons": [
+    {
+     "remplacant": "halloumi",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (tofu_ferme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "paneer",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (tofu_ferme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "falafels",
+     "score_actuel": 0.522,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": true
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "mozzarella",
+     "score_actuel": 0.303,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fromage_fondant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu soyeux",
+     "score_actuel": 0.421,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_soyeux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "champignons de Paris",
+     "score_actuel": 0.577,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (champignon) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "endive",
+   "groupe_culinaire": "legumes_croquants",
+   "profil_texture": "legume_cru_croquant",
+   "role": "legume",
+   "frequence_proxy_lots": 15,
+   "bons": [
+    {
+     "remplacant": "carottes",
+     "score_actuel": 0.83,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.83,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "poivrons",
+     "score_actuel": 0.83,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cru_croquant), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.266,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 0.566,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cuit_tendre) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "épinards",
+     "score_actuel": 0.598,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "haricots rouges",
+   "groupe_culinaire": "legumineuses",
+   "profil_texture": "legumineuse",
+   "role": "feculent_ou_principal",
+   "frequence_proxy_lots": 92,
+   "bons": [
+    {
+     "remplacant": "pois chiches",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "haricots blancs",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles vertes",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legumineuse), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "salade",
+     "score_actuel": 0.205,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_feuille) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "quinoa",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "riz",
+     "score_actuel": 0.553,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (feculent_grain) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "filets de poulet",
+   "groupe_culinaire": "volaille",
+   "profil_texture": "volaille_emincee",
+   "role": "principal_proteine",
+   "frequence_proxy_lots": 26,
+   "bons": [
+    {
+     "remplacant": "émincé de dinde",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (volaille_emincee), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "escalope de dinde",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (volaille_emincee), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "rôti de dinde",
+     "score_actuel": 0.772,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (viande_grillee), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "champignons de Paris",
+     "score_actuel": 0.287,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (champignon) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu soyeux",
+     "score_actuel": 0.337,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_soyeux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "jambon blanc",
+     "score_actuel": 0.453,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (charcuterie) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "bœuf haché",
+   "groupe_culinaire": "viandes_hachees",
+   "profil_texture": "viande_hachee",
+   "role": "principal_proteine",
+   "frequence_proxy_lots": 14,
+   "bons": [
+    {
+     "remplacant": "poulet haché",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (viande_hachee), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "dinde hachée",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (viande_hachee), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "porc haché",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (viande_hachee), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "champignons de Paris",
+     "score_actuel": 0.349,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (champignon) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "tofu soyeux",
+     "score_actuel": 0.354,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (tofu_soyeux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "lentilles corail",
+     "score_actuel": 0.437,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legumineuse) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "crème fraîche",
+   "groupe_culinaire": "cremes",
+   "profil_texture": "creme",
+   "role": "sauce_gras",
+   "frequence_proxy_lots": 57,
+   "bons": [
+    {
+     "remplacant": "crème légère",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (creme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème liquide",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (creme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "crème fraîche épaisse",
+     "score_actuel": 1.0,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (creme), le plat garde son rôle et sa mâche",
+     "ecart_connu": false
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "lait",
+     "score_actuel": 0.406,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "vinaigre balsamique",
+     "score_actuel": 0.406,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (liquide) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "huile d’olive",
+     "score_actuel": 0.564,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (huile) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  },
+  {
+   "ingredient": "champignons de Paris",
+   "groupe_culinaire": "legumes_tendres",
+   "profil_texture": "champignon",
+   "role": "legume",
+   "frequence_proxy_lots": 79,
+   "bons": [
+    {
+     "remplacant": "oignon",
+     "score_actuel": 0.546,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": true
+    },
+    {
+     "remplacant": "ail",
+     "score_actuel": 0.546,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": true
+    },
+    {
+     "remplacant": "courgettes",
+     "score_actuel": 0.546,
+     "verdict_attendu": "bon",
+     "raison": "même groupe culinaire et texture proche (legume_cuit_tendre), le plat garde son rôle et sa mâche",
+     "ecart_connu": true
+    }
+   ],
+   "mauvais": [
+    {
+     "remplacant": "pommes de terre",
+     "score_actuel": 0.254,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (fruit_juteux) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "concombre",
+     "score_actuel": 0.51,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    },
+    {
+     "remplacant": "radis",
+     "score_actuel": 0.51,
+     "verdict_attendu": "mauvais",
+     "raison": "texture et rôle différents (legume_cru_croquant) : le plat serait dénaturé, même si l'ingrédient est comestible à la place",
+     "ecart_connu": false
+    }
+   ]
+  }
+ ]
+}

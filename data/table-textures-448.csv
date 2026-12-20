@@ -24,11 +24,11 @@ bar,principal_proteine,filet/émietté,"poêle, four, vapeur",poisson_floconneux
 basilic,assaisonnement,feuilles,"cru, fin de cuisson",herbe,moyenne,0.0,0.45,0.0,0.0,0.0,0.3,0.4,0.0,0.0,0.0,0.0,0.0
 beaufort,fromage,tranches/cubes,"fondu, cru selon produit",fromage_fondant,moyenne,0.0,0.0,0.35,0.9,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0
 betterave rouge,legume,morceaux,"vapeur, rôti, mijoté",legume_cuit_tendre,moyenne,0.0,0.3,0.35,0.55,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0
-beurre,gras_ou_dessert,bloc,fondu,fromage_fondant,moyenne,0.0,0.0,0.35,0.9,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0
+beurre,gras,bloc,fondu,gras_fondant,moyenne,0.0,0.0,0.45,0.75,0.0,0.0,0.0,0.0,0.0,0.25,0.25,0.0
 beurre de cacahuète,sauce_gras,pâte,"tartiné, sauce",puree,moyenne,0.0,0.0,0.0,0.95,0.0,0.0,0.0,0.0,0.25,0.0,0.0,0.0
 biscuits secs,dessert_ou_croustillant,biscuit,cru,biscuit,moyenne,0.0,0.0,0.0,0.0,0.9,0.7,0.0,0.0,0.5,0.0,0.0,0.0
 biscuits à la cuillère,dessert_ou_croustillant,biscuit,cru,biscuit,moyenne,0.0,0.0,0.0,0.0,0.9,0.7,0.0,0.0,0.5,0.0,0.0,0.0
-biscuits à l’avoine,feculent,grains,"eau, vapeur",feculent_grain,moyenne,0.0,0.0,0.45,0.0,0.0,0.0,0.3,0.0,0.75,0.0,0.0,0.0
+biscuits à l’avoine,dessert_ou_croustillant,biscuit,cru,biscuit,moyenne,0.0,0.0,0.0,0.0,0.9,0.7,0.0,0.0,0.5,0.0,0.0,0.0
 bière brune,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
 blancs d’œufs,principal_ou_liant,entier/battu,"poêle, four, pochée",oeuf,moyenne,0.0,0.0,0.45,0.7,0.0,0.0,0.3,0.0,0.0,0.35,0.0,0.0
 blanquette de veau,principal_proteine,morceaux,"mijoté, rôti, confit",viande_mijotee,moyenne,0.0,0.9,0.55,0.3,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0
@@ -65,10 +65,10 @@ cheddar,fromage,tranches/cubes,"fondu, cru selon produit",fromage_fondant,moyenn
 cheddar râpé,fromage_garniture,râpé,"fondu, gratiné",fromage_rape,moyenne,0.0,0.0,0.3,0.55,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0
 chicorée frisée,legume,feuilles,"cru, tombé à la poêle",legume_feuille,moyenne,0.0,0.5,0.0,0.35,0.0,0.25,0.55,0.0,0.0,0.0,0.0,0.0
 chipolatas de porc,principal_proteine,saucisse,"grillé, poêle",saucisse,moyenne,0.0,0.0,0.75,0.0,0.3,0.0,0.55,0.0,0.0,0.6,0.0,0.0
-chocolat,gras_ou_dessert,bloc,fondu,fromage_fondant,moyenne,0.0,0.0,0.35,0.9,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0
-chocolat au lait,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
-chocolat noir,gras_ou_dessert,bloc,fondu,fromage_fondant,moyenne,0.0,0.0,0.35,0.9,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0
-chocolat noir à 85 %,gras_ou_dessert,bloc,fondu,fromage_fondant,moyenne,0.0,0.0,0.35,0.9,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0
+chocolat,dessert_ou_gras,bloc,fondu,chocolat,moyenne,0.0,0.0,0.55,0.65,0.0,0.35,0.0,0.0,0.15,0.0,0.0,0.0
+chocolat au lait,dessert_ou_gras,bloc,fondu,chocolat,moyenne,0.0,0.0,0.55,0.65,0.0,0.35,0.0,0.0,0.15,0.0,0.0,0.0
+chocolat noir,dessert_ou_gras,bloc,fondu,chocolat,moyenne,0.0,0.0,0.55,0.65,0.0,0.35,0.0,0.0,0.15,0.0,0.0,0.0
+chocolat noir à 85 %,dessert_ou_gras,bloc,fondu,chocolat,moyenne,0.0,0.0,0.55,0.65,0.0,0.35,0.0,0.0,0.15,0.0,0.0,0.0
 chorizo,principal_ou_garniture,tranches/dés,"poêle, cru selon produit",charcuterie,moyenne,0.0,0.0,0.7,0.3,0.0,0.0,0.35,0.0,0.0,0.45,0.0,0.0
 chou blanc,legume,cru/râpé,"cru, mariné, cuit court",legume_cru_croquant,moyenne,0.0,0.0,0.55,0.0,0.0,0.9,0.8,0.0,0.0,0.0,0.0,0.0
 chou frisé,legume,morceaux,"vapeur, rôti, mijoté",legume_cuit_tendre,moyenne,0.0,0.3,0.35,0.55,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0
@@ -85,7 +85,7 @@ cidre,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,
 cinq épices,assaisonnement,poudre/épice entière,selon recette,epice,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0,0.85
 citron,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
 citron vert,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
-citronnelle hachée,principal_proteine,haché,"poêle, four, mijoté",viande_hachee,moyenne,0.0,0.35,0.6,0.0,0.0,0.0,0.55,0.0,0.8,0.0,0.0,0.0
+citronnelle hachée,assaisonnement,feuilles,"cru, fin de cuisson",herbe,moyenne,0.0,0.45,0.0,0.0,0.0,0.3,0.4,0.0,0.0,0.0,0.0,0.0
 citrons,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
 citrons confits,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
 clou de girofle,assaisonnement,poudre/épice entière,selon recette,epice,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0,0.85
@@ -184,9 +184,9 @@ graines de pavot,garniture_croquante,graines,"cru, torréfié",graine,moyenne,0.
 graines de sésame,garniture_croquante,graines,"cru, torréfié",graine,moyenne,0.0,0.0,0.0,0.0,0.0,0.75,0.0,0.0,0.7,0.0,0.0,0.0
 graines de tournesol,garniture_croquante,graines,"cru, torréfié",graine,moyenne,0.0,0.0,0.0,0.0,0.0,0.75,0.0,0.0,0.7,0.0,0.0,0.0
 grenade,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
-groseilles,legume,feuilles,"cru, tombé à la poêle",legume_feuille,moyenne,0.0,0.5,0.0,0.35,0.0,0.25,0.55,0.0,0.0,0.0,0.0,0.0
+groseilles,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
 gruyère râpé,fromage_garniture,râpé,"fondu, gratiné",fromage_rape,moyenne,0.0,0.0,0.3,0.55,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0
-gâteaux de riz coréens,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
+gâteaux de riz coréens,feculent,bâtonnets,eau bouillante,pates,moyenne,0.0,0.0,0.55,0.0,0.0,0.0,0.35,0.0,0.0,0.75,0.0,0.0
 gélatine,liant_ou_assaisonnement,poudre,selon recette,farine_poudre,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.0,1
 haché de sanglier,principal_proteine,haché,"poêle, four, mijoté",viande_hachee,moyenne,0.0,0.35,0.6,0.0,0.0,0.0,0.55,0.0,0.8,0.0,0.0,0.0
 halloumi,principal_proteine,cubes/tranches,"poêle, four",tofu_ferme,moyenne,0.0,0.0,0.6,0.0,0.0,0.0,0.4,0.45,0.0,0.5,0.0,0.0
@@ -223,7 +223,7 @@ lait demi-écrémé,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.
 lait d’amande,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
 lait d’avoine,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
 lait végétal,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
-laitue,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
+laitue,legume,feuilles,"cru, tombé à la poêle",legume_feuille,moyenne,0.0,0.5,0.0,0.35,0.0,0.25,0.55,0.0,0.0,0.0,0.0,0.0
 lapin,principal_proteine,morceaux,"mijoté, rôti, confit",viande_mijotee,moyenne,0.0,0.9,0.55,0.3,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0
 lardons,principal_ou_garniture,tranches/dés,"poêle, cru selon produit",charcuterie,moyenne,0.0,0.0,0.7,0.3,0.0,0.0,0.35,0.0,0.0,0.45,0.0,0.0
 laurier,assaisonnement,feuilles,"cru, fin de cuisson",herbe,moyenne,0.0,0.45,0.0,0.0,0.0,0.3,0.4,0.0,0.0,0.0,0.0,0.0
@@ -272,7 +272,7 @@ noix,garniture_croquante,entier/concassé,"cru, torréfié",oleagineux,moyenne,0
 noix de Saint-Jacques,principal_proteine,entier,"poêle, vapeur",fruit_mer,moyenne,0.0,0.0,0.7,0.0,0.0,0.0,0.6,0.0,0.0,0.8,0.0,0.0
 noix de coco râpée,fromage_garniture,râpé,"fondu, gratiné",fromage_rape,moyenne,0.0,0.0,0.3,0.55,0.0,0.0,0.0,0.0,0.6,0.0,0.0,0.0
 nougat,dessert_ou_croustillant,biscuit,cru,biscuit,moyenne,0.0,0.0,0.0,0.0,0.9,0.7,0.0,0.0,0.5,0.0,0.0,0.0
-nouilles aux œufs,principal_ou_liant,entier/battu,"poêle, four, pochée",oeuf,moyenne,0.0,0.0,0.45,0.7,0.0,0.0,0.3,0.0,0.0,0.35,0.0,0.0
+nouilles aux œufs,feculent,pâtes,eau bouillante,pates,moyenne,0.0,0.0,0.55,0.0,0.0,0.0,0.35,0.0,0.0,0.75,0.0,0.0
 nouilles de blé,feculent,pâtes,eau bouillante,pates,moyenne,0.0,0.0,0.55,0.0,0.0,0.0,0.35,0.0,0.0,0.75,0.0,0.0
 nouilles de riz,feculent,pâtes,eau bouillante,pates,moyenne,0.0,0.0,0.55,0.0,0.0,0.0,0.35,0.0,0.0,0.75,0.0,0.0
 nouilles ramen,feculent,pâtes,eau bouillante,pates,moyenne,0.0,0.0,0.55,0.0,0.0,0.0,0.35,0.0,0.0,0.75,0.0,0.0
@@ -303,7 +303,7 @@ paprika,assaisonnement,poudre/épice entière,selon recette,epice,moyenne,0.0,0.
 paprika fumé,assaisonnement,poudre/épice entière,selon recette,epice,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0,0.85
 parmesan,fromage,tranches/cubes,"fondu, cru selon produit",fromage_fondant,moyenne,0.0,0.0,0.35,0.9,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0
 pastèque,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
-patates douces,legume,morceaux,"vapeur, rôti, mijoté",legume_cuit_tendre,moyenne,0.0,0.3,0.35,0.55,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0
+patates douces,feculent,morceaux,"vapeur, rôti, mijoté",feculent_racine,moyenne,0.0,0.0,0.45,0.65,0.0,0.0,0.3,0.0,0.5,0.0,0.0,0.0
 pavé de biche,principal_proteine,pièce/émincé,"grillé, poêle, rôti",viande_grillee,moyenne,0.0,0.85,0.85,0.0,0.25,0.0,0.5,0.0,0.0,0.0,0.0,0.0
 pavé de chevreuil,principal_proteine,pièce/émincé,"grillé, poêle, rôti",viande_grillee,moyenne,0.0,0.85,0.85,0.0,0.25,0.0,0.5,0.0,0.0,0.0,0.0,0.0
 pavés de saumon,principal_proteine,filet/pavé,"poêle, four, cru fumé selon produit",poisson_ferme,moyenne,0.65,0.6,0.7,0.0,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.0
@@ -316,7 +316,7 @@ pignons de pin,garniture_croquante,entier/concassé,"cru, torréfié",oleagineux
 piment,assaisonnement,poudre/épice entière,selon recette,epice,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0,0.85
 piment d’Espelette,assaisonnement,poudre/épice entière,selon recette,epice,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.55,0.0,0.0,0.85
 pistaches,garniture_croquante,entier/concassé,"cru, torréfié",oleagineux,moyenne,0.0,0.0,0.7,0.0,0.0,0.9,0.0,0.0,0.4,0.0,0.0,0.0
-poireaux,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
+poireaux,legume,morceaux,"vapeur, rôti, mijoté",legume_cuit_tendre,moyenne,0.0,0.3,0.35,0.55,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0
 poires,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
 pois cassés,feculent_ou_principal,grains cuits,"mijoté, salade",legumineuse,moyenne,0.0,0.0,0.45,0.6,0.0,0.0,0.0,0.0,0.55,0.0,0.0,0.0
 pois chiches,feculent_ou_principal,grains cuits,"mijoté, salade",legumineuse,moyenne,0.0,0.0,0.45,0.6,0.0,0.0,0.0,0.0,0.55,0.0,0.0,0.0
@@ -325,7 +325,7 @@ poivre,assaisonnement,poudre/épice entière,selon recette,epice,moyenne,0.0,0.0
 poivrons,legume,cru/râpé,"cru, mariné, cuit court",legume_cru_croquant,moyenne,0.0,0.0,0.55,0.0,0.0,0.9,0.8,0.0,0.0,0.0,0.0,0.0
 polenta,feculent,grains,"eau, vapeur",feculent_grain,moyenne,0.0,0.0,0.45,0.0,0.0,0.0,0.3,0.0,0.75,0.0,0.0,0.0
 pommes,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
-pommes de terre,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
+pommes de terre,feculent,morceaux,"vapeur, rôti, mijoté",feculent_racine,moyenne,0.0,0.0,0.45,0.65,0.0,0.0,0.3,0.0,0.5,0.0,0.0,0.0
 porc haché,principal_proteine,haché,"poêle, four, mijoté",viande_hachee,moyenne,0.0,0.35,0.6,0.0,0.0,0.0,0.55,0.0,0.8,0.0,0.0,0.0
 potiron,legume,morceaux,"vapeur, rôti, mijoté",legume_cuit_tendre,moyenne,0.0,0.3,0.35,0.55,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0
 poudre de noisettes,liant_ou_assaisonnement,poudre,selon recette,farine_poudre,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.5,0.0,0.0,1
@@ -333,8 +333,8 @@ poudre d’amandes,liant_ou_assaisonnement,poudre,selon recette,farine_poudre,mo
 poulet haché,principal_proteine,haché,"poêle, four, mijoté",viande_hachee,moyenne,0.0,0.35,0.6,0.0,0.0,0.0,0.55,0.0,0.8,0.0,0.0,0.0
 poulet émincé,principal_proteine,émincé/filet,"poêle, four",volaille_emincee,moyenne,0.55,0.9,0.65,0.0,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.0
 pousses de soja,assaisonnement,feuilles,"cru, fin de cuisson",herbe,moyenne,0.0,0.45,0.0,0.0,0.0,0.3,0.4,0.0,0.0,0.0,0.0,0.0
-pruneaux,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
-pruneaux dénoyautés,liquide,liquide,selon recette,liquide,moyenne,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.0,0.0,1,0.0
+pruneaux,fruit_ou_garniture,sec,"cru, réhydraté",fruit_sec,moyenne,0.0,0.0,0.7,0.0,0.0,0.0,0.0,0.0,0.3,0.4,0.0,0.0
+pruneaux dénoyautés,fruit_ou_garniture,sec,"cru, réhydraté",fruit_sec,moyenne,0.0,0.0,0.7,0.0,0.0,0.0,0.0,0.0,0.3,0.4,0.0,0.0
 prunes,fruit,frais,"cru, cuit selon fruit",fruit_juteux,moyenne,0.0,0.0,0.0,0.45,0.0,0.3,0.95,0.0,0.0,0.0,0.0,0.0
 purée de châtaignes,dessert_ou_sauce,purée,"cru, chauffé",puree,moyenne,0.0,0.0,0.0,0.95,0.0,0.0,0.0,0.0,0.25,0.0,0.0,0.0
 purée de noisettes,dessert_ou_sauce,purée,"cru, chauffé",puree,moyenne,0.0,0.0,0.0,0.95,0.0,0.0,0.0,0.0,0.25,0.0,0.0,0.0
@@ -380,7 +380,7 @@ salade romaine,legume,feuilles,"cru, tombé à la poêle",legume_feuille,moyenne
 salsifis,legume,morceaux,"vapeur, rôti, mijoté",legume_cuit_tendre,moyenne,0.0,0.3,0.35,0.55,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0
 sardines,principal_proteine,filet/pavé,"poêle, four, cru fumé selon produit",poisson_ferme,moyenne,0.65,0.6,0.7,0.0,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.0
 sarrasin décortiqué,feculent,grains,"eau, vapeur",feculent_grain,moyenne,0.0,0.0,0.45,0.0,0.0,0.0,0.3,0.0,0.75,0.0,0.0,0.0
-sauce aux champignons toute prête,legume,lamelles,"poêle, mijoté",champignon,moyenne,0.0,0.0,0.4,0.0,0.0,0.0,0.7,0.95,0.0,0.35,0.0,0.0
+sauce aux champignons toute prête,sauce,pot,"cru, chauffé selon sauce",sauce,moyenne,0.0,0.0,0.0,0.8,0.0,0.0,0.0,0.0,0.0,0.0,0.65,0.0
 sauce béarnaise toute prête,sauce,pot,"cru, chauffé selon sauce",sauce,moyenne,0.0,0.0,0.0,0.8,0.0,0.0,0.0,0.0,0.0,0.0,0.65,0.0
 sauce nuoc-mâm,sauce,pot,"cru, chauffé selon sauce",sauce,moyenne,0.0,0.0,0.0,0.8,0.0,0.0,0.0,0.0,0.0,0.0,0.65,0.0
 sauce poisson,sauce,pot,"cru, chauffé selon sauce",sauce,moyenne,0.0,0.0,0.0,0.8,0.0,0.0,0.0,0.0,0.0,0.0,0.65,0.0
@@ -416,8 +416,8 @@ thon en conserve,principal_proteine,filet/émietté,"poêle, four, vapeur",poiss
 thym,assaisonnement,feuilles,"cru, fin de cuisson",herbe,moyenne,0.0,0.45,0.0,0.0,0.0,0.3,0.4,0.0,0.0,0.0,0.0,0.0
 tofu ferme,principal_proteine,cubes/tranches,"poêle, four",tofu_ferme,moyenne,0.0,0.0,0.6,0.0,0.0,0.0,0.4,0.45,0.0,0.5,0.0,0.0
 tofu soyeux,principal_proteine,bloc soyeux,"vapeur, mixé",tofu_soyeux,moyenne,0.0,0.0,0.0,0.95,0.0,0.0,0.4,0.0,0.0,0.3,0.0,0.0
-tomates,legume,frais/concassé,"cru, mijoté",conserve_tomate,moyenne,0.0,0.0,0.0,0.55,0.0,0.0,0.85,0.0,0.0,0.0,0.5,0.0
-tomates concassées,legume,frais/concassé,"cru, mijoté",conserve_tomate,moyenne,0.0,0.0,0.0,0.55,0.0,0.0,0.85,0.0,0.0,0.0,0.5,0.0
+tomates,legume,frais,"cru, mijoté",legume_juteux,moyenne,0.0,0.0,0.35,0.45,0.0,0.0,0.9,0.0,0.0,0.0,0.3,0.0
+tomates concassées,sauce_ou_legume,concassé en boîte,"mijoté, sauce",conserve_tomate,moyenne,0.0,0.0,0.0,0.75,0.0,0.0,0.65,0.0,0.0,0.0,0.65,0.0
 tomme fraîche,fromage_ou_sauce,pot,"cru, tartiné, sauce",fromage_frais,moyenne,0.0,0.0,0.0,0.95,0.0,0.0,0.35,0.0,0.2,0.0,0.0,0.0
 tortellini au fromage,feculent,pâtes,eau bouillante,pates,moyenne,0.0,0.0,0.55,0.0,0.0,0.0,0.35,0.0,0.0,0.75,0.0,0.0
 tortillas,feculent,pain/galette,"toasté, garni",pain,moyenne,0.0,0.0,0.0,0.0,0.45,0.0,0.0,0.75,0.0,0.4,0.0,0.0

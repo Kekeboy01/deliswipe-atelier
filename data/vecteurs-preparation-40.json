@@ -1,0 +1,2130 @@
+{
+ "version": "vecteurs-preparation-2026-12-19",
+ "axes": [
+  "floconneux",
+  "filandreux",
+  "ferme_mache",
+  "fondant_cremeux",
+  "croustillant",
+  "croquant",
+  "juteux",
+  "spongieux",
+  "granuleux",
+  "elastique",
+  "liquide",
+  "poudreux"
+ ],
+ "note": "Vecteur par préparation pour 40 aliments pivots. Proposition à valider par Jérémy et le chef avant branchement ; la préparation du plat choisit le vecteur, sinon vecteur de référence de la table 448.",
+ "aliments": [
+  {
+   "ingredient": "endive",
+   "profil_actuel": "legume_cru_croquant",
+   "preparations": [
+    {
+     "preparation": "crue en salade",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.9,
+      "juteux": 0.6,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "braisée",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.4,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.5,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "gratinée au jambon",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.3,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "oignon",
+   "profil_actuel": "legume_cuit_tendre",
+   "preparations": [
+    {
+     "preparation": "cru émincé",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.3,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.8,
+      "juteux": 0.6,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "fondu à la poêle",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.2,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "caramélisé",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.9,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.2,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "ail",
+   "profil_actuel": "legume_cuit_tendre",
+   "preparations": [
+    {
+     "preparation": "cru haché",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.5,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "confit",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.9,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "grillé en chemise",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.2,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "carottes",
+   "profil_actuel": "legume_cru_croquant",
+   "preparations": [
+    {
+     "preparation": "crues râpées",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.9,
+      "juteux": 0.5,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "cuites fondantes",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "rôties",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.6,
+      "fondant_cremeux": 0.3,
+      "croustillant": 0.3,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "pommes de terre",
+   "profil_actuel": "fruit_juteux",
+   "preparations": [
+    {
+     "preparation": "bouillies",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.3,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en purée",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.95,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.2,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "frites",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.5,
+      "croustillant": 0.9,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "rissolées",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.7,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "patates douces",
+   "profil_actuel": "legume_cuit_tendre",
+   "preparations": [
+    {
+     "preparation": "rôties",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.3,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en purée",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.95,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en frites",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.7,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "courgettes",
+   "profil_actuel": "legume_cuit_tendre",
+   "preparations": [
+    {
+     "preparation": "crues en tagliatelles",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.6,
+      "juteux": 0.7,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "poêlées",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.3,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.6,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en velouté",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.7,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "aubergine",
+   "profil_actuel": "legume_cuit_tendre",
+   "preparations": [
+    {
+     "preparation": "grillée",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.4,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en caviar",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.9,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.2,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "frite",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.4,
+      "croustillant": 0.6,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.6,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "poivrons",
+   "profil_actuel": "legume_cru_croquant",
+   "preparations": [
+    {
+     "preparation": "crus",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.9,
+      "juteux": 0.7,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "grillés pelés",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.5,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.2,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "farcis cuits",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.5,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "tomates",
+   "profil_actuel": "conserve_tomate",
+   "preparations": [
+    {
+     "preparation": "crues",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.2,
+      "fondant_cremeux": 0.4,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.95,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "concassées cuites",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.8,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "séchées",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.6,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.7,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en coulis",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.5,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.8,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "champignons de Paris",
+   "profil_actuel": "champignon",
+   "preparations": [
+    {
+     "preparation": "crus émincés",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.4,
+      "juteux": 0.3,
+      "spongieux": 0.6,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "poêlés",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.4,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.7,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en duxelles",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.3,
+      "granuleux": 0.4,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "épinards",
+   "profil_actuel": "legume_feuille",
+   "preparations": [
+    {
+     "preparation": "crus en salade",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.4,
+      "juteux": 0.5,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.2,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "tombés à la poêle",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.3,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.5,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en purée",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.3,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "chou-fleur",
+   "profil_actuel": "legume_cuit_tendre",
+   "preparations": [
+    {
+     "preparation": "cru en fleurettes",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.9,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.4,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "cuit vapeur",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.5,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.5,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "rôti",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.5,
+      "croustillant": 0.5,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.3,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en purée",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.9,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.2,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "brocoli",
+   "profil_actuel": "legume_cuit_tendre",
+   "preparations": [
+    {
+     "preparation": "cru",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.9,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.4,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "vapeur al dente",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.6,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.3,
+      "spongieux": 0.0,
+      "granuleux": 0.4,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en velouté",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.7,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "haricots verts",
+   "profil_actuel": "legume_cuit_tendre",
+   "preparations": [
+    {
+     "preparation": "vapeur croquants",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.7,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "mijotés",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.4,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "poireaux",
+   "profil_actuel": "liquide",
+   "preparations": [
+    {
+     "preparation": "crus émincés",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.5,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.7,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "fondus",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.4,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en velouté",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.7,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "fenouil",
+   "profil_actuel": "legume_cru_croquant",
+   "preparations": [
+    {
+     "preparation": "cru émincé",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.3,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.9,
+      "juteux": 0.6,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "braisé",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.4,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "céleri branche",
+   "profil_actuel": "legume_cru_croquant",
+   "preparations": [
+    {
+     "preparation": "cru",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.6,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.9,
+      "juteux": 0.6,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "mijoté",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.5,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "betterave rouge",
+   "profil_actuel": "legume_cuit_tendre",
+   "preparations": [
+    {
+     "preparation": "crue râpée",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.8,
+      "juteux": 0.6,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "cuite",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.5,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "avocat",
+   "profil_actuel": "fruit_juteux",
+   "preparations": [
+    {
+     "preparation": "en tranches",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.2,
+      "fondant_cremeux": 0.85,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "écrasé/guacamole",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.95,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.2,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "banane",
+   "profil_actuel": "fruit_juteux",
+   "preparations": [
+    {
+     "preparation": "mûre à croquer",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.3,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "écrasée en pâtisserie",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.9,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.2,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "plantain frite",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.6,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "pommes",
+   "profil_actuel": "fruit_juteux",
+   "preparations": [
+    {
+     "preparation": "crues",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.9,
+      "juteux": 0.8,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "cuites au four",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.5,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en compote",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.9,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.3,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "poires",
+   "profil_actuel": "fruit_juteux",
+   "preparations": [
+    {
+     "preparation": "crues",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.6,
+      "juteux": 0.9,
+      "spongieux": 0.0,
+      "granuleux": 0.3,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "pochées",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.6,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "mozzarella",
+   "profil_actuel": "fromage_fondant",
+   "preparations": [
+    {
+     "preparation": "crue en salade",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.5,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.7,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "fondue/gratinée",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.9,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.6,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "feta",
+   "profil_actuel": "fromage_fondant",
+   "preparations": [
+    {
+     "preparation": "émiettée crue",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.3,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.7,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "rôtie au four",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.3,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "parmesan",
+   "profil_actuel": "fromage_fondant",
+   "preparations": [
+    {
+     "preparation": "râpé",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.3,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.8,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.4
+     }
+    },
+    {
+     "preparation": "en copeaux",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.6,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "fondu en sauce",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.3,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "fromage de chèvre frais",
+   "profil_actuel": "fromage_frais",
+   "preparations": [
+    {
+     "preparation": "frais tartiné",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.9,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.2,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "chaud sur toast",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.95,
+      "croustillant": 0.2,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "œufs",
+   "profil_actuel": "oeuf",
+   "preparations": [
+    {
+     "preparation": "durs",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.7,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.4,
+      "elastique": 0.3,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "mollets",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.3,
+      "liquide": 0.4,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "brouillés",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.8,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.3,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "au plat",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.3,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.5,
+      "liquide": 0.4,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "thon",
+   "profil_actuel": "poisson_floconneux",
+   "preparations": [
+    {
+     "preparation": "frais mi-cuit",
+     "vecteur": {
+      "floconneux": 0.4,
+      "filandreux": 0.0,
+      "ferme_mache": 0.6,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en conserve émietté",
+     "vecteur": {
+      "floconneux": 0.9,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.2,
+      "spongieux": 0.0,
+      "granuleux": 0.3,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "saumon",
+   "profil_actuel": "poisson_ferme",
+   "preparations": [
+    {
+     "preparation": "cru (sashimi)",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "cuit à cœur",
+     "vecteur": {
+      "floconneux": 0.8,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "fumé",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.5,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.5,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "cabillaud",
+   "profil_actuel": "poisson_floconneux",
+   "preparations": [
+    {
+     "preparation": "poché",
+     "vecteur": {
+      "floconneux": 0.9,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.5,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "pané frit",
+     "vecteur": {
+      "floconneux": 0.7,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.9,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "crevettes",
+   "profil_actuel": "fruit_mer",
+   "preparations": [
+    {
+     "preparation": "poêlées",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.8,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en beignet",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.8,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.6,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "filets de poulet",
+   "profil_actuel": "volaille_emincee",
+   "preparations": [
+    {
+     "preparation": "grillés émincés",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.6,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.3,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "panés",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.5,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.9,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "pochés effilochés",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.9,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "bœuf haché",
+   "profil_actuel": "viande_hachee",
+   "preparations": [
+    {
+     "preparation": "en steak haché saisi",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.6,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.6,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "mijoté en sauce",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.4,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.4,
+      "spongieux": 0.0,
+      "granuleux": 0.7,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "tofu ferme",
+   "profil_actuel": "tofu_ferme",
+   "preparations": [
+    {
+     "preparation": "cru mariné",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.6,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "grillé/croustillant",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.7,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.5,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "émietté poêlé",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.5,
+      "granuleux": 0.6,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "pois chiches",
+   "profil_actuel": "legumineuse",
+   "preparations": [
+    {
+     "preparation": "cuits entiers",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.6,
+      "fondant_cremeux": 0.3,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.5,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "rôtis croustillants",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.8,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.4,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en houmous",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.9,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.2,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "lentilles vertes",
+   "profil_actuel": "legumineuse",
+   "preparations": [
+    {
+     "preparation": "cuites en salade",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.6,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.4,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "mijotées fondantes",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.4,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "riz",
+   "profil_actuel": "feculent_grain",
+   "preparations": [
+    {
+     "preparation": "cuit pilaf",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.4,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.8,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "risotto",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.7,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.5,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "sauté croustillant",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.5,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.7,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "pâtes",
+   "profil_actuel": "pates",
+   "preparations": [
+    {
+     "preparation": "al dente",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.7,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "gratinées",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.6,
+      "croustillant": 0.5,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.4,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en salade froide",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.5,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.0,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.0,
+      "elastique": 0.6,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "ingredient": "pain",
+   "profil_actuel": "pain",
+   "preparations": [
+    {
+     "preparation": "frais",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.3,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.8,
+      "granuleux": 0.0,
+      "elastique": 0.3,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "grillé/toast",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.9,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.4,
+      "granuleux": 0.0,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.0
+     }
+    },
+    {
+     "preparation": "en chapelure",
+     "vecteur": {
+      "floconneux": 0.0,
+      "filandreux": 0.0,
+      "ferme_mache": 0.0,
+      "fondant_cremeux": 0.0,
+      "croustillant": 0.5,
+      "croquant": 0.0,
+      "juteux": 0.0,
+      "spongieux": 0.0,
+      "granuleux": 0.8,
+      "elastique": 0.0,
+      "liquide": 0.0,
+      "poudreux": 0.3
+     }
+    }
+   ]
+  }
+ ]
+}
