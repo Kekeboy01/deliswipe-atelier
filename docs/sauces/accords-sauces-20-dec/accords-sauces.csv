@@ -1,0 +1,910 @@
+sauce;proteine;forme_ou_cuisson;feculent;note;raison
+Béchamel;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Béchamel;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Béchamel;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Béchamel;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Béchamel;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Béchamel;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Béchamel;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Béchamel;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Béchamel;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Béchamel;porc;émincé;tous;3;accord correct sans être le meilleur
+Béchamel;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Béchamel;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Béchamel;volaille;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Béchamel;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Béchamel;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Béchamel;volaille;émincé;tous;3;accord correct sans être le meilleur
+Béchamel;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Béchamel;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Béchamel;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Béchamel;poisson;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Béchamel;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Béchamel;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Béchamel;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Béchamel;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Béchamel;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Béchamel;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Béchamel;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Béchamel;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Béchamel;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Béchamel;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Béchamel;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Béchamel;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce Mornay;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce Mornay;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Sauce Mornay;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce Mornay;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce Mornay;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce Mornay;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce Mornay;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce Mornay;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce Mornay;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce Mornay;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce Mornay;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce Mornay;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce Mornay;volaille;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Sauce Mornay;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce Mornay;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce Mornay;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce Mornay;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce Mornay;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Sauce Mornay;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Sauce Mornay;poisson;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Sauce Mornay;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Sauce Mornay;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce Mornay;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce Mornay;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce Mornay;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce Mornay;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce Mornay;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce Mornay;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce Mornay;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce Mornay;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce Mornay;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce Mornay;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Vinaigrette à la moutarde;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Vinaigrette à la moutarde;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Vinaigrette à la moutarde;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Vinaigrette à la moutarde;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Vinaigrette à la moutarde;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Vinaigrette à la moutarde;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;porc;émincé;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Vinaigrette à la moutarde;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;volaille;pané;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Vinaigrette à la moutarde;volaille;émincé;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Vinaigrette à la moutarde;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Vinaigrette à la moutarde;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Vinaigrette à la moutarde;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Vinaigrette à la moutarde;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Vinaigrette à la moutarde;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Vinaigrette à la moutarde;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Vinaigrette à la moutarde;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Vinaigrette à la moutarde;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Vinaigrette à la moutarde;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Vinaigrette à la moutarde;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Vinaigrette à la moutarde;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Vinaigrette à la moutarde;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Vinaigrette à la moutarde;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Vinaigrette à la moutarde;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce tomate maison;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce tomate maison;boeuf;haché/boulettes/burger;tous;5;haché : sauce simple, fraîche, lisible
+Sauce tomate maison;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;boeuf;mijoté/braisé;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tomate maison;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;porc;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce tomate maison;porc;saucisses/chipolatas;tous;5;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce tomate maison;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;porc;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tomate maison;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;volaille;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce tomate maison;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;volaille;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tomate maison;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Sauce tomate maison;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Sauce tomate maison;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Sauce tomate maison;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Sauce tomate maison;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce tomate maison;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce tomate maison;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce tomate maison;agneau;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce tomate maison;agneau;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tomate maison;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce tomate maison;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce tomate maison;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce tomate maison;oeuf;omelette/oeuf dur;tous;4;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce tomate maison;oeuf;oeuf mollet/poché;tous;4;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce yaourt citron et ciboulette;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce yaourt citron et ciboulette;boeuf;haché/boulettes/burger;tous;5;haché : sauce simple, fraîche, lisible
+Sauce yaourt citron et ciboulette;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;boeuf;mijoté/braisé;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce yaourt citron et ciboulette;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;porc;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce yaourt citron et ciboulette;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce yaourt citron et ciboulette;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;porc;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce yaourt citron et ciboulette;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;volaille;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce yaourt citron et ciboulette;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;volaille;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce yaourt citron et ciboulette;poisson;filet blanc;tous;5;poisson : légèreté et acidité d'abord
+Sauce yaourt citron et ciboulette;poisson;poisson gras;tous;5;poisson : légèreté et acidité d'abord
+Sauce yaourt citron et ciboulette;poisson;pané;tous;5;poisson : légèreté et acidité d'abord
+Sauce yaourt citron et ciboulette;poisson;papillote;tous;5;poisson : légèreté et acidité d'abord
+Sauce yaourt citron et ciboulette;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce yaourt citron et ciboulette;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce yaourt citron et ciboulette;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce yaourt citron et ciboulette;agneau;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce yaourt citron et ciboulette;agneau;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce yaourt citron et ciboulette;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce yaourt citron et ciboulette;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce yaourt citron et ciboulette;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce yaourt citron et ciboulette;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce yaourt citron et ciboulette;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Pesto au basilic;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Pesto au basilic;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Pesto au basilic;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Pesto au basilic;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Pesto au basilic;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Pesto au basilic;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Pesto au basilic;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Pesto au basilic;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Pesto au basilic;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Pesto au basilic;porc;émincé;tous;3;accord correct sans être le meilleur
+Pesto au basilic;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Pesto au basilic;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Pesto au basilic;volaille;pané;tous;3;accord correct sans être le meilleur
+Pesto au basilic;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Pesto au basilic;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Pesto au basilic;volaille;émincé;tous;3;accord correct sans être le meilleur
+Pesto au basilic;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Pesto au basilic;poisson;filet blanc;tous;4;poisson : légèreté et acidité d'abord
+Pesto au basilic;poisson;poisson gras;tous;4;poisson : légèreté et acidité d'abord
+Pesto au basilic;poisson;pané;tous;4;poisson : légèreté et acidité d'abord
+Pesto au basilic;poisson;papillote;tous;4;poisson : légèreté et acidité d'abord
+Pesto au basilic;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Pesto au basilic;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Pesto au basilic;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Pesto au basilic;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Pesto au basilic;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Pesto au basilic;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Pesto au basilic;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Pesto au basilic;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Pesto au basilic;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Pesto au basilic;oeuf;omelette/oeuf dur;tous;4;oeuf : tomate/herbes/champignons, éviter doublon gras
+Pesto au basilic;oeuf;oeuf mollet/poché;tous;4;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce curry au lait de coco;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce curry au lait de coco;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Sauce curry au lait de coco;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce curry au lait de coco;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce curry au lait de coco;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce curry au lait de coco;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce curry au lait de coco;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce curry au lait de coco;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce curry au lait de coco;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Sauce curry au lait de coco;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Sauce curry au lait de coco;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Sauce curry au lait de coco;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Sauce curry au lait de coco;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce curry au lait de coco;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce curry au lait de coco;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce curry au lait de coco;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce curry au lait de coco;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce curry au lait de coco;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce curry au lait de coco;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce curry au lait de coco;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce curry au lait de coco;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce curry au lait de coco;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce moutarde à la crème;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce moutarde à la crème;boeuf;haché/boulettes/burger;tous;3;haché : sauce simple, fraîche, lisible
+Sauce moutarde à la crème;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce moutarde à la crème;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;porc;haché/boulettes;tous;3;haché : sauce simple, fraîche, lisible
+Sauce moutarde à la crème;porc;saucisses/chipolatas;tous;5;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce moutarde à la crème;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce moutarde à la crème;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;volaille;haché/boulettes;tous;3;haché : sauce simple, fraîche, lisible
+Sauce moutarde à la crème;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce moutarde à la crème;poisson;filet blanc;tous;4;poisson : légèreté et acidité d'abord
+Sauce moutarde à la crème;poisson;poisson gras;tous;4;poisson : légèreté et acidité d'abord
+Sauce moutarde à la crème;poisson;pané;tous;4;poisson : légèreté et acidité d'abord
+Sauce moutarde à la crème;poisson;papillote;tous;4;poisson : légèreté et acidité d'abord
+Sauce moutarde à la crème;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce moutarde à la crème;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce moutarde à la crème;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce moutarde à la crème;agneau;haché/boulettes;tous;3;haché : sauce simple, fraîche, lisible
+Sauce moutarde à la crème;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce moutarde à la crème;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce moutarde à la crème;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce moutarde à la crème;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce moutarde à la crème;oeuf;omelette/oeuf dur;tous;4;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce moutarde à la crème;oeuf;oeuf mollet/poché;tous;4;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce aux champignons;boeuf;pièce grillée;tous;5;pièce grillée : sauce noble bienvenue
+Sauce aux champignons;boeuf;haché/boulettes/burger;tous;3;haché : sauce simple, fraîche, lisible
+Sauce aux champignons;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce aux champignons;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;porc;haché/boulettes;tous;3;haché : sauce simple, fraîche, lisible
+Sauce aux champignons;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce aux champignons;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce aux champignons;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;volaille;haché/boulettes;tous;3;haché : sauce simple, fraîche, lisible
+Sauce aux champignons;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce aux champignons;poisson;filet blanc;tous;4;poisson : légèreté et acidité d'abord
+Sauce aux champignons;poisson;poisson gras;tous;4;poisson : légèreté et acidité d'abord
+Sauce aux champignons;poisson;pané;tous;4;poisson : légèreté et acidité d'abord
+Sauce aux champignons;poisson;papillote;tous;4;poisson : légèreté et acidité d'abord
+Sauce aux champignons;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce aux champignons;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce aux champignons;agneau;côtelette grillée;tous;5;pièce grillée : sauce noble bienvenue
+Sauce aux champignons;agneau;haché/boulettes;tous;3;haché : sauce simple, fraîche, lisible
+Sauce aux champignons;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce aux champignons;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce aux champignons;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce aux champignons;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce aux champignons;oeuf;omelette/oeuf dur;tous;4;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce aux champignons;oeuf;oeuf mollet/poché;tous;4;oeuf : tomate/herbes/champignons, éviter doublon gras
+Mayonnaise maison;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Mayonnaise maison;boeuf;haché/boulettes/burger;tous;3;haché : sauce simple, fraîche, lisible
+Mayonnaise maison;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Mayonnaise maison;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;porc;haché/boulettes;tous;3;haché : sauce simple, fraîche, lisible
+Mayonnaise maison;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Mayonnaise maison;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;porc;émincé;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Mayonnaise maison;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;volaille;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Mayonnaise maison;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;volaille;haché/boulettes;tous;3;haché : sauce simple, fraîche, lisible
+Mayonnaise maison;volaille;émincé;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Mayonnaise maison;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Mayonnaise maison;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Mayonnaise maison;poisson;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Mayonnaise maison;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Mayonnaise maison;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Mayonnaise maison;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Mayonnaise maison;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Mayonnaise maison;agneau;haché/boulettes;tous;3;haché : sauce simple, fraîche, lisible
+Mayonnaise maison;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Mayonnaise maison;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Mayonnaise maison;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Mayonnaise maison;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Mayonnaise maison;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Mayonnaise maison;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce béarnaise;boeuf;pièce grillée;tous;5;pièce grillée : sauce noble bienvenue
+Sauce béarnaise;boeuf;haché/boulettes/burger;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce béarnaise;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce béarnaise;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce béarnaise;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce béarnaise;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce béarnaise;porc;haché/boulettes;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce béarnaise;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce béarnaise;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce béarnaise;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce béarnaise;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce béarnaise;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce béarnaise;volaille;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Sauce béarnaise;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce béarnaise;volaille;haché/boulettes;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce béarnaise;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce béarnaise;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce béarnaise;poisson;filet blanc;tous;0;trop fumée/puissante pour le poisson
+Sauce béarnaise;poisson;poisson gras;tous;0;trop fumée/puissante pour le poisson
+Sauce béarnaise;poisson;pané;tous;0;trop fumée/puissante pour le poisson
+Sauce béarnaise;poisson;papillote;tous;0;trop fumée/puissante pour le poisson
+Sauce béarnaise;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce béarnaise;crustacés/fruits de mer;grillé/poêlé;tous;0;trop fumée/puissante pour le poisson
+Sauce béarnaise;crustacés/fruits de mer;froid/cru;tous;0;trop fumée/puissante pour le poisson
+Sauce béarnaise;agneau;côtelette grillée;tous;5;pièce grillée : sauce noble bienvenue
+Sauce béarnaise;agneau;haché/boulettes;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce béarnaise;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce béarnaise;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce béarnaise;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce béarnaise;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce béarnaise;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce béarnaise;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce au poivre;boeuf;pièce grillée;tous;5;pièce grillée : sauce noble bienvenue
+Sauce au poivre;boeuf;haché/boulettes/burger;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce au poivre;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce au poivre;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au poivre;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce au poivre;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce au poivre;porc;haché/boulettes;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce au poivre;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce au poivre;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce au poivre;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce au poivre;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au poivre;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce au poivre;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce au poivre;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce au poivre;volaille;haché/boulettes;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce au poivre;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce au poivre;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au poivre;poisson;filet blanc;tous;0;trop fumée/puissante pour le poisson
+Sauce au poivre;poisson;poisson gras;tous;0;trop fumée/puissante pour le poisson
+Sauce au poivre;poisson;pané;tous;0;trop fumée/puissante pour le poisson
+Sauce au poivre;poisson;papillote;tous;0;trop fumée/puissante pour le poisson
+Sauce au poivre;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce au poivre;crustacés/fruits de mer;grillé/poêlé;tous;0;trop fumée/puissante pour le poisson
+Sauce au poivre;crustacés/fruits de mer;froid/cru;tous;0;trop fumée/puissante pour le poisson
+Sauce au poivre;agneau;côtelette grillée;tous;5;pièce grillée : sauce noble bienvenue
+Sauce au poivre;agneau;haché/boulettes;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce au poivre;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au poivre;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au poivre;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au poivre;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au poivre;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce au poivre;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce au roquefort;boeuf;pièce grillée;tous;5;pièce grillée : sauce noble bienvenue
+Sauce au roquefort;boeuf;haché/boulettes/burger;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce au roquefort;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce au roquefort;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au roquefort;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce au roquefort;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce au roquefort;porc;haché/boulettes;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce au roquefort;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce au roquefort;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce au roquefort;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce au roquefort;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au roquefort;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce au roquefort;volaille;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Sauce au roquefort;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce au roquefort;volaille;haché/boulettes;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce au roquefort;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce au roquefort;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au roquefort;poisson;filet blanc;tous;0;trop fumée/puissante pour le poisson
+Sauce au roquefort;poisson;poisson gras;tous;0;trop fumée/puissante pour le poisson
+Sauce au roquefort;poisson;pané;tous;0;trop fumée/puissante pour le poisson
+Sauce au roquefort;poisson;papillote;tous;0;trop fumée/puissante pour le poisson
+Sauce au roquefort;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce au roquefort;crustacés/fruits de mer;grillé/poêlé;tous;0;trop fumée/puissante pour le poisson
+Sauce au roquefort;crustacés/fruits de mer;froid/cru;tous;0;trop fumée/puissante pour le poisson
+Sauce au roquefort;agneau;côtelette grillée;tous;5;pièce grillée : sauce noble bienvenue
+Sauce au roquefort;agneau;haché/boulettes;tous;0;sauce noble de pièce grillée, écrase le haché/boulette
+Sauce au roquefort;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au roquefort;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au roquefort;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au roquefort;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au roquefort;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce au roquefort;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce barbecue maison;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce barbecue maison;boeuf;haché/boulettes/burger;tous;5;haché : sauce simple, fraîche, lisible
+Sauce barbecue maison;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce barbecue maison;boeuf;mijoté/braisé;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce barbecue maison;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce barbecue maison;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce barbecue maison;porc;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce barbecue maison;porc;saucisses/chipolatas;tous;5;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce barbecue maison;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce barbecue maison;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce barbecue maison;porc;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce barbecue maison;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce barbecue maison;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce barbecue maison;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce barbecue maison;volaille;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce barbecue maison;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce barbecue maison;volaille;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce barbecue maison;poisson;filet blanc;tous;0;trop fumée/puissante pour le poisson
+Sauce barbecue maison;poisson;poisson gras;tous;0;trop fumée/puissante pour le poisson
+Sauce barbecue maison;poisson;pané;tous;0;trop fumée/puissante pour le poisson
+Sauce barbecue maison;poisson;papillote;tous;0;trop fumée/puissante pour le poisson
+Sauce barbecue maison;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce barbecue maison;crustacés/fruits de mer;grillé/poêlé;tous;0;trop fumée/puissante pour le poisson
+Sauce barbecue maison;crustacés/fruits de mer;froid/cru;tous;0;trop fumée/puissante pour le poisson
+Sauce barbecue maison;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce barbecue maison;agneau;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce barbecue maison;agneau;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce barbecue maison;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce barbecue maison;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce barbecue maison;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce barbecue maison;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce barbecue maison;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce au poivre allégée;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce au poivre allégée;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Sauce au poivre allégée;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au poivre allégée;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce au poivre allégée;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce au poivre allégée;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au poivre allégée;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce au poivre allégée;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au poivre allégée;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Sauce au poivre allégée;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Sauce au poivre allégée;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Sauce au poivre allégée;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Sauce au poivre allégée;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce au poivre allégée;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce au poivre allégée;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce au poivre allégée;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce au poivre allégée;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au poivre allégée;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au poivre allégée;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au poivre allégée;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au poivre allégée;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce au poivre allégée;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce crème citron;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce crème citron;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Sauce crème citron;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce crème citron;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce crème citron;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce crème citron;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce crème citron;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce crème citron;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce crème citron;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce crème citron;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce crème citron;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce crème citron;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce crème citron;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce crème citron;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce crème citron;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce crème citron;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce crème citron;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce crème citron;poisson;filet blanc;tous;5;poisson : légèreté et acidité d'abord
+Sauce crème citron;poisson;poisson gras;tous;5;poisson : légèreté et acidité d'abord
+Sauce crème citron;poisson;pané;tous;5;poisson : légèreté et acidité d'abord
+Sauce crème citron;poisson;papillote;tous;5;poisson : légèreté et acidité d'abord
+Sauce crème citron;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce crème citron;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce crème citron;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce crème citron;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce crème citron;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce crème citron;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce crème citron;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce crème citron;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce crème citron;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce crème citron;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce crème citron;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Beurre citron et persil;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Beurre citron et persil;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Beurre citron et persil;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Beurre citron et persil;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Beurre citron et persil;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Beurre citron et persil;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;porc;émincé;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Beurre citron et persil;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;volaille;pané;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Beurre citron et persil;volaille;émincé;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Beurre citron et persil;poisson;filet blanc;tous;5;poisson : légèreté et acidité d'abord
+Beurre citron et persil;poisson;poisson gras;tous;5;poisson : légèreté et acidité d'abord
+Beurre citron et persil;poisson;pané;tous;5;poisson : légèreté et acidité d'abord
+Beurre citron et persil;poisson;papillote;tous;5;poisson : légèreté et acidité d'abord
+Beurre citron et persil;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Beurre citron et persil;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Beurre citron et persil;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Beurre citron et persil;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Beurre citron et persil;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Beurre citron et persil;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Beurre citron et persil;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Beurre citron et persil;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Beurre citron et persil;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Beurre citron et persil;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce citron et huile d'olive aux herbes;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce citron et huile d'olive aux herbes;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Sauce citron et huile d'olive aux herbes;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce citron et huile d'olive aux herbes;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce citron et huile d'olive aux herbes;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce citron et huile d'olive aux herbes;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce citron et huile d'olive aux herbes;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce citron et huile d'olive aux herbes;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce citron et huile d'olive aux herbes;poisson;filet blanc;tous;5;poisson : légèreté et acidité d'abord
+Sauce citron et huile d'olive aux herbes;poisson;poisson gras;tous;5;poisson : légèreté et acidité d'abord
+Sauce citron et huile d'olive aux herbes;poisson;pané;tous;5;poisson : légèreté et acidité d'abord
+Sauce citron et huile d'olive aux herbes;poisson;papillote;tous;5;poisson : légèreté et acidité d'abord
+Sauce citron et huile d'olive aux herbes;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce citron et huile d'olive aux herbes;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce citron et huile d'olive aux herbes;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce citron et huile d'olive aux herbes;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce citron et huile d'olive aux herbes;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce citron et huile d'olive aux herbes;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce citron et huile d'olive aux herbes;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce citron et huile d'olive aux herbes;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce citron et huile d'olive aux herbes;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce citron et huile d'olive aux herbes;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce tahini citron;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce tahini citron;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Sauce tahini citron;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tahini citron;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce tahini citron;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce tahini citron;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tahini citron;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce tahini citron;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tahini citron;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Sauce tahini citron;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Sauce tahini citron;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Sauce tahini citron;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Sauce tahini citron;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce tahini citron;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce tahini citron;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce tahini citron;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce tahini citron;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tahini citron;végétal;tofu;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce tahini citron;végétal;falafels;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce tahini citron;végétal;pois chiches/lentilles;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce tahini citron;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce tahini citron;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce tzatziki;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce tzatziki;boeuf;haché/boulettes/burger;tous;5;haché : sauce simple, fraîche, lisible
+Sauce tzatziki;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;boeuf;mijoté/braisé;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tzatziki;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;porc;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce tzatziki;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce tzatziki;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;porc;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tzatziki;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;volaille;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce tzatziki;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;volaille;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tzatziki;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Sauce tzatziki;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Sauce tzatziki;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Sauce tzatziki;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Sauce tzatziki;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce tzatziki;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce tzatziki;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce tzatziki;agneau;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce tzatziki;agneau;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce tzatziki;végétal;tofu;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce tzatziki;végétal;falafels;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce tzatziki;végétal;pois chiches/lentilles;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce tzatziki;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce tzatziki;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce au vin blanc;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce au vin blanc;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Sauce au vin blanc;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au vin blanc;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce au vin blanc;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce au vin blanc;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au vin blanc;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce au vin blanc;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au vin blanc;poisson;filet blanc;tous;5;poisson : légèreté et acidité d'abord
+Sauce au vin blanc;poisson;poisson gras;tous;5;poisson : légèreté et acidité d'abord
+Sauce au vin blanc;poisson;pané;tous;5;poisson : légèreté et acidité d'abord
+Sauce au vin blanc;poisson;papillote;tous;5;poisson : légèreté et acidité d'abord
+Sauce au vin blanc;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce au vin blanc;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce au vin blanc;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce au vin blanc;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce au vin blanc;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce au vin blanc;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au vin blanc;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au vin blanc;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce au vin blanc;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce au vin blanc;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce vierge;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce vierge;boeuf;haché/boulettes/burger;tous;5;haché : sauce simple, fraîche, lisible
+Sauce vierge;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce vierge;boeuf;mijoté/braisé;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce vierge;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce vierge;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce vierge;porc;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce vierge;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce vierge;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce vierge;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce vierge;porc;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce vierge;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce vierge;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce vierge;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce vierge;volaille;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce vierge;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce vierge;volaille;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce vierge;poisson;filet blanc;tous;5;poisson : légèreté et acidité d'abord
+Sauce vierge;poisson;poisson gras;tous;5;poisson : légèreté et acidité d'abord
+Sauce vierge;poisson;pané;tous;5;poisson : légèreté et acidité d'abord
+Sauce vierge;poisson;papillote;tous;5;poisson : légèreté et acidité d'abord
+Sauce vierge;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce vierge;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce vierge;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce vierge;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce vierge;agneau;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce vierge;agneau;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce vierge;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce vierge;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce vierge;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce vierge;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce vierge;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Chimichurri;boeuf;pièce grillée;tous;5;pièce grillée : sauce noble bienvenue
+Chimichurri;boeuf;haché/boulettes/burger;tous;5;haché : sauce simple, fraîche, lisible
+Chimichurri;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Chimichurri;boeuf;mijoté/braisé;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Chimichurri;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Chimichurri;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Chimichurri;porc;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Chimichurri;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Chimichurri;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Chimichurri;porc;émincé;tous;3;accord correct sans être le meilleur
+Chimichurri;porc;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Chimichurri;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Chimichurri;volaille;pané;tous;3;accord correct sans être le meilleur
+Chimichurri;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Chimichurri;volaille;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Chimichurri;volaille;émincé;tous;3;accord correct sans être le meilleur
+Chimichurri;volaille;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Chimichurri;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Chimichurri;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Chimichurri;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Chimichurri;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Chimichurri;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Chimichurri;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Chimichurri;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Chimichurri;agneau;côtelette grillée;tous;5;pièce grillée : sauce noble bienvenue
+Chimichurri;agneau;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Chimichurri;agneau;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Chimichurri;végétal;tofu;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Chimichurri;végétal;falafels;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Chimichurri;végétal;pois chiches/lentilles;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Chimichurri;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Chimichurri;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce blanche à l'ail;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce blanche à l'ail;boeuf;haché/boulettes/burger;tous;5;haché : sauce simple, fraîche, lisible
+Sauce blanche à l'ail;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;boeuf;mijoté/braisé;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce blanche à l'ail;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;porc;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce blanche à l'ail;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce blanche à l'ail;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;porc;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce blanche à l'ail;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;volaille;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce blanche à l'ail;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;volaille;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce blanche à l'ail;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Sauce blanche à l'ail;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Sauce blanche à l'ail;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Sauce blanche à l'ail;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Sauce blanche à l'ail;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce blanche à l'ail;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce blanche à l'ail;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce blanche à l'ail;agneau;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce blanche à l'ail;agneau;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce blanche à l'ail;végétal;tofu;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce blanche à l'ail;végétal;falafels;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce blanche à l'ail;végétal;pois chiches/lentilles;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce blanche à l'ail;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce blanche à l'ail;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce miel-moutarde;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce miel-moutarde;boeuf;haché/boulettes/burger;tous;5;haché : sauce simple, fraîche, lisible
+Sauce miel-moutarde;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;boeuf;mijoté/braisé;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce miel-moutarde;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;porc;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce miel-moutarde;porc;saucisses/chipolatas;tous;5;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce miel-moutarde;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;porc;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce miel-moutarde;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;volaille;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce miel-moutarde;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;volaille;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce miel-moutarde;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Sauce miel-moutarde;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Sauce miel-moutarde;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Sauce miel-moutarde;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Sauce miel-moutarde;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce miel-moutarde;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce miel-moutarde;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce miel-moutarde;agneau;haché/boulettes;tous;5;haché : sauce simple, fraîche, lisible
+Sauce miel-moutarde;agneau;mijoté;tous;3;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce miel-moutarde;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce miel-moutarde;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce miel-moutarde;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce miel-moutarde;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce miel-moutarde;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce romesco;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce romesco;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Sauce romesco;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce romesco;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce romesco;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce romesco;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce romesco;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce romesco;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce romesco;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce romesco;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce romesco;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce romesco;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce romesco;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce romesco;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce romesco;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce romesco;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce romesco;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce romesco;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Sauce romesco;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Sauce romesco;poisson;pané;tous;2;poisson : légèreté et acidité d'abord
+Sauce romesco;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Sauce romesco;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce romesco;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Sauce romesco;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Sauce romesco;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce romesco;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce romesco;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce romesco;végétal;tofu;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce romesco;végétal;falafels;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce romesco;végétal;pois chiches/lentilles;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce romesco;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce romesco;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce satay à la cacahuète;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce satay à la cacahuète;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Sauce satay à la cacahuète;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Sauce satay à la cacahuète;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce satay à la cacahuète;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Sauce satay à la cacahuète;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Sauce satay à la cacahuète;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce satay à la cacahuète;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Sauce satay à la cacahuète;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Sauce satay à la cacahuète;porc;émincé;tous;3;accord correct sans être le meilleur
+Sauce satay à la cacahuète;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce satay à la cacahuète;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Sauce satay à la cacahuète;volaille;pané;tous;3;accord correct sans être le meilleur
+Sauce satay à la cacahuète;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Sauce satay à la cacahuète;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce satay à la cacahuète;volaille;émincé;tous;3;accord correct sans être le meilleur
+Sauce satay à la cacahuète;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce satay à la cacahuète;poisson;filet blanc;tous;0;trop fumée/puissante pour le poisson
+Sauce satay à la cacahuète;poisson;poisson gras;tous;0;trop fumée/puissante pour le poisson
+Sauce satay à la cacahuète;poisson;pané;tous;0;trop fumée/puissante pour le poisson
+Sauce satay à la cacahuète;poisson;papillote;tous;0;trop fumée/puissante pour le poisson
+Sauce satay à la cacahuète;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Sauce satay à la cacahuète;crustacés/fruits de mer;grillé/poêlé;tous;0;trop fumée/puissante pour le poisson
+Sauce satay à la cacahuète;crustacés/fruits de mer;froid/cru;tous;0;trop fumée/puissante pour le poisson
+Sauce satay à la cacahuète;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Sauce satay à la cacahuète;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Sauce satay à la cacahuète;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Sauce satay à la cacahuète;végétal;tofu;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce satay à la cacahuète;végétal;falafels;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce satay à la cacahuète;végétal;pois chiches/lentilles;tous;5;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Sauce satay à la cacahuète;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce satay à la cacahuète;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Aïoli léger au yaourt;boeuf;pièce grillée;tous;3;pièce grillée : sauce noble bienvenue
+Aïoli léger au yaourt;boeuf;haché/boulettes/burger;tous;2;haché : sauce simple, fraîche, lisible
+Aïoli léger au yaourt;boeuf;émincé/sauté;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;boeuf;mijoté/braisé;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Aïoli léger au yaourt;boeuf;rôti;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;porc;côte/filet/rôti;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;porc;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Aïoli léger au yaourt;porc;saucisses/chipolatas;tous;2;saucisse : moutarde/barbecue/tomate, pas de noble
+Aïoli léger au yaourt;porc;lardons/jambon;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;porc;émincé;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;porc;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Aïoli léger au yaourt;volaille;filet/escalope;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;volaille;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Aïoli léger au yaourt;volaille;cuisse/pilon rôti;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;volaille;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Aïoli léger au yaourt;volaille;émincé;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;volaille;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Aïoli léger au yaourt;poisson;filet blanc;tous;2;poisson : légèreté et acidité d'abord
+Aïoli léger au yaourt;poisson;poisson gras;tous;2;poisson : légèreté et acidité d'abord
+Aïoli léger au yaourt;poisson;pané;tous;1;plat déjà gras/pané, préférer citron-yaourt-herbes
+Aïoli léger au yaourt;poisson;papillote;tous;2;poisson : légèreté et acidité d'abord
+Aïoli léger au yaourt;poisson;soupe/ragoût;tous;0;plat déjà liquide, aucune sauce à côté
+Aïoli léger au yaourt;crustacés/fruits de mer;grillé/poêlé;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;crustacés/fruits de mer;froid/cru;tous;3;accord correct sans être le meilleur
+Aïoli léger au yaourt;agneau;côtelette grillée;tous;3;pièce grillée : sauce noble bienvenue
+Aïoli léger au yaourt;agneau;haché/boulettes;tous;2;haché : sauce simple, fraîche, lisible
+Aïoli léger au yaourt;agneau;mijoté;tous;1;plat mijoté souvent déjà en sauce, seulement si sec
+Aïoli léger au yaourt;végétal;tofu;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Aïoli léger au yaourt;végétal;falafels;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Aïoli léger au yaourt;végétal;pois chiches/lentilles;tous;3;végétal : sauce crémeuse/acide qui apporte le gras manquant
+Aïoli léger au yaourt;oeuf;omelette/oeuf dur;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Aïoli léger au yaourt;oeuf;oeuf mollet/poché;tous;2;oeuf : tomate/herbes/champignons, éviter doublon gras
+Sauce curry au lait de coco;toutes;toutes;riz;5;riz : sauce coulante qui nappe
+Sauce crème citron;toutes;toutes;riz;5;riz : coulante et acide
+Sauce aux champignons;toutes;toutes;pâtes;5;pâtes : champignons-crème classique
+Sauce tomate maison;toutes;toutes;pâtes;5;pâtes : tomate
+Pesto au basilic;toutes;toutes;pâtes;5;pâtes : pesto
+Sauce béarnaise;toutes;toutes;pommes de terre;5;frites/pommes de terre + pièce grillée uniquement
+Sauce tzatziki;toutes;toutes;pommes de terre;5;pommes de terre : frais
+Sauce tahini citron;toutes;toutes;semoule/quinoa;5;semoule : tahini-citron
+Sauce citron et huile d'olive aux herbes;toutes;toutes;semoule/quinoa;5;semoule : huile-citron-herbes
+Sauce tzatziki;toutes;toutes;pain/wrap;5;wrap : tzatziki
+Sauce barbecue maison;toutes;toutes;pain/wrap;4;burger/wrap : barbecue
+Sauce béarnaise;toutes;toutes;riz;2;béarnaise + riz : moins lisible que pommes de terre
+Pesto au basilic;toutes;toutes;riz;2;pesto + riz : doublon herbacé souvent

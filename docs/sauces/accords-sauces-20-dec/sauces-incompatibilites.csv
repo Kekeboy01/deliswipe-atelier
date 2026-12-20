@@ -1,0 +1,17 @@
+sauce;ingredient_ou_mot_excluant;raison
+Sauce tomate maison;tomate/tomaté/ratatouille;doublon de saveur
+Sauce crème citron;crème/crémeux;doublon crème
+Beurre citron et persil;citron;doublon citron
+Sauce citron et huile d'olive aux herbes;citron;doublon citron
+Sauce yaourt citron et ciboulette;citron/yaourt;doublon
+Sauce curry au lait de coco;curry/coco;doublon épice
+Pesto au basilic;pesto/basilic;doublon
+Sauce aux champignons;champignons;doublon
+Sauce au roquefort;fromage/roquefort;doublon fromage, trop salé
+Sauce béarnaise;boulettes/burger/haché;interdit forme
+Sauce au poivre;boulettes/burger/haché;interdit forme
+Sauce barbecue maison;poisson;fumée écrase poisson
+toutes;soupe/potage/salade/plat en sauce;aucune sauce : déjà liquide/assaisonné
+Sauce au vin blanc;sans alcool/enfants;contient alcool possiblement présent, vérifier
+Sauce satay à la cacahuète;allergie arachide;arachide
+Sauce tahini citron;allergie sésame;sésame
