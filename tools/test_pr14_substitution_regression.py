@@ -254,6 +254,58 @@ class TestGardeFouCulinaire(unittest.TestCase):
         # Référence antérieure conservée : filet de thon -> poulet émincé.
         self.assertTrue(evaluate_substitution("thon", "poulet")["autoAccepted"])
 
+    def test_cremes_ne_gagnent_pas_pates_oleagineuses(self):
+        # Défaut signalé le 2026-12-20 : crème, crème de marrons et lait
+        # de coco gagnaient beurre de cacahuète / pâte de pistache en
+        # automatique (score texture 0,707). Refus dans les deux sens,
+        # score brut inchangé, jamais simple confirmation.
+        sources = ["crème fraîche", "crème fraîche épaisse", "crème légère",
+                   "crème liquide", "crème de marrons", "lait de coco",
+                   "lait de coco léger", "béchamel toute prête"]
+        pates = ["beurre de cacahuète", "pâte de pistache"]
+        for source in sources:
+            for pate in pates:
+                for a, b in [(source, pate), (pate, source)]:
+                    with self.subTest(source=a, candidat=b):
+                        res = st.evaluer_substitution(a, b)
+                        self.assertEqual(res["statut"], "refuse", res)
+                        self.assertEqual(res["score"], 0.707, res)
+                        self.assertEqual(
+                            res["motif"],
+                            "famille_pate_oleagineuse_vers_creme_liquide_refusee")
+        # Même classe : purée de fruits -> purée d'oléagineux refusée,
+        # pâte d'oléagineux -> autre pâte en confirmation (saveur/allergène).
+        res = st.evaluer_substitution("compote de pommes", "purée de noisettes")
+        self.assertEqual(res["statut"], "refuse", res)
+        res = evaluate_substitution("beurre de cacahuète", "pâte de pistache")
+        self.assertFalse(res["autoAccepted"])
+        self.assertFalse(res["rejectedAsBad"])
+
+    def test_creme_marrons_bechamel_conserve_tomate_pas_cremes(self):
+        # Pièges du même profil « creme » relevés au scan de la classe :
+        # crème de marrons (pâte sucrée), béchamel (sauce crémeuse) et
+        # tomates concassées ne remplacent pas une crème de cuisine.
+        for source, candidat in [
+                ("crème fraîche", "crème de marrons"),
+                ("crème de marrons", "crème fraîche"),
+                ("lait de coco", "crème de marrons"),
+                ("crème fraîche", "béchamel toute prête"),
+                ("béchamel toute prête", "crème fraîche"),
+                ("crème fraîche", "tomates concassées"),
+                ("crème de marrons", "tomates concassées"),
+                ("béchamel toute prête", "tomates concassées")]:
+            with self.subTest(source=source, candidat=candidat):
+                res = st.evaluer_substitution(source, candidat)
+                self.assertEqual(res["statut"], "refuse", res)
+        # Voisins préservés : vraies crèmes entre elles, tahini reste une
+        # sauce, tomate transformée reste en confirmation.
+        self.assertTrue(evaluate_substitution("crème fraîche", "lait de coco")["autoAccepted"])
+        self.assertTrue(evaluate_substitution("lait de coco", "crème légère")["autoAccepted"])
+        self.assertFalse(evaluate_substitution("moutarde", "tahini")["rejectedAsBad"])
+        self.assertFalse(evaluate_substitution("tomates", "tomates concassées")["rejectedAsBad"])
+        self.assertFalse(evaluate_substitution(
+            "tomates concassées", "coulis de tomate")["rejectedAsBad"])
+
     def test_confirmation_explicite_jamais_automatique(self):
         for source, candidat in [("tomates", "coulis de tomate"),
                                  ("tofu ferme", "falafels"),

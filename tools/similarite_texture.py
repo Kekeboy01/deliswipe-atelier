@@ -18,6 +18,12 @@ féculent/légumineuse -> autre famille féculente, liquide de fonction
 différente, poisson/fruits de mer -> volaille/tofu en zone non automatique,
 tomates -> autre légume ; confirmation fromage frais <-> fondant, légume
 croquant/feuille -> autre profil légume et trois cas particuliers nommés.
+Correctif du 2026-12-20 (signalé par Claude, vérifié dans la table) : les
+crèmes et le lait de coco ne gagnent plus beurre de cacahuète ni pâte de
+pistache en automatique (score texture 0,707) ; les pâtes d'oléagineux sont
+une fonction distincte, refusée face aux crèmes/liquides/sauces/gras et aux
+purées de fruits, dans les deux sens. La crème de marrons est une pâte
+sucrée, pas une crème de cuisine ; la béchamel est une sauce.
 """
 import json, math, unicodedata
 from pathlib import Path
@@ -208,6 +214,24 @@ def fonction_culinaire(x):
     # Aromates frais souvent mal classés comme légumes par les mots-clés.
     # Leur proximité de texture ne doit pas les rendre interchangeables avec
     # un légume d’accompagnement (ail -> concombre, gingembre -> radis).
+    # Pâtes d'oléagineux : texture crémeuse/purée, mais fonction de tartinade
+    # grasse à saveur dominante. Sans cette fonction distincte, le profil
+    # « puree » les rendait automatiques face aux crèmes (0,707). Le tahini
+    # reste une sauce (base de sauce, bons du benchmark moutarde/sauce soja).
+    if nom == "beurre de cacahuete" or nom.startswith((
+            "pate de pistache", "pate de noisette", "pate d'amande",
+            "pate de cajou", "pate de sesame", "puree de noisettes",
+            "puree d'amandes", "puree de cajou", "puree de cacahuetes",
+            "puree de pistaches")):
+        return "pate_oleagineuse"
+    # Crème de marrons : pâte sucrée de dessert, pas une crème de cuisine,
+    # malgré le profil texture « creme » partagé avec la crème fraîche.
+    if nom == "creme de marrons":
+        return "pate_sucree"
+    # Béchamel : sauce liée crémeuse, pas une crème, malgré le profil
+    # « creme » ; fonction propre pour ne pas gagner toutes les sauces.
+    if nom.startswith("bechamel"):
+        return "sauce_cremeuse"
     if nom in {"ail", "gingembre", "citronnelle hachee", "echalote"}:
         return "aromate"
     if nom == "levure maltee":
@@ -340,9 +364,29 @@ def _garde_fou_familles_cas_limites(source, candidat, score_brut):
     # 5. Huile/sauce/crème/liquide -> autre fonction liquide : refus.
     # Même fonction (huile -> huile, sauce -> sauce, crème -> crème et
     # beurre -> huile en fonction gras) reste évaluable.
-    liquides = {"gras", "sauce", "creme", "liquide"}
+    liquides = {"gras", "sauce", "sauce_cremeuse", "creme", "liquide"}
     if fs in liquides and fc in liquides and fs != fc:
         return "refuse", "famille_liquide_fonction_differente_refusee"
+
+    # Pâtes à tartiner face aux crèmes/liquides : refus, jamais confirmation.
+    # Crème, crème de marrons et lait de coco ne deviennent ni beurre de
+    # cacahuète ni pâte de pistache (et réciproquement), malgré un score
+    # texture de 0,707. Même refus face aux purées de fruits : une compote
+    # ne devient pas une purée de noisettes. La crème de marrons (pâte
+    # sucrée) ne remplace pas non plus une crème de cuisine.
+    if "pate_oleagineuse" in {fs, fc} and (
+            {fs, fc} & (liquides | {"puree", "pate_sucree", "sucrant"})):
+        return "refuse", "famille_pate_oleagineuse_vers_creme_liquide_refusee"
+    if "pate_sucree" in {fs, fc} and ({fs, fc} & liquides):
+        return "refuse", "famille_pate_sucree_vers_creme_liquide_refusee"
+    # Conserve de tomate face à une crème/un liquide/une pâte : refus (la
+    # crème fraîche gagnait les tomates concassées à 0,777). Face à une
+    # sauce tomate, même ingrédient transformé : confirmation préservée
+    # (concassées -> coulis, bon du benchmark).
+    if "conserve_tomate" in {fs, fc} and ({fs, fc} & {
+            "creme", "liquide", "gras", "sauce_cremeuse",
+            "pate_sucree", "pate_oleagineuse"}):
+        return "refuse", "famille_conserve_tomate_vers_creme_liquide_refusee"
 
     # 6. Poisson/fruits de mer -> volaille ou tofu : refus dans les cas
     # limites tranchés. L'exception bornée ci-dessus conserve uniquement
@@ -410,7 +454,10 @@ def _garde_fou_culinaire(source, candidat, score_brut):
         return "refuse", "role_culinaire_incompatible"
     if score_brut >= SEUIL_ACCEPTE and noms_differents:
         # Même famille d'assaisonnement/fromage, goût différent : confirmer.
-        if fs == fc and fs in {"epice", "herbe", "aromate", "aromate_agrume", "aromate_poudre"}:
+        if fs == fc and fs in {"epice", "herbe", "aromate", "aromate_agrume", "aromate_poudre",
+                                "pate_oleagineuse"}:
+            # Cacahuète <-> pistache : même tartinade, saveur et allergène
+            # différents, jamais automatique.
             return "confirmation_requise", "saveur_differente_a_confirmer"
         if {fs, fc} == {"aromate_poudre", "epice"}:
             return "confirmation_requise", "saveur_differente_a_confirmer"
