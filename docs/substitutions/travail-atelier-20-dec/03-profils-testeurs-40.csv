@@ -1,0 +1,41 @@
+id,prenom_fictif,age,pays_region,categorie,habitudes,degouts_caches,proba_refus_plat_contenant_degout,proba_refus_autres_plats,note_simulation
+T01,Nathalie,38,BE — Liège,famille,"2 enfants (6 et 9 ans), cuisine 5 soirs/sem., plats familiaux rapides, courses le samedi",coriandre;champignons,0.92,0.18,Refuse surtout si le champignon est visible; coriandre = rejet immédiat
+T02,Karim,41,BE — Bruxelles,famille,"2 enfants, repas du soir en famille, aime les plats mijotés et épicés modérés",fromage fort;abats,0.95,0.1,"Tolère le fromage doux fondu, pas le bleu ni le munster"
+T03,Sophie,34,FR — Lille,famille,"1 enfant de 4 ans, batch cooking le dimanche, peu de temps en semaine",poisson;fruits de mer,0.9,0.15,"Odeur du poisson rédhibitoire, thon en boîte parfois toléré en sandwich"
+T04,Thomas,36,BE — Namur,famille,"3 enfants, grandes tablées, budget serré, féculents très présents",coco;piquant,0.85,0.22,Lait de coco détecté même en sauce; piquant refusé pour les enfants aussi
+T05,Élise,29,FR — Lyon,solo,"Vit seule, cuisine légère le soir, déjeune souvent dehors",abats;anchois,0.98,0.12,"Rejet viscéral des abats, même cachés dans une sauce"
+T06,Maxime,24,BE — Louvain-la-Neuve,solo,"Étudiant, pâtes et riz, cuisine 15 min max, petit budget",champignons;olives,0.88,0.28,Texture du champignon en cause; olives noires comme vertes refusées
+T07,Claire,52,FR — Nantes,couple,"Couple sans enfant à la maison, marché le week-end, cuisine plaisir",coriandre;céleri,0.9,0.14,Coriandre goût savon; céleri branche et rave refusés
+T08,Jean-Pierre,68,BE — Charleroi,retraité,"Retraité, cuisine traditionnelle belge, soupe presque tous les jours",piquant;coco,0.94,0.2,"Cuisine peu épicée depuis toujours; coco associé au dessert, pas au salé"
+T09,Marie,71,FR — Bordeaux,retraitée,"Retraitée, repas légers le soir, poisson une fois par semaine",fromage fort;ail cru,0.89,0.16,"Ail cuit toléré en petite quantité, ail cru refusé"
+T10,Lucas,27,BE — Gand,sportif,"Course et musculation, protéines à chaque repas, meal prep le dimanche",champignons;tofu,0.82,0.08,Tofu refusé par texture; mange presque tout le reste
+T11,Emma,23,FR — Paris,sportive,"Danse et running, repas équilibrés, cuisine pour 2 portions",poisson;algues,0.91,0.13,"Saumon fumé parfois toléré en brunch, poisson cuit refusé"
+T12,Hugo,31,BE — Anvers,sportif,"Cycliste amateur, gros appétit, pâtes avant les sorties longues",coriandre;betterave,0.87,0.11,Betterave refusée même en salade composée
+T13,Fatima,45,BE — Bruxelles,famille,"3 enfants adolescents, grandes portions, plats conviviaux",fromage fort;viande de porc,0.96,0.09,Porc refusé par conviction; fromage doux accepté
+T14,Pierre,58,FR — Strasbourg,couple,"Couple, cuisine alsacienne et plats en sauce, fromage après le repas",coco;ananas salé,0.84,0.18,Ananas sur pizza ou en plat chaud = refus net
+T15,Julie,33,BE — Mons,famille,"2 enfants, semaine chargée, plats au four et soupes",oignon cru;poivron,0.8,0.24,Oignon fondu en sauce accepté; poivron cru et cuit refusés
+T16,Antoine,39,FR — Toulouse,famille,"2 enfants, grillades le week-end, cuisine généreuse",abats;fruits de mer,0.97,0.12,Huîtres et moules refusées; crevettes parfois tolérées
+T17,Léa,26,BE — Liège,solo,"Vit seule, végétarienne flexible, beaucoup de légumes et légumineuses",champignons;fromage fort,0.86,0.17,"Chèvre frais accepté, fromages affinés refusés"
+T18,Noah,21,FR — Montpellier,solo,"Étudiant en colocation, cuisine simple, tacos et pâtes",coriandre;concombre,0.89,0.26,Concombre refusé même en tzatziki
+T19,Isabelle,47,BE — Tournai,famille,"2 ados, cuisine maison, attention au budget et aux restes",poisson;anchois,0.93,0.15,Thon en boîte accepté en salade de pâtes uniquement
+T20,Bernard,74,FR — Dijon,retraité,"Retraité, potager, soupes et plats mijotés, peu de plats exotiques",piquant;coriandre,0.95,0.23,"Épices douces acceptées, piment refusé"
+T21,Camille,30,BE — Bruxelles,sportive,"Crossfit, repas protéinés, cuisine rapide après entraînement",coco;banane cuite,0.83,0.07,"Banane crue acceptée, banane chaude refusée"
+T22,Romain,35,FR — Rennes,sportif,"Triathlon, gros volumes, riz et poulet très fréquents",fromage fort;champignons,0.9,0.1,Fromage fondu doux accepté sur pâtes
+T23,Véronique,62,BE — Bruges,retraitée,"Retraitée, cuisine flamande, poisson le vendredi",abats;piquant,0.96,0.18,Boudin et foie refusés depuis l'enfance
+T24,Alain,66,FR — Grenoble,retraité,"Retraité actif, randonnée, cuisine simple et de saison",coco;tofu,0.88,0.21,"Plats asiatiques peu familiers, hésitation générale"
+T25,Sarah,28,BE — Hasselt,solo,"Vit seule, télétravail, déjeuners rapides, dîners légers",olives;anchois,0.92,0.19,Olives refusées même en tapenade
+T26,Mehdi,33,FR — Marseille,famille,"2 enfants, cuisine méditerranéenne, poisson et légumes grillés",fromage fort;cannelle salée,0.85,0.09,"Cannelle acceptée en dessert, refusée en plat salé"
+T27,Anne,44,BE — Arlon,famille,"3 enfants, cuisine de terroir, soupes et gratins",coriandre;chou de Bruxelles,0.91,0.25,"Chou-fleur accepté, choux de Bruxelles refusés"
+T28,François,50,FR — Lille,couple,"Couple, cuisine du Nord, plats mijotés, bière en cuisine parfois",poisson;fruits de mer,0.94,0.14,Moules refusées malgré l'entourage qui en mange
+T29,Manon,25,BE — Namur,solo,"Jeune active, cuisine instagrammable, bols et salades",champignons;céleri,0.87,0.16,Champignons crus et cuits refusés
+T30,David,42,FR — Paris,sportif,"Musculation, suivi des protéines, repas répétitifs assumés",abats;coco,0.93,0.06,Mange très varié hors dégoûts; refus de base très faible
+T31,Hélène,69,BE — Liège,retraitée,"Retraitée, cuisine pour ses petits-enfants le mercredi",piquant;fromage fort,0.9,0.2,"Paprika doux accepté, piment refusé"
+T32,Olivier,37,FR — Nantes,famille,"2 enfants, poisson le week-end, cuisine simple en semaine",coriandre;réglisse,0.89,0.13,Réglisse refusée même en dessert
+T33,Inès,22,BE — Bruxelles,solo,"Étudiante, cuisine végétarienne, légumineuses et céréales",fromage fort;œuf mollet,0.84,0.22,"Œuf dur accepté, jaune coulant refusé"
+T34,Stéphane,48,FR — Lyon,couple,"Couple gourmand, restaurants le week-end, cuisine plaisir",coco;ananas salé,0.86,0.08,"Très ouvert par ailleurs, refus de base faible"
+T35,Nadia,39,BE — Charleroi,famille,"2 enfants, plats mijotés, épices douces, grandes tablées",poisson;champignons,0.95,0.17,"Poisson pané des enfants parfois goûté, jamais choisi"
+T36,Paul,76,FR — Bordeaux,retraité,"Retraité, repas réguliers, soupe le soir, cuisine traditionnelle",piquant;abats,0.97,0.24,"Habitudes très ancrées, nouveautés souvent refusées"
+T37,Chloé,29,BE — Gand,sportive,"Yoga et natation, cuisine légère, beaucoup de légumes",coriandre;fromage fort,0.88,0.12,"Feta acceptée, bleu et roquefort refusés"
+T38,Bastien,34,FR — Strasbourg,sportif,"Football amateur, repas copieux, cuisine en famille le week-end",champignons;olives,0.91,0.15,Champignons retirés systématiquement de la pizza
+T39,Martine,55,BE — Mons,couple,"Couple, enfants partis, cuisine plus légère, soupes et salades",coco;poisson,0.92,0.19,"Crevettes acceptées, poisson blanc refusé"
+T40,Louis,19,FR — Toulouse,solo,"Étudiant, première cuisine autonome, plats très simples",oignon cru;piquant;champignons,0.9,0.32,Profil le plus sélectif du banc; beaucoup de refus hors dégoûts

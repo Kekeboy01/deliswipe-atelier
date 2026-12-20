@@ -1,0 +1,101 @@
+categorie,recette,ingredient,ingredient_table,remplacant_automatique,score,nb_candidats_auto,jugement,remarque
+viande,"Aloco, bananes plantain frites et poulet grillé",filets de poulet,filets de poulet,dinde émincée,1.0,31,OK,"Dinde grillée, même rôle, titre à renommer."
+viande,"Blanquette légère de dinde aux poireaux, carottes et champignons, riz complet",blanc de dinde,escalope de dinde,dinde émincée,1.0,31,OK,"Même animal, forme émincée."
+viande,"Boulettes de poulet à l'avoine, sauce au skyr et concombre, boulgour aux pois chiches",poulet haché,poulet haché,bœuf haché,1.0,4,OK,"Boulettes de bœuf classiques, goût plus marqué."
+viande,Bun cha aux boulettes de porc grillées,porc haché,porc haché,bœuf haché,1.0,4,OK,Boulettes de bœuf grillées plausibles.
+viande,"Cœurs d'artichauts poêlés au poulet, petits pois et citron, orzo",blanc de poulet,filets de poulet,dinde émincée,1.0,31,OK,"Dinde poêlée, même cuisson."
+viande,"Dinde émincée aux champignons, crème légère et moutarde, riz complet",dinde émincée,dinde émincée,escalope de dinde,1.0,31,OK,"Escalope à émincer, une découpe en plus."
+viande,"Filet mignon de porc, pommes, oignons et cidre au four",filet mignon de porc,filet mignon de porc,bœuf émincé,1.0,31,bizarre,Pièce à rôtir remplacée par de l'émincé : cuisson et tenue changent.
+viande,"Gyros léger au poulet, tzatziki au fromage blanc et pita complète",blanc de poulet,filets de poulet,dinde émincée,1.0,31,OK,"Gyros de dinde, marinade inchangée."
+viande,"Kefta légère de dinde en pita, crudités et sauce yaourt-menthe",dinde hachée,dinde hachée,bœuf haché,1.0,4,OK,"Kefta de bœuf classique, moins « légère »."
+viande,"Lapin mijoté à la moutarde, carottes et pâtes complètes",lapin,lapin,blanquette de veau,1.0,31,bizarre,"Veau mijoté mangeable, plat/prix/titre changent."
+viande,"Muffins salés au poulet, courgette et parmesan, salade tomates-concombre",blanc de poulet,filets de poulet,dinde émincée,1.0,31,OK,"Dinde en muffin salé, aucun rôle cassé."
+viande,"Orzo crémeux au poulet, brocoli et cheddar",filets de poulet,filets de poulet,dinde émincée,1.0,31,OK,"Dinde crémeuse, plat enfant inchangé."
+viande,"Pâtes complètes au poulet, petits pois et sauce skyr au pesto léger",blanc de poulet,filets de poulet,dinde émincée,1.0,31,OK,"Dinde/pesto/skyr, même équilibre."
+viande,"Poulet mijoté au céleri branche, carottes et citron, orge perlé",blanc de poulet,filets de poulet,dinde émincée,1.0,31,OK,"Dinde mijotée, surveiller le dessèchement."
+viande,"Roulades de dinde aux épinards et fromage frais, fenouil et tomates rôtis, pommes de terre",escalopes de dinde,escalopes de dinde,dinde émincée,1.0,31,dénaturé,On ne roule pas de la dinde émincée : forme du plat perdue.
+viande,"Salade de chou chinois, dinde grillée, mangue et riz complet aux cacahuètes et citron vert",blanc de dinde,escalope de dinde,dinde émincée,1.0,31,OK,Même animal émincé grillé.
+viande,"Salade de kale, poulet grillé, quinoa, grenade et feta, sauce skyr-citron",blanc de poulet,filets de poulet,dinde émincée,1.0,31,OK,Dinde grillée en salade.
+viande,"Salade de sarrasin, poulet grillé, chou rouge et carottes, sauce cacahuète-skyr légère",blanc de poulet,filets de poulet,dinde émincée,1.0,31,OK,"Dinde grillée, sauce cacahuète compatible."
+viande,"Schnitzel de porc citronné, pommes de terre rôties allégée",escalopes de dinde,escalopes de dinde,dinde émincée,1.0,31,dénaturé,"Schnitzel = escalope panée, l'émincé casse la forme (recette source déjà en dinde sous titre porc)."
+viande,"Yakitori légers au poulet et poireaux, riz complet et sésame",blanc de poulet,filets de poulet,dinde émincée,1.0,31,bizarre,"Lanières de dinde en brochette, pas les cubes yakitori."
+poisson,Banh xeo aux crevettes et germes de soja,crevettes décortiquées,crevettes,noix de Saint-Jacques,1.0,5,bizarre,Saint-Jacques en galette croustillante : cuisson et prix décalés.
+poisson,"Bol de quinoa, crevettes, avocat, pamplemousse et skyr au citron vert",crevettes décortiquées,crevettes,noix de Saint-Jacques,1.0,5,bizarre,"Saint-Jacques snackées dans un bol froid, cher et hors rôle."
+poisson,"Cabillaud au four sauce skyr au citron, purée de haricots blancs et haricots verts, pain complet",cabillaud,cabillaud,bar,1.0,24,OK,"Bar au four, poisson blanc équivalent."
+poisson,"Coulibiac de saumon, riz, œuf et épinards",filet de saumon,pavés de saumon,anchois,1.0,35,dénaturé,Anchois en quantité de saumon : sel intenable.
+poisson,"Croque saumon fumé, fromage blanc et pain complet",saumon fumé,saumon fumé,anchois,1.0,35,dénaturé,200 g d'anchois : quantité d'aromate traitée en principal.
+poisson,"Dorade grillée salsa verde, légumes grillés et quinoa",dorade,dorade,bar,1.0,24,OK,Bar grillé salsa verde.
+poisson,"Galettes de thon, pois chiches et avoine, salade de concombre au yaourt",thon au naturel égoutté,thon en conserve,bar,1.0,24,bizarre,Bar frais à précuire/émietter : étapes fausses.
+poisson,"Lotte sauce américaine, riz aux herbes",crevettes décortiquées,crevettes,noix de Saint-Jacques,1.0,5,bizarre,"Saint-Jacques sauce américaine plausibles mais chères ; principal testé = crevettes, lotte non mappée."
+poisson,"Musubi légers au thon, riz vinaigré et concombre en nori",thon au naturel égoutté,thon en conserve,bar,1.0,24,dénaturé,Bar frais dans un musubi au thon en conserve : forme cassée.
+poisson,"Okonomiyaki léger au chou et aux crevettes, sauce yaourt",crevettes décortiquées,crevettes,noix de Saint-Jacques,1.0,5,bizarre,Saint-Jacques en galette de chou : prix/cuisson décalés.
+poisson,"Paella mixte poulet, chorizo et fruits de mer allégée",moules,moules,crevettes,0.78,5,OK,"Crevettes à la place des moules, rôle tenu."
+poisson,"Patates douces farcies au thon, maïs doux, poivrons et fromage blanc citronné",thon au naturel égoutté,thon en conserve,bar,1.0,24,bizarre,"Farce au bar frais à précuire, moins émiettable."
+poisson,"Saint-Jacques snackées, risotto au parmesan et citron",noix de Saint-Jacques,noix de Saint-Jacques,crevettes,1.0,5,OK,"Crevettes snackées sur risotto, titre à renommer."
+poisson,"Salade de courgettes en rubans, crevettes, feta et tomates à la menthe, couscous complet",crevettes décortiquées,crevettes,noix de Saint-Jacques,1.0,5,bizarre,"Saint-Jacques tièdes en salade froide, cher."
+poisson,"Salade de pâtes complètes, thon, haricots verts, œuf dur et olives",thon au naturel égoutté,thon en conserve,bar,1.0,24,bizarre,Bar frais vs thon en conserve : préparation/tenue différentes.
+poisson,"Sandwich de seigle aux œufs et thon écrasés au skyr, radis et ciboulette",thon au naturel égoutté,thon en conserve,bar,1.0,24,dénaturé,On n'écrase pas un filet de bar frais comme du thon en conserve.
+poisson,"Saumon poché sauce skyr à l'aneth, lentilles vertes au concombre, pain complet",pavés de saumon,pavés de saumon,anchois,1.0,35,dénaturé,Anchois pochés en quantité de pavé : intenable.
+poisson,"Sole dieppoise aux crevettes, moules et champignons – version allégée",filets de sole,filets de sole,bar,1.0,24,OK,Filets de bar en dieppoise.
+poisson,"Thon mi-cuit au sésame, légumes croquants et nouilles de sarrasin",thon,thon,bar,1.0,24,bizarre,"Bar mi-cuit faisable, chair/goût très différents."
+poisson,"Wrap aux crevettes, avocat, mangue et fromage blanc citronné",crevettes décortiquées,crevettes,noix de Saint-Jacques,1.0,5,bizarre,Saint-Jacques en wrap froid mangue/avocat : prix/température décalés.
+vege,Aloo gobi au chou-fleur et pommes de terre,chou-fleur,chou-fleur,asperges blanches,1.0,40,dénaturé,Asperges blanches : légume du titre et saison perdus.
+vege,Biryani de légumes en couches au safran,chou-fleur,chou-fleur,asperges blanches,1.0,40,bizarre,Asperges blanches fibreuses en biryani.
+vege,Bourguignon végétarien aux champignons et marrons,marrons cuits,marrons cuits,edamame surgelés,0.743,11,dénaturé,Edamame verts en mijoté : rôle des marrons perdu.
+vege,"Chili de haricots rouges, tofu fumé et légumes, riz complet, avocat et yaourt grec",haricots rouges en boîte,haricots rouges en boîte,edamame surgelés,1.0,11,bizarre,"Chili à l'edamame mangeable, fondant/titre perdus."
+vege,"Crumble salé de courgettes, tomates et parmesan",courgettes,courgettes,asperges blanches,1.0,41,bizarre,Crumble asperges blanches/tomates : eau/fibres décalées.
+vege,"Curry de tofu, edamame, patates douces et haricots verts au lait de coco, riz complet",tofu ferme,tofu ferme,halloumi,1.0,17,dénaturé,Halloumi dans un curry tagué vegan : régime cassé.
+vege,"Feta rôtie aux tomates, poivrons, olives et pois chiches, origan",pois chiches cuits,pois chiches,edamame surgelés,1.0,11,bizarre,"Edamame rôtis/feta mangeables, rôle décalé."
+vege,"Galettes de pois chiches et courgettes, boulgour et sauce yaourt-concombre",pois chiches,pois chiches,edamame surgelés,1.0,11,bizarre,Galettes d'edamame : liaison/goût différents.
+vege,"Gumbo de tempeh aux haricots rouges, poivrons, céleri et riz de chou-fleur",haricots rouges cuits,haricots rouges,edamame surgelés,1.0,11,bizarre,"Edamame en gumbo, fondant perdu."
+vege,"Korma de tofu au chou-fleur et petits pois, skyr et amandes",tofu ferme,tofu ferme,halloumi,1.0,17,bizarre,"Halloumi salé/laitier, ne prend pas la marinade."
+vege,"Nouilles soba au tofu mariné, carottes, concombre et sésame",tofu ferme,tofu ferme,halloumi,1.0,17,bizarre,Halloumi grillé sur soba : caractère détonnant.
+vege,"Parmigiana d'aubergines à la ricotta, mozzarella allégée, tomates et basilic",aubergines,aubergines,asperges blanches,1.0,41,dénaturé,Asperges blanches : tranches fondantes d'aubergine perdues.
+vege,"Poêlée de champignons, blettes et haricots blancs à l'ail, pain complet grillé au parmesan",haricots blancs cuits,haricots blancs,edamame surgelés,1.0,11,OK,"Edamame poêlés à l'ail, rôle tenu."
+vege,"Quiche complète aux brocolis, ricotta et parmesan, salade de lentilles vertes",brocoli,brocoli,asperges blanches,1.0,42,bizarre,"Quiche asperges blanches fibreuse, titre faux."
+vege,"Salade d'épeautre, fèves, petits pois et ricotta à la menthe et au citron",petits pois surgelés,petits pois,asperges blanches,1.0,41,bizarre,Asperges blanches à blanchir en salade de petits pois.
+vege,"Salade de lentilles vertes, betteraves, chèvre, noix et pain complet",lentilles vertes,lentilles vertes,edamame surgelés,1.0,11,bizarre,"Salade edamame/betterave/chèvre mangeable, titre décalé."
+vege,"Sambal de tempeh aux haricots verts, tomates et œufs durs",haricots verts,haricots verts,asperges blanches,1.0,41,bizarre,Asperges blanches au sambal détonnent (vertes passeraient).
+vege,"Stoemp de choux de Bruxelles et pommes de terre, tofu fumé à la moutarde",tofu fumé,tofu ferme,halloumi,1.0,17,dénaturé,Halloumi dans un stoemp tagué vegan : régime cassé.
+vege,Tian de légumes d'été au chèvre frais,courgettes,courgettes,asperges blanches,1.0,39,dénaturé,Asperges blanches en tian d'été : saison/forme cassées.
+vege,"Wrap shawarma de champignons portobello, tahini citronné",laitue,laitue,blettes,1.0,10,dénaturé,Blettes crues amères vs laitue ; portobello principal non mappé.
+desserts,"Abricots rôtis au romarin, ricotta citronnée",ricotta,ricotta,cottage cheese,1.0,13,bizarre,Cottage granuleux vs ricotta onctueuse.
+desserts,Brioche tressée de Pâques aux œufs colorés,farine,farine,farine de maïs précuite,1.0,6,dénaturé,Farine de maïs précuite sans gluten : brioche levée impossible.
+desserts,"Cheesecake cuit à la vanille, coulis de cassis sans sucre ajouté",cassis,cassis,abricots,1.0,40,bizarre,Coulis d'abricots : couleur/acidité/sucre (diabète) changent.
+desserts,"Compote de mangue et pomme au citron vert, graines de chia",pommes,pommes,abricots,1.0,39,OK,"Compote mangue/abricots, même fonction."
+desserts,Crème de coing poché à la cardamome et ricotta,coings,coings,abricots,1.0,40,bizarre,Abricots fondent vite vs coing cuisson longue : étapes fausses.
+desserts,"Donuts au yaourt, citron et pavot",yaourt nature,yaourt,cottage cheese,1.0,13,dénaturé,Cottage granuleux en pâte à donuts : texture cassée.
+desserts,Frittelle vénitiennes aux raisins et pignons – version allégée,raisins secs,raisins secs,abricots secs,1.0,7,bizarre,Abricots secs à découper vs raisins : taille/sucre décalés.
+desserts,Gâteau complet aux abricots et pistaches,yaourt nature,yaourt,cottage cheese,1.0,13,bizarre,Cottage en pâte vs yaourt : humidité/grumeaux.
+desserts,"Gelée de groseilles et pomme à la verveine, yaourt grec",groseilles,groseilles,abricots,1.0,40,dénaturé,Abricots sans acidité/pectine des groseilles : gelée compromise.
+desserts,"Kakis rôtis à la vanille, skyr et pistaches",skyr nature,skyr nature,cottage cheese,1.0,13,bizarre,Cottage granuleux vs skyr lisse.
+desserts,Merveilles bordelaises au citron – version allégée,citron,citron,citron vert,1.0,2,OK,"Citron vert, parfum proche."
+desserts,Mousse aux cerises noires et au fromage blanc,fromage blanc 0 %,fromage blanc 0 %,cottage cheese,1.0,13,bizarre,Mousse au cottage granuleuse.
+desserts,Pączki polonais à la prune et cannelle,farine,farine,farine de maïs précuite,1.0,6,dénaturé,Farine de maïs précuite : pâte levée impossible.
+desserts,"Papillote de nectarines et framboises au thym citron, ricotta",nectarines,nectarines,abricots,1.0,38,OK,"Abricots en papillote, cuisson proche."
+desserts,"Poires rôties au miel et au romarin, yaourt grec",yaourt grec 0 %,yaourt grec,cottage cheese,1.0,13,bizarre,Cottage granuleux vs yaourt grec lisse.
+desserts,"Rochers aux noisettes, cacao et dattes",dattes dénoyautées,pruneaux dénoyautés,abricots secs,1.0,7,bizarre,Abricots secs moins liants que les dattes (alias dattes->pruneaux déjà approximatif).
+desserts,"Sorbet à la myrtille, citron et vanille",myrtilles,myrtilles,abricots,1.0,40,bizarre,Sorbet d'abricots : couleur/sucre changent (diabète).
+desserts,Spéculoos fourrés au massepain de Saint-Nicolas,farine,farine,farine de maïs précuite,1.0,6,dénaturé,Farine de maïs précuite : pâte/croquant cassés.
+desserts,"Tarte fine aux poires, amandes et cannelle en pâte filo",poires,poires,abricots,1.0,39,OK,Tarte fine abricots/amandes classique.
+desserts,"Wontons à la pomme, cannelle et miel",pommes,pommes,abricots,1.0,39,bizarre,"Farce d'abricots juteuse, risque de détremper."
+soupes,Bisque de homard au cognac et crème,carottes,carottes,chou blanc,1.0,13,bizarre,"Chou blanc en base de bisque de fête ; principal testé = carottes, homard non mappé."
+soupes,"Caldo verde au chou kale, pommes de terre et chorizo",pommes de terre,pommes de terre,patates douces,1.0,1,bizarre,Patates douces : couleur/sucre changent le caldo verde.
+soupes,"Soupe d'orge perlé, légumes racines et champignons",carottes,carottes,chou blanc,1.0,14,OK,"Chou blanc en soupe de légumes, rôle tenu."
+soupes,Soupe de carnaval au chou blanc et saucisse fumée,chou blanc,chou blanc,chou rouge,1.0,13,OK,"Chou rouge, même cuisson, couleur festive."
+soupes,"Soupe de chou pointu, carottes, cumin et citron",carottes,carottes,chou blanc,1.0,14,bizarre,"Double chou, douceur/couleur des carottes perdues."
+soupes,Soupe de courgette au basilic et chèvre frais,courgettes,courgettes,asperges blanches,1.0,41,bizarre,"Velouté asperges blanches fibreux, titre/saison faux."
+soupes,"Soupe de flocons d'avoine, carottes et curry doux",carottes,carottes,chou blanc,1.0,14,bizarre,Chou blanc curry/avoine dominant.
+soupes,"Soupe de haricots verts, tomates, basilic et ail",haricots verts,haricots verts,asperges blanches,1.0,41,bizarre,Asperges blanches en soupe tomate/basilic.
+soupes,"Soupe de maïs doux, pommes de terre et paprika fumé",maïs doux,maïs doux,asperges blanches,1.0,41,dénaturé,"Douceur du maïs, cœur de la soupe, perdue."
+soupes,"Soupe de nouilles soba, tofu, épinards et champignons",épinards frais,épinards,blettes,1.0,10,OK,"Blettes en bouillon soba, feuille cuite équivalente."
+soupes,"Soupe de poisson de fête, rouille et croûtons – version allégée",poireaux,poireaux,asperges blanches,1.0,41,bizarre,Asperges blanches en base vs poireaux.
+soupes,"Soupe de sardines fraîches, courgettes, citron et persil",courgettes,courgettes,asperges blanches,1.0,40,bizarre,Asperges blanches/sardines/citron détonnent.
+soupes,"Soupe de tortellini, tomate et légumes",carottes,carottes,chou blanc,1.0,14,bizarre,Chou blanc marqué en soupe enfants.
+soupes,"Soupe froide de concombre, radis, skyr et aneth",radis,radis,carottes,1.0,13,dénaturé,Carottes crues dures en soupe froide mixée.
+soupes,"Soupe repas de lentilles vertes, tofu fumé, légumes et orge perlé, yaourt grec",carottes,carottes,chou blanc,1.0,13,OK,Chou blanc en soupe-repas de lentilles.
+soupes,"Soupe-repas de pois chiches, épinards et tomates, pain complet au parmesan",pois chiches cuits,pois chiches,edamame surgelés,1.0,11,bizarre,"Edamame ne fondent pas, tenue/protéines différentes."
+soupes,Velouté de brocoli aux amandes grillées et citron,brocolis,brocoli,asperges blanches,1.0,41,bizarre,"Velouté asperges blanches fibreux, titre faux."
+soupes,"Velouté de laitue, oignons nouveaux et fromage blanc",pommes de terre,pommes de terre,patates douces,1.0,1,bizarre,Patates douces : orange/sucré en velouté de laitue.
+soupes,"Velouté de persil racine, carottes et orange",carottes,carottes,chou blanc,1.0,14,bizarre,Chou blanc : douceur des racines/accord orange perdus.
+soupes,"Velouté thermos de brocoli, poulet effiloché et fromage blanc, pain complet",brocoli,brocoli,asperges blanches,1.0,41,bizarre,Asperges blanches en velouté thermos fibreux.
