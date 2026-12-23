@@ -1,7 +1,7 @@
 {
-  "version": "gout-7.5.0",
-  "date": "2026-12-16",
-  "note": "Réglages du moteur de goût (js/gout.js). 7.5.0 : prévision personnelle (taux de « oui » propre à chaque personne, lissé vers 34 %) au lieu de la courbe unique, qui annonçait 1 à 5 % ou 90 % à tort. Pour revenir en arrière : remettre ici une copie de archives/moteur/.",
+  "version": "gout-7.8.0",
+  "date": "2026-12-22",
+  "note": "Réglages du moteur de goût (js/gout.js, js/predit.js) et du remplacement automatique (js/app.js). 7.8.0 : après 3 « non » de suite, la carte suivante est un classique différent (relance_apres_non). 7.7.0 : le remplacement automatique suit la table de textures de Muse/GPT. Pour revenir en arrière : remettre ici une copie de archives/moteur/ (ou texture_remplacement = 0).",
   "parametres": {
     "oubli_semaine": 0.9,
     "poids_moment": 1.5,
@@ -17,12 +17,20 @@
     "bonus_decouverte": 2.5,
     "malus_decouverte": 2.5,
     "poids_collectif": 0.6,
+    "relance_apres_non": 3,
     "calibration_perso": 1,
     "calibration_prior": 10,
     "taux_depart": 0.34,
-    "score_depart": 1.1
+    "score_depart": 1.1,
+    "predit_diff": 1,
+    "predit_diff_min_gestes": 12,
+    "predit_diff_separation": 0.15,
+    "predit_diff_p": 0.75,
+    "predit_diff_confiance": 0.55,
+    "texture_remplacement": 1
   },
   "explications": {
+    "relance_apres_non": "nombre de « non » de suite avant de proposer un classique qui ne ressemble pas aux plats refusés (0 = éteint)",
     "oubli_semaine": "chaque nouvelle semaine, les goûts appris gardent cette part de leur force (0,9 = on oublie 10 %)",
     "poids_moment": "poids de la mémoire du moment (la série de cartes en cours) face à la mémoire longue",
     "plafond_gout": "plafond du goût appris, pour qu'il n'écrase pas la variété",
@@ -40,6 +48,12 @@
     "calibration_perso": "1 = la prévision part du taux de « oui » propre à la personne ; 0 = ancienne courbe unique p = 1/(1+exp(−(a×s+b)))",
     "calibration_prior": "nombre de décisions « fictives » au taux moyen avant de croire la personne (10 = on la connaît vraiment après ~30 swipes)",
     "taux_depart": "taux de « oui » d'une personne inconnue (34 % observé au 16/12/2026 sur 231 décisions)",
-    "score_depart": "score moyen d'une personne inconnue (médiane observée ≈ 1,1)"
+    "score_depart": "score moyen d'une personne inconnue (médiane observée ≈ 1,1)",
+    "predit_diff": "Daily Prédit : 0 = règle d'avant (5 refus) ; 1 = l'ingrédient doit en plus être refusé nettement plus souvent que les plats sans lui ; 2 = comme 1, et une hypothèse très nette peut mûrir plus tôt (banc d'essai t53 : 2 n'apporte rien de plus que 1)",
+    "predit_diff_min_gestes": "nombre de swipes avant de comparer (avant : règle d'avant)",
+    "predit_diff_separation": "écart minimal entre la part de refus avec l'ingrédient et sans lui (0,15 = 15 points)",
+    "predit_diff_p": "mode 2 : part de refus lissée minimale avec l'ingrédient",
+    "predit_diff_confiance": "mode 2 : confiance minimale (monte avec le nombre de preuves)",
+    "texture_remplacement": "1 = le moteur ne remplace tout seul un ingrédient prédit comme refusé que par un ingrédient accepté par la table de textures (data/texture-auto.json) ; 0 = comme avant (premier candidat de la liste)"
   }
 }

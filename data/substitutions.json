@@ -12,7 +12,12 @@
           "equip": [
             "plaques"
           ],
-          "emoji": "🥩"
+          "emoji": "🥩",
+          "al": [],
+          "al_possibles": [],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Steak de bœuf sans matière grasse",
@@ -22,7 +27,12 @@
             "plaques"
           ],
           "leger": true,
-          "emoji": "🥩"
+          "emoji": "🥩",
+          "al": [],
+          "al_possibles": [],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -36,7 +46,14 @@
           "equip": [
             "friteuse",
             "plaques"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "gluten"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Potatoes maison au four",
@@ -46,7 +63,14 @@
             "four"
           ],
           "leger": true,
-          "emoji": "🥔"
+          "emoji": "🥔",
+          "al": [],
+          "al_possibles": [
+            "gluten"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Potatoes maison au air fryer",
@@ -56,7 +80,14 @@
             "air fryer"
           ],
           "leger": true,
-          "emoji": "🥔"
+          "emoji": "🥔",
+          "al": [],
+          "al_possibles": [
+            "gluten"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Frites au four",
@@ -65,7 +96,14 @@
           "equip": [
             "four"
           ],
-          "leger": true
+          "leger": true,
+          "al": [],
+          "al_possibles": [
+            "gluten"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Frites au air fryer",
@@ -74,7 +112,14 @@
           "equip": [
             "air fryer"
           ],
-          "leger": true
+          "leger": true,
+          "al": [],
+          "al_possibles": [
+            "gluten"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Purée maison",
@@ -83,7 +128,14 @@
           "equip": [
             "plaques"
           ],
-          "emoji": "🥣"
+          "emoji": "🥣",
+          "al": [],
+          "al_possibles": [
+            "lait"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -94,14 +146,30 @@
           "titre": "Salade verte vinaigrette",
           "nom": "salade",
           "article": "la salade",
-          "equip": []
+          "equip": [],
+          "al": [],
+          "al_possibles": [
+            "moutarde",
+            "sulfites"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Salade verte vinaigrette légère",
           "nom": "salade",
           "article": "la salade",
           "equip": [],
-          "leger": true
+          "leger": true,
+          "al": [],
+          "al_possibles": [
+            "moutarde",
+            "sulfites"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -114,7 +182,16 @@
           "article": "la sauce au poivre",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "lait",
+            "gluten",
+            "sulfites"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Sauce au poivre allégée",
@@ -123,7 +200,16 @@
           "equip": [
             "plaques"
           ],
-          "leger": true
+          "leger": true,
+          "al": [],
+          "al_possibles": [
+            "lait",
+            "gluten",
+            "sulfites"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -136,7 +222,19 @@
           "article": "les burgers",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "oeufs",
+            "lait",
+            "soja",
+            "sesame",
+            "moutarde"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Burgers maison au porc",
@@ -144,7 +242,19 @@
           "article": "les burgers",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "oeufs",
+            "lait",
+            "soja",
+            "sesame",
+            "moutarde"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Burgers maison au poulet",
@@ -153,7 +263,19 @@
           "equip": [
             "plaques"
           ],
-          "leger": true
+          "leger": true,
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "oeufs",
+            "lait",
+            "soja",
+            "sesame",
+            "moutarde"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Burgers maison à la dinde",
@@ -162,7 +284,19 @@
           "equip": [
             "plaques"
           ],
-          "leger": true
+          "leger": true,
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "oeufs",
+            "lait",
+            "soja",
+            "sesame",
+            "moutarde"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -175,7 +309,20 @@
           "article": "les burgers",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [
+            "lait"
+          ],
+          "al_possibles": [
+            "gluten",
+            "oeufs",
+            "soja",
+            "sesame",
+            "moutarde"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -188,7 +335,17 @@
           "article": "la carbonnade",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "moutarde",
+            "sulfites",
+            "celeri"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -201,7 +358,17 @@
           "article": "le vol-au-vent",
           "equip": [
             "four"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "lait",
+            "oeufs",
+            "celeri"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Vol-au-vent maison, garniture seule",
@@ -209,7 +376,16 @@
           "article": "le vol-au-vent",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "lait",
+            "oeufs",
+            "celeri"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -222,7 +398,14 @@
           "article": "le poulet",
           "equip": [
             "four"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "sulfites"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Poulet à la cocotte et compote",
@@ -230,7 +413,15 @@
           "article": "le poulet",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "sulfites",
+            "celeri"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -243,7 +434,19 @@
           "article": "les boulets",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "oeufs",
+            "lait",
+            "sulfites",
+            "celeri",
+            "moutarde"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -256,7 +459,19 @@
           "article": "les moules",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [
+            "mollusques"
+          ],
+          "al_possibles": [
+            "celeri",
+            "sulfites",
+            "lait",
+            "gluten"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -270,7 +485,17 @@
           "equip": [
             "four"
           ],
-          "leger": true
+          "leger": true,
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "oeufs",
+            "lait",
+            "soja"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Nuggets de poulet maison au air fryer",
@@ -279,7 +504,17 @@
           "equip": [
             "air fryer"
           ],
-          "leger": true
+          "leger": true,
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "oeufs",
+            "lait",
+            "soja"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         },
         {
           "titre": "Nuggets de poulet maison à la poêle",
@@ -287,7 +522,17 @@
           "article": "les nuggets",
           "equip": [
             "plaques"
-          ]
+          ],
+          "al": [],
+          "al_possibles": [
+            "gluten",
+            "oeufs",
+            "lait",
+            "soja"
+          ],
+          "al_a_verifier": true,
+          "al_inconnu": true,
+          "refiltrer": true
         }
       ]
     },
@@ -371,5 +616,19 @@
         }
       ]
     }
+  },
+  "garde_fous": {
+    "regle": "Avant de proposer une option à un profil allergie/santé, refiltrer la recette réelle (ingrédients -> ingredients.json al + al_possibles, seuils santé du profil). al/al_possibles ci-dessous ne sont déduits que du titre : ils ne remplacent pas ce refiltrage. al_inconnu:true = composition non vérifiée ici, donc fail-closed tant que refiltrer n'a pas été fait.",
+    "champs_par_option": [
+      "al",
+      "al_possibles",
+      "al_a_verifier",
+      "al_inconnu",
+      "refiltrer"
+    ]
+  },
+  "correction_audit_2026_12_17": {
+    "options": 27,
+    "changements": "voir notes.md ; version à incrémenter à l'intégration"
   }
 }
